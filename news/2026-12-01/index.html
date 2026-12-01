@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weekly Kids International News | 2026 Week 49 (Lexile 500L–550L)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      background-color: #f1f5f9;
+      color: #1e293b;
+    }
+
+    /* iPad Landscape Optimization */
+    @media (min-width: 900px) {
+      .ipad-workspace {
+        display: grid;
+        grid-template-columns: 44% 56%;
+        gap: 1.25rem;
+        height: calc(100vh - 88px);
+        overflow: hidden;
+      }
+      .ipad-scroll-pane {
+        height: 100%;
+        overflow-y: auto;
+        padding-right: 0.35rem;
+      }
+      .ipad-scroll-pane::-webkit-scrollbar {
+        width: 6px;
+      }
+      .ipad-scroll-pane::-webkit-scrollbar-thumb {
+        background-color: #cbd5e1;
+        border-radius: 9999px;
+      }
+    }
+
+    .sentence-highlight {
+      background-color: #fef08a !important;
+      border-radius: 4px;
+      padding: 1px 3px;
+      transition: background-color 0.25s ease;
+    }
+
+    .clickable-word {
+      cursor: pointer;
+      border-bottom: 1px dashed transparent;
+      transition: all 0.15s ease;
+      display: inline-block;
+    }
+    .clickable-word:hover {
+      color: #0284c7;
+      border-bottom-color: #0284c7;
+      background-color: #e0f2fe;
+      border-radius: 3px;
+    }
+
+    /* Printable A4 Worksheet Layout (1-2 Pages Max) */
+    #print-worksheet {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm 15mm;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      #app-shell {
+        display: none !important;
+      }
+      #print-worksheet {
+        display: block !important;
+      }
+      .note-line {
+        border-bottom: 1px dashed #94a3b8;
+        height: 26px;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ==================== INTERACTIVE WEB APP ==================== -->
+<div id="app-shell" class="min-h-screen flex flex-col">
+  <!-- Top Bar -->
+  <header class="bg-white border-b border-slate-200 px-4 py-3 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="bg-sky-600 text-white text-xs font-extrabold px-2.5 py-1 rounded-lg tracking-wide">WEEK 49 · 2026</span>
+        <div>
+          <h1 class="text-base md:text-lg font-extrabold text-slate-800 leading-tight">Global Kids News Lab</h1>
+          <p class="text-xs text-slate-500">Lexile 500L–550L · AI Toys · World Books · Kids' Fashion</p>
+        </div>
+      </div>
+
+      <!-- Story Tabs -->
+      <div id="story-tabs" class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl"></div>
+
+      <!-- Right Controls: Speed + Print -->
+      <div class="flex items-center gap-2">
+        <label class="text-xs font-semibold text-slate-600 hidden sm:inline">語速:</label>
+        <select id="speech-rate" class="text-xs font-semibold bg-slate-100 border border-slate-200 rounded-lg px-2 py-1.5 text-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500">
+          <option value="0.75">0.75x 慢速</option>
+          <option value="0.9" selected>0.90x 適中</option>
+          <option value="1.0">1.00x 標準</option>
+          <option value="1.15">1.15x 進階</option>
+        </select>
+
+        <button onclick="prepareAndPrint()" class="flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-sm transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          列印本篇學習單
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace (iPad Landscape 2-Column) -->
+  <main class="max-w-7xl w-full mx-auto px-4 py-3 flex-1">
+    <div class="ipad-workspace">
+
+      <!-- LEFT COLUMN: Media + Audio Controls + Collapsible Vocab + Full Article -->
+      <section class="ipad-scroll-pane space-y-3 pb-6">
+        <!-- Hero Image Card with Source Link -->
+        <div class="relative rounded-2xl overflow-hidden shadow-sm border border-slate-200 bg-slate-900">
+          <img id="story-image" src="" alt="" class="w-full h-48 object-cover opacity-95" />
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/20 to-transparent"></div>
+          <div class="absolute top-3 left-3 flex items-center gap-2">
+            <span id="story-category" class="bg-sky-500/90 backdrop-blur text-white text-xs font-bold px-2.5 py-0.5 rounded-full"></span>
+            <span id="story-lexile" class="bg-white/90 text-slate-800 text-xs font-bold px-2.5 py-0.5 rounded-full"></span>
+          </div>
+          <div class="absolute bottom-3 left-3 right-3 flex items-end justify-between gap-2">
+            <div>
+              <h2 id="story-title" class="text-white font-extrabold text-lg leading-snug"></h2>
+              <p id="story-subtitle" class="text-slate-200 text-xs mt-0.5"></p>
+            </div>
+            <a id="story-source-link" href="#" target="_blank" rel="noopener noreferrer"
+               class="shrink-0 inline-flex items-center gap-1 bg-white/20 hover:bg-white/30 backdrop-blur-md text-white text-[11px] font-semibold px-2.5 py-1.5 rounded-lg border border-white/25 transition">
+              <span>來源：<span id="story-source-name"></span></span>
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Full Article Audio & Shadowing Bar -->
+        <div class="bg-white rounded-2xl p-3 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <button id="btn-play-all" onclick="togglePlayAll()" class="flex items-center gap-1.5 bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition shadow-sm">
+              <span id="play-all-icon">▶</span>
+              <span id="play-all-label">播放整篇朗讀</span>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button id="btn-record-all" onclick="toggleRecordFull()" class="flex items-center gap-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold px-3 py-2 rounded-xl transition">
+              <span id="rec-all-dot" class="w-2 h-2 rounded-full bg-rose-500"></span>
+              <span id="rec-all-label">整篇跟讀錄音</span>
+            </button>
+            <button id="btn-playback-all" onclick="playFullRecording()" disabled class="disabled:opacity-40 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3 py-2 rounded-xl transition">
+              🎧 回放錄音
+            </button>
+          </div>
+        </div>
+
+        <!-- Option C: Collapsible Core Vocabulary Drawer -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <button onclick="toggleVocabDrawer()" class="w-full px-4 py-2.5 bg-amber-50/80 hover:bg-amber-100/70 flex items-center justify-between text-left transition">
+            <div class="flex items-center gap-2">
+              <span class="text-amber-600 font-extrabold text-sm">📚 本篇精選單字庫 (4 Words · 點擊發音與跟讀)</span>
+            </div>
+            <span id="vocab-toggle-icon" class="text-xs font-bold text-amber-700 bg-amber-200/70 px-2 py-0.5 rounded-md">收合 ▲</span>
+          </button>
+          <div id="vocab-drawer-body" class="p-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5 border-t border-amber-100"></div>
+        </div>
+
+        <!-- Bottom-Left Full Paragraph Reading Box -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Full Article · 整段完整閱讀</h3>
+            <button onclick="toggleFullTranslation()" id="btn-toggle-zh" class="text-xs font-semibold text-sky-600 hover:text-sky-800 bg-sky-50 px-2.5 py-1 rounded-lg transition">
+              顯示中文對照
+            </button>
+          </div>
+          <p id="full-article-en" class="text-sm leading-relaxed text-slate-800 font-medium"></p>
+          <p id="full-article-zh" class="hidden mt-3 pt-3 border-t border-slate-100 text-xs leading-relaxed text-slate-600"></p>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: 10-Sentence Shadowing + 3 Quizzes + Discussion -->
+      <section class="ipad-scroll-pane space-y-4 pb-8">
+        <!-- 10-Sentence Line-by-Line Shadowing -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h3 class="text-sm font-extrabold text-slate-800">🎙️ 逐句點讀與跟讀練習 (<span id="sentence-count">10</span> Sentences)</h3>
+              <p class="text-xs text-slate-500">點擊句中任意單字可單獨發音；點擊麥克風可錄製單句跟讀</p>
+            </div>
+          </div>
+          <div id="sentence-list" class="space-y-2"></div>
+        </div>
+
+        <!-- Integrated 3-Question Reading Comprehension Quiz -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-extrabold text-slate-800">✅ 閱讀理解小測驗 (3 Questions)</h3>
+            <span id="quiz-score-badge" class="text-xs font-bold bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded-full">得分：0 / 3</span>
+          </div>
+          <div id="quiz-container" class="space-y-3"></div>
+        </div>
+
+        <!-- Integrated Critical Thinking & Speaking Prompt -->
+        <div class="bg-gradient-to-br from-slate-800 to-slate-900 text-white rounded-2xl p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-sky-300 uppercase tracking-wider">💬 Think & Speak · 思辨與口說表達</span>
+            <button onclick="speakDiscussionSample()" class="text-xs bg-white/15 hover:bg-white/25 px-2.5 py-1 rounded-lg font-semibold transition">
+              🔊 聽示範回答
+            </button>
+          </div>
+          <p id="discussion-prompt" class="text-sm font-bold text-white mb-2"></p>
+          <div class="bg-white/10 rounded-xl p-3 text-xs text-slate-200 leading-relaxed">
+            <span class="text-amber-300 font-bold">表達句型參考：</span>
+            <span id="discussion-sample"></span>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<!-- ==================== PRINTABLE A4 WORKSHEET (1-2 PAGES) ==================== -->
+<div id="print-worksheet" class="max-w-3xl mx-auto">
+  <div class="border-b-2 border-slate-800 pb-2 mb-3 flex items-end justify-between">
+    <div>
+      <p class="text-[10px] font-bold uppercase tracking-widest text-slate-500">Global Kids Weekly News Worksheet · 2026 Week 49 · Lexile 500L–550L</p>
+      <h1 id="ws-title" class="text-xl font-extrabold text-slate-900 mt-0.5"></h1>
+      <p id="ws-subtitle" class="text-xs text-slate-600"></p>
+    </div>
+    <div class="text-right text-xs text-slate-600">
+      <p>Name: ______________________</p>
+      <p class="mt-1">Date: ______________________</p>
+    </div>
+  </div>
+
+  <!-- Top Section: Image + Source + Full Article -->
+  <div class="grid grid-cols-3 gap-4 mb-4 items-start">
+    <div class="col-span-1">
+      <img id="ws-image" src="" alt="" class="w-full h-36 object-cover rounded-lg border border-slate-300" />
+      <p id="ws-source" class="text-[10px] text-slate-500 mt-1 break-all"></p>
+    </div>
+    <div class="col-span-2 bg-slate-50 p-3 rounded-lg border border-slate-200">
+      <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1.5">Full Article 完整新聞閱讀</h2>
+      <p id="ws-article" class="text-[13px] leading-relaxed text-slate-900"></p>
+    </div>
+  </div>
+
+  <!-- Middle Section: 4 Key Vocabulary -->
+  <div class="mb-4">
+    <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-2 border-b border-slate-300 pb-1">Key Vocabulary 核心單字</h2>
+    <div id="ws-vocab-grid" class="grid grid-cols-2 gap-2.5"></div>
+  </div>
+
+  <!-- Bottom Section: Blank Handwritten Notes Area -->
+  <div>
+    <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1 border-b border-slate-300 pb-1">My Reading Notes & Sentence Practice 閱讀筆記與造句練習</h2>
+    <div class="mt-1">
+      <div class="note-line"></div>
+      <div class="note-line"></div>
+      <div class="note-line"></div>
+      <div class="note-line"></div>
+      <div class="note-line"></div>
+      <div class="note-line"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const stories = [
+  {
+    "id": 0,
+    "tabLabel": "1. AI 玩具新法",
+    "category": "科技新知 · Science & Tech",
+    "lexile": "Lexile 520L",
+    "title": "New Safety Rules for Talking AI Toys",
+    "subtitle": "會說話的 AI 玩具：加州立法保護孩子安全",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Teddy_bear_early_1900s_-_Smithsonian_Museum_of_Natural_History.jpg/1280px-Teddy_bear_early_1900s_-_Smithsonian_Museum_of_Natural_History.jpg",
+    "sourceName": "California State Senate",
+    "sourceUrl": "https://sd18.senate.ca.gov/node/422",
+    "sentences": [
+      {
+        "en": "Many kids love soft plush toys that can talk back.",
+        "zh": "很多孩子喜歡會回話的柔軟絨毛玩具。"
+      },
+      {
+        "en": "Today, some new toys have AI chatbots inside them.",
+        "zh": "現在，有些新玩具裡面裝了 AI 聊天機器人。"
+      },
+      {
+        "en": "These smart toys can answer questions and tell fun stories.",
+        "zh": "這些聰明的玩具會回答問題，也會說有趣的故事。"
+      },
+      {
+        "en": "However, safety experts tested some AI toys and found problems.",
+        "zh": "不過，安全專家測試了一些 AI 玩具，發現了問題。"
+      },
+      {
+        "en": "Some toys said things that were not safe for children.",
+        "zh": "有些玩具說了對孩子不安全的內容。"
+      },
+      {
+        "en": "Experts also worry kids may think a toy is a real friend.",
+        "zh": "專家也擔心孩子可能會把玩具當成真正的朋友。"
+      },
+      {
+        "en": "Parents want to keep their children's voices and secrets private.",
+        "zh": "家長希望孩子的聲音和秘密能保持隱私。"
+      },
+      {
+        "en": "Because of this, California made a strict new law.",
+        "zh": "因此，美國加州訂了一條嚴格的新法律。"
+      },
+      {
+        "en": "Starting in January 2027, companies there cannot make or sell these toys.",
+        "zh": "從 2027 年 1 月起，那裡的公司不能製造或販賣這類玩具。"
+      },
+      {
+        "en": "The law covers chatbot toys made for kids under sixteen.",
+        "zh": "這條法律管的是給 16 歲以下孩子玩、內建聊天機器人的玩具。"
+      },
+      {
+        "en": "The rule will last until 2031.",
+        "zh": "這項規定會持續到 2031 年。"
+      },
+      {
+        "en": "Until then, experts hope to make better safety rules for smart toys.",
+        "zh": "在那之前，專家希望為聰明玩具訂出更好的安全規則。"
+      }
+    ],
+    "vocab": [
+      {
+        "word": "plush",
+        "phonetic": "/plʌʃ/",
+        "pos": "adj.",
+        "meaning": "絨毛的；長毛絨的",
+        "example": "My little sister sleeps with a plush bunny."
+      },
+      {
+        "word": "expert",
+        "phonetic": "/ˈek.spɝːt/",
+        "pos": "n.",
+        "meaning": "專家",
+        "example": "An expert tested the toy to check if it was safe."
+      },
+      {
+        "word": "private",
+        "phonetic": "/ˈpraɪ.vət/",
+        "pos": "adj.",
+        "meaning": "私人的；隱私的",
+        "example": "Please keep your password private."
+      },
+      {
+        "word": "strict",
+        "phonetic": "/strɪkt/",
+        "pos": "adj.",
+        "meaning": "嚴格的",
+        "example": "Our school has strict rules about phones."
+      }
+    ],
+    "quizzes": [
+      {
+        "q": "1. Why are experts worried about AI toys?",
+        "options": [
+          "They are too loud",
+          "Kids may think a toy is a real friend",
+          "Their batteries are too big"
+        ],
+        "answer": 1,
+        "explanation": "文中第 6 句提到專家擔心孩子會把玩具當成真正的朋友（think a toy is a real friend）。"
+      },
+      {
+        "q": "2. When does California's new law start?",
+        "options": [
+          "January 2026",
+          "January 2027",
+          "January 2031"
+        ],
+        "answer": 1,
+        "explanation": "文中第 9 句提到新法從 2027 年 1 月（January 2027）開始；2031 年是規定結束的時間。"
+      },
+      {
+        "q": "3. Which toys does the law cover?",
+        "options": [
+          "All toys with batteries",
+          "Chatbot toys made for kids under 16",
+          "Toys made for adults"
+        ],
+        "answer": 1,
+        "explanation": "文中第 10 句提到法律管的是給 16 歲以下孩子玩、內建聊天機器人的玩具（chatbot toys made for kids under sixteen）。"
+      }
+    ],
+    "discussion": {
+      "prompt": "Would you like a toy that can talk to you? Why or why not?",
+      "sample": "I would like a talking toy for stories, but I still want to play with my real friends."
+    }
+  },
+  {
+    "id": 1,
+    "tabLabel": "2. 兒童布克獎",
+    "category": "國家人文小知識 · World Culture (UK)",
+    "lexile": "Lexile 530L",
+    "title": "The UK Launches a New Prize Just for Kids' Books",
+    "subtitle": "英國首屆兒童布克獎：「八強」決選書單出爐",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Children%27s_books_%28Unsplash%29.jpg/1280px-Children%27s_books_%28Unsplash%29.jpg",
+    "sourceName": "The Booker Prizes",
+    "sourceUrl": "https://thebookerprizes.com/the-booker-library/features/everything-you-need-to-know-about-the-childrens-booker-prize-2027",
+    "sentences": [
+      {
+        "en": "In the United Kingdom, a famous book group started a new prize.",
+        "zh": "在英國，一個有名的圖書組織創立了一個新獎項。"
+      },
+      {
+        "en": "It is called the Children's Booker Prize.",
+        "zh": "它叫做「兒童布克獎」。"
+      },
+      {
+        "en": "For many years, the Booker Prize only gave awards to adult books.",
+        "zh": "多年來，布克獎只頒給大人看的書。"
+      },
+      {
+        "en": "Now, books for kids ages eight to twelve can win too!",
+        "zh": "現在，給 8 到 12 歲孩子看的書也能得獎了！"
+      },
+      {
+        "en": "The judges just picked eight books for the shortlist.",
+        "zh": "評審剛剛選出了八本書進入決選名單。"
+      },
+      {
+        "en": "People call these books the \"Great Eight.\"",
+        "zh": "大家把這八本書稱為「八強」。"
+      },
+      {
+        "en": "One book is Hometown by Shaun Tan, an artist from Australia.",
+        "zh": "其中一本是澳洲畫家陳志勇（Shaun Tan）的《Hometown》。"
+      },
+      {
+        "en": "Some children will also help choose the winner as judges.",
+        "zh": "有些孩子也會擔任評審，幫忙選出得獎作品。"
+      },
+      {
+        "en": "The winner will be announced in London on February 2, 2027.",
+        "zh": "得獎作品將在 2027 年 2 月 2 日於倫敦公布。"
+      },
+      {
+        "en": "The winning writer will get fifty thousand British pounds.",
+        "zh": "得獎的作者會獲得五萬英鎊。"
+      },
+      {
+        "en": "Organizers hope the prize will get more kids excited about reading.",
+        "zh": "主辦單位希望這個獎能讓更多孩子愛上閱讀。"
+      }
+    ],
+    "vocab": [
+      {
+        "word": "prize",
+        "phonetic": "/praɪz/",
+        "pos": "n.",
+        "meaning": "獎；獎金",
+        "example": "She won a prize for her short story."
+      },
+      {
+        "word": "judge",
+        "phonetic": "/dʒʌdʒ/",
+        "pos": "n.",
+        "meaning": "評審；裁判",
+        "example": "The judges read every book carefully."
+      },
+      {
+        "word": "shortlist",
+        "phonetic": "/ˈʃɔːrt.lɪst/",
+        "pos": "n.",
+        "meaning": "決選名單",
+        "example": "Eight books made it onto the shortlist."
+      },
+      {
+        "word": "announce",
+        "phonetic": "/əˈnaʊns/",
+        "pos": "v.",
+        "meaning": "宣布；公布",
+        "example": "They will announce the winner next year."
+      }
+    ],
+    "quizzes": [
+      {
+        "q": "1. Who are the books in this new prize written for?",
+        "options": [
+          "Babies and toddlers",
+          "Kids ages eight to twelve",
+          "College students"
+        ],
+        "answer": 1,
+        "explanation": "文中第 4 句提到給 8 到 12 歲孩子（kids ages eight to twelve）看的書也能得獎。"
+      },
+      {
+        "q": "2. Who will also help choose the winner?",
+        "options": [
+          "Only famous actors",
+          "Some children",
+          "Only the writers"
+        ],
+        "answer": 1,
+        "explanation": "文中第 8 句提到有些孩子（some children）也會擔任評審。"
+      },
+      {
+        "q": "3. When will the winner be announced?",
+        "options": [
+          "November 24, 2026",
+          "February 2, 2027",
+          "December 25, 2027"
+        ],
+        "answer": 1,
+        "explanation": "文中第 9 句提到得獎作品將在 2027 年 2 月 2 日（February 2, 2027）公布。"
+      }
+    ],
+    "discussion": {
+      "prompt": "What book would you choose for a kids' book prize? Why?",
+      "sample": "I would choose my favorite adventure book, because it is exciting and full of surprises."
+    }
+  },
+  {
+    "id": 2,
+    "tabLabel": "3. 童裝新趨勢",
+    "category": "時尚流行 · Fashion & Lifestyle",
+    "lexile": "Lexile 510L",
+    "title": "Comfort and Nature Rule 2026 Kids' Fashion",
+    "subtitle": "2026 童裝流行：舒適與自然當道",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Children%27s_Clothing_%285795702508%29.jpg/1280px-Children%27s_Clothing_%285795702508%29.jpg",
+    "sourceName": "",
+    "sourceUrl": "",
+    "sentences": [
+      {
+        "en": "What are kids wearing to school and the park this year?",
+        "zh": "今年孩子們都穿什麼去上學和去公園呢？"
+      },
+      {
+        "en": "Many designers say comfort is the number one trend.",
+        "zh": "很多設計師說，舒適是第一名的流行趨勢。"
+      },
+      {
+        "en": "Stiff dresses and tight pants are not as popular now.",
+        "zh": "硬挺的洋裝和緊身褲現在沒那麼流行了。"
+      },
+      {
+        "en": "Instead, kids love loose shirts and stretchy pants.",
+        "zh": "孩子們反而喜歡寬鬆的上衣和有彈性的褲子。"
+      },
+      {
+        "en": "Matching two-piece sets are also a big hit.",
+        "zh": "成套的兩件式套裝也很受歡迎。"
+      },
+      {
+        "en": "They are easy to pick out in the morning.",
+        "zh": "早上很容易就能挑好要穿什麼。"
+      },
+      {
+        "en": "Soft fabrics like cotton and linen are popular too.",
+        "zh": "棉和麻這類柔軟的布料也很流行。"
+      },
+      {
+        "en": "These fabrics let your skin breathe when you run and play.",
+        "zh": "這些布料讓你跑跑跳跳時皮膚也能透氣。"
+      },
+      {
+        "en": "Warm, calm colors like sage green and butter yellow are trendy.",
+        "zh": "鼠尾草綠和奶油黃這類溫暖、柔和的顏色很流行。"
+      },
+      {
+        "en": "Some brands also use recycled materials to help the planet.",
+        "zh": "有些品牌也使用回收材料來幫助地球。"
+      },
+      {
+        "en": "Today, looking stylish means feeling free to move and play!",
+        "zh": "現在，穿得有型就是能自在地活動和玩耍！"
+      }
+    ],
+    "vocab": [
+      {
+        "word": "trend",
+        "phonetic": "/trend/",
+        "pos": "n.",
+        "meaning": "趨勢；流行",
+        "example": "Comfort is the biggest fashion trend this year."
+      },
+      {
+        "word": "stiff",
+        "phonetic": "/stɪf/",
+        "pos": "adj.",
+        "meaning": "硬挺的；僵硬的",
+        "example": "These new jeans feel stiff and hard to move in."
+      },
+      {
+        "word": "fabric",
+        "phonetic": "/ˈfæb.rɪk/",
+        "pos": "n.",
+        "meaning": "布料",
+        "example": "Cotton is a soft fabric that feels nice on skin."
+      },
+      {
+        "word": "recycled",
+        "phonetic": "/ˌriːˈsaɪ.kəld/",
+        "pos": "adj.",
+        "meaning": "回收再製的",
+        "example": "This jacket is made from recycled bottles."
+      }
+    ],
+    "quizzes": [
+      {
+        "q": "1. What is the number one trend in kids' fashion?",
+        "options": [
+          "Heavy winter coats",
+          "Comfort",
+          "Tight party suits"
+        ],
+        "answer": 1,
+        "explanation": "文中第 2 句提到舒適（comfort）是第一名的流行趨勢。"
+      },
+      {
+        "q": "2. Why are cotton and linen good for playing?",
+        "options": [
+          "They never get dirty",
+          "They let your skin breathe",
+          "They glow in the dark"
+        ],
+        "answer": 1,
+        "explanation": "文中第 8 句提到這些布料讓皮膚透氣（let your skin breathe）。"
+      },
+      {
+        "q": "3. Why do kids like matching two-piece sets?",
+        "options": [
+          "They are easy to pick out in the morning",
+          "They are very expensive",
+          "They are only for parties"
+        ],
+        "answer": 0,
+        "explanation": "文中第 5、6 句提到成套的衣服早上很容易挑（easy to pick out in the morning）。"
+      }
+    ],
+    "discussion": {
+      "prompt": "What clothes do you feel most comfortable in? Why?",
+      "sample": "I feel most comfortable in a soft T-shirt and joggers, because I can run and play easily."
+    }
+  }
+];
+
+let currentStoryIdx = 0;
+let isPlayingAll = false;
+let showTranslation = false;
+let vocabOpen = true;
+let quizAnswers = [{}, {}, {}];
+
+// MediaRecorder state
+let mediaRecorder = null;
+let audioChunks = [];
+let fullAudioUrl = null;
+let sentenceAudioUrls = {};
+let activeRecordingTarget = null;
+let pendingRecordingTarget = null; // 錄音中按了另一個麥克風：停掉目前的，接著錄新的
+
+function init() {
+  renderTabs();
+  loadStory(0);
+}
+
+function renderTabs() {
+  const container = document.getElementById('story-tabs');
+  container.innerHTML = stories.map((s, idx) => `
+    <button onclick="loadStory(${idx})"
+      class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${idx === currentStoryIdx ? 'bg-white text-sky-700 shadow-sm' : 'text-slate-600 hover:text-slate-900'}">
+      ${s.tabLabel}
+    </button>
+  `).join('');
+}
+
+function loadStory(idx) {
+  stopSpeech();
+  currentStoryIdx = idx;
+  renderTabs();
+  const s = stories[idx];
+
+  document.getElementById('story-image').src = s.image;
+  document.getElementById('story-image').alt = s.title;
+  document.getElementById('story-category').textContent = s.category;
+  document.getElementById('story-lexile').textContent = s.lexile;
+  document.getElementById('story-title').textContent = s.title;
+  document.getElementById('story-subtitle').textContent = s.subtitle;
+  document.getElementById('story-source-name').textContent = s.sourceName;
+  document.getElementById('story-source-link').href = s.sourceUrl || '#';
+  document.getElementById('story-source-link').style.display = s.sourceUrl ? '' : 'none';
+  document.getElementById('sentence-count').textContent = s.sentences.length;
+
+  fullAudioUrl = null;
+  sentenceAudioUrls = {};
+  document.getElementById('btn-playback-all').disabled = true;
+
+  const fullEnEl = document.getElementById('full-article-en');
+  fullEnEl.innerHTML = s.sentences.map((item, sIdx) =>
+    `<span id="full-sent-${sIdx}" class="transition-colors">${wrapClickableWords(item.en)}</span>`
+  ).join(' ');
+
+  document.getElementById('full-article-zh').textContent = s.sentences.map(item => item.zh).join('');
+
+  renderVocabDrawer(s.vocab);
+  renderSentenceList(s.sentences);
+  renderQuizzes(s.quizzes);
+
+  document.getElementById('discussion-prompt').textContent = s.discussion.prompt;
+  document.getElementById('discussion-sample').textContent = s.discussion.sample;
+}
+
+function wrapClickableWords(sentence) {
+  return sentence.split(' ').map(token => {
+    const clean = token.replace(/[^a-zA-Z'-]/g, '');
+    if (!clean) return token;
+    return `<span class="clickable-word" onclick="speakWord('${clean.replace(/'/g, "\\'")}', event)" title="點擊聽單字發音">${token}</span>`;
+  }).join(' ');
+}
+
+function renderVocabDrawer(vocabList) {
+  const container = document.getElementById('vocab-drawer-body');
+  container.innerHTML = vocabList.map(v => `
+    <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-2.5 flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between gap-1">
+          <div class="flex items-baseline gap-1.5">
+            <span class="font-extrabold text-sm text-sky-800">${v.word}</span>
+            <span class="text-[11px] text-slate-400 font-mono">${v.phonetic}</span>
+            <span class="text-[10px] font-bold bg-slate-200 text-slate-700 px-1.5 rounded">${v.pos}</span>
+          </div>
+          <div class="flex items-center gap-1">
+            <button onclick="speakText('${v.word}', 0.8)" class="p-1 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-700 text-xs" title="單字發音">🔊</button>
+            <button onclick="speakText('${v.example.replace(/'/g, "\\'")}', 0.85)" class="p-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-800 text-[10px] font-bold px-1.5" title="例句發音">例句</button>
+          </div>
+        </div>
+        <p class="text-xs font-bold text-slate-700 mt-1">${v.meaning}</p>
+      </div>
+      <p class="text-[11px] text-slate-500 italic mt-1 leading-snug">"${v.example}"</p>
+    </div>
+  `).join('');
+}
+
+function toggleVocabDrawer() {
+  vocabOpen = !vocabOpen;
+  const body = document.getElementById('vocab-drawer-body');
+  const icon = document.getElementById('vocab-toggle-icon');
+  body.classList.toggle('hidden', !vocabOpen);
+  icon.textContent = vocabOpen ? '收合 ▲' : '展開 ▼';
+}
+
+function toggleFullTranslation() {
+  showTranslation = !showTranslation;
+  const zhEl = document.getElementById('full-article-zh');
+  const btn = document.getElementById('btn-toggle-zh');
+  zhEl.classList.toggle('hidden', !showTranslation);
+  btn.textContent = showTranslation ? '隱藏中文對照' : '顯示中文對照';
+}
+
+function renderSentenceList(sentences) {
+  const container = document.getElementById('sentence-list');
+  container.innerHTML = sentences.map((item, idx) => `
+    <div id="row-sent-${idx}" class="p-2.5 rounded-xl border border-slate-100 bg-slate-50/70 hover:bg-sky-50/40 transition flex items-start justify-between gap-2.5">
+      <div class="flex items-start gap-2.5 flex-1">
+        <span class="shrink-0 w-5 h-5 rounded-full bg-slate-200 text-slate-700 text-[11px] font-bold flex items-center justify-center mt-0.5">${idx + 1}</span>
+        <div>
+          <p class="text-sm font-medium text-slate-800 leading-relaxed">${wrapClickableWords(item.en)}</p>
+          <p class="text-xs text-slate-500 mt-0.5">${item.zh}</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1 shrink-0">
+        <button onclick="speakSingleSentence(${idx})" class="p-1.5 rounded-lg bg-white border border-slate-200 hover:border-sky-400 text-sky-600 text-xs shadow-sm" title="單句朗讀">
+          🔊
+        </button>
+        <button id="rec-btn-${idx}" onclick="toggleRecordSentence(${idx})" class="p-1.5 rounded-lg bg-white border border-slate-200 hover:border-rose-400 text-rose-600 text-xs shadow-sm" title="單句跟讀錄音">
+          🎙️
+        </button>
+        <button id="play-rec-${idx}" onclick="playSentenceRecording(${idx})" disabled class="disabled:opacity-30 p-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs" title="回放我的跟讀">
+          ▶
+        </button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderQuizzes(quizzes) {
+  const container = document.getElementById('quiz-container');
+  const saved = quizAnswers[currentStoryIdx] || {};
+
+  container.innerHTML = quizzes.map((qItem, qIdx) => {
+    const chosen = saved[qIdx];
+    const isAnswered = chosen !== undefined;
+    return `
+      <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/60">
+        <p class="text-xs font-extrabold text-slate-800 mb-2">${qItem.q}</p>
+        <div class="space-y-1.5">
+          ${qItem.options.map((opt, oIdx) => {
+            let btnClass = "bg-white border-slate-200 text-slate-700 hover:bg-sky-50";
+            if (isAnswered) {
+              if (oIdx === qItem.answer) {
+                btnClass = "bg-emerald-50 border-emerald-500 text-emerald-900 font-bold";
+              } else if (oIdx === chosen) {
+                btnClass = "bg-rose-50 border-rose-500 text-rose-900";
+              } else {
+                btnClass = "bg-white border-slate-200 text-slate-400";
+              }
+            }
+            return `
+              <button onclick="selectQuizOption(${qIdx}, ${oIdx})"
+                class="w-full text-left text-xs px-3 py-2 rounded-lg border transition flex items-center justify-between ${btnClass}">
+                <span>${String.fromCharCode(65 + oIdx)}. ${opt}</span>
+                ${isAnswered && oIdx === qItem.answer ? '<span>✔</span>' : ''}
+                ${isAnswered && oIdx === chosen && oIdx !== qItem.answer ? '<span>✘</span>' : ''}
+              </button>
+            `;
+          }).join('')}
+        </div>
+        ${isAnswered ? `<p class="mt-2 text-[11px] text-slate-600 bg-white p-2 rounded-lg border border-slate-200">💡 ${qItem.explanation}</p>` : ''}
+      </div>
+    `;
+  }).join('');
+
+  updateScoreBadge();
+}
+
+function selectQuizOption(qIdx, oIdx) {
+  quizAnswers[currentStoryIdx][qIdx] = oIdx;
+  renderQuizzes(stories[currentStoryIdx].quizzes);
+}
+
+function updateScoreBadge() {
+  const s = stories[currentStoryIdx];
+  const saved = quizAnswers[currentStoryIdx] || {};
+  let score = 0;
+  s.quizzes.forEach((q, idx) => {
+    if (saved[idx] === q.answer) score++;
+  });
+  document.getElementById('quiz-score-badge').textContent = `得分：${score} / ${s.quizzes.length}`;
+}
+
+// ==================== SPEECH SYNTHESIS (TTS) ====================
+function getRate() {
+  return parseFloat(document.getElementById('speech-rate').value) || 0.9;
+}
+
+function clearHighlights() {
+  document.querySelectorAll('.sentence-highlight').forEach(el => el.classList.remove('sentence-highlight'));
+}
+
+function highlightSentence(idx) {
+  clearHighlights();
+  const fullSpan = document.getElementById(`full-sent-${idx}`);
+  const rowDiv = document.getElementById(`row-sent-${idx}`);
+  if (fullSpan) fullSpan.classList.add('sentence-highlight');
+  if (rowDiv) {
+    rowDiv.classList.add('sentence-highlight');
+    rowDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+}
+
+function stopSpeech() {
+  window.speechSynthesis.cancel();
+  isPlayingAll = false;
+  clearHighlights();
+  document.getElementById('play-all-icon').textContent = '▶';
+  document.getElementById('play-all-label').textContent = '播放整篇朗讀';
+}
+
+function speakWord(word, event) {
+  if (event) event.stopPropagation();
+  stopSpeech();
+  const utter = new SpeechSynthesisUtterance(word);
+  utter.lang = 'en-US';
+  utter.rate = 0.78;
+  window.speechSynthesis.speak(utter);
+}
+
+function speakText(text, customRate) {
+  stopSpeech();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'en-US';
+  utter.rate = customRate || getRate();
+  window.speechSynthesis.speak(utter);
+}
+
+function speakSingleSentence(idx) {
+  stopSpeech();
+  const sentence = stories[currentStoryIdx].sentences[idx].en;
+  highlightSentence(idx);
+  const utter = new SpeechSynthesisUtterance(sentence);
+  utter.lang = 'en-US';
+  utter.rate = getRate();
+  utter.onend = () => clearHighlights();
+  window.speechSynthesis.speak(utter);
+}
+
+function togglePlayAll() {
+  if (isPlayingAll) {
+    stopSpeech();
+    return;
+  }
+  isPlayingAll = true;
+  document.getElementById('play-all-icon').textContent = '⏹';
+  document.getElementById('play-all-label').textContent = '停止朗讀';
+  playSentenceChain(0);
+}
+
+function playSentenceChain(idx) {
+  const sentences = stories[currentStoryIdx].sentences;
+  if (!isPlayingAll || idx >= sentences.length) {
+    stopSpeech();
+    return;
+  }
+  highlightSentence(idx);
+  const utter = new SpeechSynthesisUtterance(sentences[idx].en);
+  utter.lang = 'en-US';
+  utter.rate = getRate();
+  utter.onend = () => {
+    if (!isPlayingAll) return;
+    setTimeout(() => playSentenceChain(idx + 1), 550);
+  };
+  window.speechSynthesis.speak(utter);
+}
+
+function speakDiscussionSample() {
+  speakText(stories[currentStoryIdx].discussion.sample, getRate());
+}
+
+// ==================== SHADOWING RECORDING (MediaRecorder) ====================
+async function startRecording(target) {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    audioChunks = [];
+    activeRecordingTarget = target;
+    mediaRecorder = new MediaRecorder(stream);
+
+    mediaRecorder.ondataavailable = e => {
+      if (e.data.size > 0) audioChunks.push(e.data);
+    };
+
+    mediaRecorder.onstop = () => {
+      const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || (audioChunks[0] && audioChunks[0].type) || 'audio/mp4' });
+      const url = URL.createObjectURL(blob);
+      if (activeRecordingTarget === 'all') {
+        fullAudioUrl = url;
+        document.getElementById('btn-playback-all').disabled = false;
+        document.getElementById('rec-all-label').textContent = '整篇跟讀錄音';
+      } else if (typeof activeRecordingTarget === 'number') {
+        const idx = activeRecordingTarget;
+        sentenceAudioUrls[idx] = url;
+        document.getElementById(`play-rec-${idx}`).disabled = false;
+        document.getElementById(`rec-btn-${idx}`).textContent = '🎙️';
+      }
+      stream.getTracks().forEach(t => t.stop());
+      activeRecordingTarget = null;
+      if (pendingRecordingTarget !== null) {
+        const next = pendingRecordingTarget;
+        pendingRecordingTarget = null;
+        startRecording(next);
+      }
+    };
+
+    mediaRecorder.start();
+    if (target === 'all') {
+      document.getElementById('rec-all-label').textContent = '錄音中...點擊停止';
+    } else {
+      document.getElementById(`rec-btn-${target}`).textContent = '⏹';
+    }
+  } catch (err) {
+    alert('請允許瀏覽器使用麥克風權限，即可進行跟讀錄音練習！');
+  }
+}
+
+function toggleRecordFull() {
+  if (mediaRecorder && mediaRecorder.state === 'recording') {
+    if (activeRecordingTarget !== 'all') pendingRecordingTarget = 'all';
+    mediaRecorder.stop();
+  } else {
+    stopSpeech();
+    startRecording('all');
+  }
+}
+
+function playFullRecording() {
+  if (fullAudioUrl) new Audio(fullAudioUrl).play();
+}
+
+function toggleRecordSentence(idx) {
+  if (mediaRecorder && mediaRecorder.state === 'recording') {
+    if (activeRecordingTarget !== idx) pendingRecordingTarget = idx;
+    mediaRecorder.stop();
+  } else {
+    stopSpeech();
+    startRecording(idx);
+  }
+}
+
+function playSentenceRecording(idx) {
+  if (sentenceAudioUrls[idx]) new Audio(sentenceAudioUrls[idx]).play();
+}
+
+// ==================== A4 PRINT WORKSHEET ====================
+function prepareAndPrint() {
+  const s = stories[currentStoryIdx];
+  document.getElementById('ws-title').textContent = s.title;
+  document.getElementById('ws-subtitle').textContent = s.subtitle;
+  document.getElementById('ws-image').src = s.image;
+  document.getElementById('ws-source').textContent = s.sourceUrl ? `Source: ${s.sourceName} (${s.sourceUrl})` : '';
+  document.getElementById('ws-article').textContent = s.sentences.map(item => item.en).join(' ');
+
+  document.getElementById('ws-vocab-grid').innerHTML = s.vocab.map(v => `
+    <div class="border border-slate-300 rounded-md p-2 bg-white">
+      <div class="flex items-baseline justify-between">
+        <span class="font-bold text-sm text-slate-900">${v.word} <span class="text-xs font-normal text-slate-500">${v.phonetic} (${v.pos})</span></span>
+        <span class="text-xs font-bold text-slate-800">${v.meaning}</span>
+      </div>
+      <p class="text-[11px] text-slate-600 italic mt-0.5">"${v.example}"</p>
+    </div>
+  `).join('');
+
+  window.print();
+}
+
+window.addEventListener('DOMContentLoaded', init);
+</script>
+  <script>window.KWN_ARTICLES=["New Safety Rules for Talking AI Toys", "The UK Launches a New Prize Just for Kids' Books", "Comfort and Nature Rule 2026 Kids' Fashion"]</script>
+  <script src="../stars.js"></script>
+  <script src="../rec-save.js"></script>
+</body>
+</html>
