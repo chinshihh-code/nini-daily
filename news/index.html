@@ -7,26 +7,44 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500..700&family=Nunito:wght@400..800&family=Noto+Sans+TC:wght@400;700&display=swap">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#FFF8EC;color:#1F2A44;font-family:'Nunito','Noto Sans TC',Arial,sans-serif}
-header{background:#1F2A44;color:#FFF8EC;padding:36px 20px 40px;text-align:center}
-h1{font-family:'Fredoka',Arial,sans-serif;font-size:44px;margin:0}
-header p{color:#C9D6EE;font-size:18px;margin:8px 0 0}
-main{max-width:760px;margin:0 auto;padding:28px 20px 60px}
-h2{font-family:'Fredoka','Noto Sans TC',Arial,sans-serif;font-size:26px;margin:0 0 14px}
-.list{display:flex;flex-direction:column;gap:14px}
-.issue{display:flex;align-items:center;gap:16px;background:#fff;border:2px solid #F0E3CC;border-radius:20px;padding:18px 20px;text-decoration:none;color:#1F2A44}
-.issue:hover{border-color:#2563C9}
-.issue .d{flex:0 0 auto;background:#FFC857;border-radius:14px;padding:8px 12px;font-family:'Fredoka',Arial,sans-serif;font-weight:700;text-align:center;line-height:1.1}
-.issue .d small{display:block;font-size:13px;font-weight:600}
-.issue .t{font-weight:800;font-size:19px}
-.issue .s{color:#4A5568;font-size:15px;margin-top:2px}
-.issue.latest{border-color:#FF8A4C;background:#FFF4EA}
-.new{display:inline-block;background:#FF8A4C;color:#1F2A44;font-size:12px;font-weight:800;border-radius:99px;padding:2px 10px;margin-left:8px;vertical-align:middle}
-.empty{background:#fff;border:2px dashed #F0E3CC;border-radius:20px;padding:28px;text-align:center;color:#4A5568}
-.plan{background:#FFF1C9;border:2px solid #FFC857;border-radius:18px;padding:16px 18px;margin-bottom:24px;line-height:1.6}
-.prog{flex:0 0 auto;margin-left:auto;font-weight:800;font-size:14px;border-radius:99px;padding:4px 10px;background:#EEF0F4;color:#4A5568}
-.prog.full{background:#C6EBD1;color:#1E5B34}
-.back{display:inline-block;margin-top:28px;color:#2563C9;font-weight:800;text-decoration:none}
+body{margin:0;color:#3D2B4F;font-family:'Nunito','Noto Sans TC',Arial,sans-serif;font-size:19px;
+  background:#FFF5FA radial-gradient(#FBD3E6 1.4px,transparent 1.4px) 0 0/24px 24px}
+header{background:linear-gradient(120deg,#FF9CC8,#B9A0FF);color:#fff;padding:40px 20px 46px;text-align:center;
+  border-radius:0 0 36px 36px;box-shadow:0 8px 22px rgba(232,85,154,.25);position:relative;overflow:hidden}
+header::before{content:"⭐ ✨ 🌸";position:absolute;left:18px;top:14px;font-size:22px;opacity:.9}
+header::after{content:"🌍 📚 🎧";position:absolute;right:18px;bottom:14px;font-size:22px;opacity:.9}
+h1{font-family:'Fredoka',Arial,sans-serif;font-size:52px;margin:0;text-shadow:0 3px 0 rgba(209,63,133,.35)}
+header p{color:#fff;font-size:21px;font-weight:700;margin:10px 0 0}
+main{max-width:780px;margin:0 auto;padding:30px 20px 70px}
+h2{font-family:'Fredoka','Noto Sans TC',Arial,sans-serif;font-size:30px;margin:0 0 16px;color:#D13F85}
+.list{display:flex;flex-direction:column;gap:16px}
+.issue{position:relative;display:flex;align-items:center;gap:18px;background:#fff;border:3px solid #F6CDE0;border-radius:26px;
+  padding:20px 22px;text-decoration:none;color:#3D2B4F;box-shadow:0 6px 16px rgba(142,108,240,.12);transition:transform .15s}
+.issue:hover{border-color:#E8559A;transform:translateY(-2px)}
+.issue:active{transform:scale(.98)}
+.issue .d{flex:0 0 auto;background:linear-gradient(135deg,#FFD3E7,#E4D8FF);border-radius:18px;padding:10px 14px;
+  font-family:'Fredoka',Arial,sans-serif;font-weight:700;font-size:22px;text-align:center;line-height:1.1;color:#D13F85}
+.issue .d small{display:block;font-size:14px;font-weight:600;color:#8E6CF0}
+.issue .t{font-family:'Fredoka','Noto Sans TC',sans-serif;font-weight:700;font-size:23px}
+.issue .s{color:#7A5C8F;font-size:17px;margin-top:4px;line-height:1.45}
+.issue.latest{border-color:#E8559A;background:#FFF0F7}
+.new{display:inline-block;background:#E8559A;color:#fff;font-size:14px;font-weight:800;border-radius:99px;padding:3px 12px;margin-left:8px;vertical-align:middle}
+.empty{background:#fff;border:3px dashed #F6CDE0;border-radius:26px;padding:30px;text-align:center;color:#7A5C8F}
+.plan{background:#F1EAFF;border:3px solid #C9B6FF;border-radius:24px;padding:18px 20px;margin-bottom:26px;line-height:1.65}
+.prog{flex:0 0 auto;margin-left:auto;font-weight:800;font-size:16px;border-radius:99px;padding:6px 12px;background:#F3EEF8;color:#7A5C8F}
+.prog.full{background:#C9F2DF;color:#1E7A52}
+.back{display:inline-block;margin-top:30px;background:#fff;border:3px solid #E8559A;border-radius:99px;padding:10px 20px;color:#D13F85;font-weight:800;text-decoration:none}
+.foot{text-align:center;color:#7A5C8F;margin-top:30px}
+.hide-btn{flex:0 0 auto;margin-left:6px;border:0;border-radius:14px;background:#FFE6F1;color:#C0306F;font:800 16px 'Nunito','Noto Sans TC',sans-serif;
+  padding:10px 12px;cursor:pointer;min-width:48px}
+.hide-btn.confirm{background:#E8559A;color:#fff}
+.prog+.hide-btn{margin-left:6px}
+.issue:not(:has(.prog)) .hide-btn{margin-left:auto}
+.issue.is-hidden{display:none}
+.show-hidden .issue.is-hidden{display:flex;opacity:.55;border-style:dashed}
+.hidden-bar{margin-top:18px;text-align:center}
+.hidden-bar button{border:2px solid #C9B6FF;background:#fff;color:#8E6CF0;border-radius:99px;padding:9px 18px;font:800 16px 'Nunito','Noto Sans TC',sans-serif;cursor:pointer}
+@media (max-width:560px){h1{font-size:40px}.issue{flex-wrap:wrap}.issue .t{font-size:20px}}
 </style>
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../icons/icon-180.png">
@@ -60,6 +78,47 @@ h2{font-family:'Fredoka','Noto Sans TC',Arial,sans-serif;font-size:26px;margin:0
 (function(){var recs={};try{recs=(JSON.parse(localStorage.getItem('magicCastleRoutine_v2_oct')||'{}')||{}).newsRecords||{};}catch(e){}
 document.querySelectorAll('#issues .issue').forEach(function(a){var w=(a.getAttribute('href')||'').replace(/\/$/,'');var r=recs[w];var c=0;if(r&&r.done){for(var k in r.done)if(r.done[k])c++;}var full=r&&r.bonus;a.insertAdjacentHTML('beforeend','<span class="prog'+(full?' full':'')+'">'+(full?'🏆 3/3 · +8⭐':'⭐ '+c+'/3')+'</span>');});
 var l=document.querySelectorAll('#issues .issue');if(l.length){document.getElementById('empty').style.display='none';l[0].classList.add('latest');var t=l[0].querySelector('.t');if(t)t.insertAdjacentHTML('beforeend','<span class="new">NEW</span>');}})();
+</script>
+<script>
+/* 🗑️ 隱藏週數：只在這台裝置上隱藏（存在瀏覽器裡），可用「顯示已隱藏」救回 */
+(function(){
+  var KEY='kwnHiddenWeeks', hidden=[];
+  try{hidden=JSON.parse(localStorage.getItem(KEY)||'[]')||[];}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(hidden));}catch(e){}}
+  var list=document.getElementById('issues'), bar=document.createElement('div');
+  bar.className='hidden-bar'; list.parentNode.insertBefore(bar,list.nextSibling);
+  var timer=null;
+  function week(a){return (a.getAttribute('href')||'').replace(/\/$/,'');}
+  function refresh(){
+    var n=0;
+    list.querySelectorAll('.issue').forEach(function(a){
+      var h=hidden.indexOf(week(a))>=0; a.classList.toggle('is-hidden',h); if(h)n++;
+      var b=a.querySelector('.hide-btn'); b.classList.remove('confirm');
+      b.textContent=h?'↩️ 救回':'🗑️'; b.setAttribute('aria-label',h?'取消隱藏':'隱藏這一週');
+    });
+    var show=list.classList.contains('show-hidden');
+    bar.innerHTML=n?'<button type="button">'+(show?'收起已隱藏的週數':'👀 顯示已隱藏（'+n+'）')+'</button>':'';
+    if(!n)list.classList.remove('show-hidden');
+    var vis=list.querySelectorAll('.issue:not(.is-hidden)').length, e=document.getElementById('empty');
+    if(e)e.style.display=vis?'none':'block';
+    if(e&&!vis)e.textContent='所有週數都隱藏了，按下方「顯示已隱藏」可以救回來。';
+  }
+  list.querySelectorAll('.issue').forEach(function(a){
+    var b=document.createElement('button'); b.type='button'; b.className='hide-btn'; a.appendChild(b);
+    b.addEventListener('click',function(ev){
+      ev.preventDefault(); ev.stopPropagation();
+      var w=week(a), i=hidden.indexOf(w);
+      if(i>=0){hidden.splice(i,1);save();refresh();return;}
+      if(!b.classList.contains('confirm')){
+        refresh(); b.classList.add('confirm'); b.textContent='確定隱藏？';
+        clearTimeout(timer); timer=setTimeout(refresh,3000); return;
+      }
+      clearTimeout(timer); hidden.push(w); save(); refresh();
+    });
+  });
+  bar.addEventListener('click',function(){list.classList.toggle('show-hidden');refresh();});
+  refresh();
+})();
 </script>
 </body>
 </html>
