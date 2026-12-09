@@ -49,7 +49,7 @@
     var d = new Date();
     var time = pad(d.getHours()) + pad(d.getMinutes());
     var name = 'KidsNews-' + WEEK + '-' + label + '-' + time + '-' + n + '.' + ext(blob.type);
-    recs.unshift({ blob: blob, name: name, label: label, at: pad(d.getHours()) + ':' + pad(d.getMinutes()), secs: secs });
+    recs.unshift({ id: n, blob: blob, name: name, label: label, at: pad(d.getHours()) + ':' + pad(d.getMinutes()), secs: secs });
     if (recs.length > 30) recs.pop();
     fab.style.display = 'block';
     render();
@@ -61,20 +61,26 @@
     '#krs-panel .krs-row{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid #DCE6FA;border-radius:14px;padding:8px 10px;margin-bottom:8px}' +
     '#krs-panel .krs-t{flex:1;font-weight:700;font-size:15px}#krs-panel .krs-t small{display:block;color:#4A5568;font-weight:600;font-size:12px}' +
     '#krs-panel button{border:0;border-radius:10px;padding:8px 10px;font:800 14px "Nunito","Noto Sans TC",sans-serif;cursor:pointer;white-space:nowrap}' +
-    '#krs-panel .krs-p{background:#C6EBD1;color:#1E5B34}#krs-panel .krs-d{background:#2563C9;color:#fff}';
+    '#krs-panel .krs-p{background:#C6EBD1;color:#1E5B34}#krs-panel .krs-d{background:#2563C9;color:#fff}' +
+    '#krs-panel .krs-x{background:#FDE2E2;color:#B42318}#krs-panel .krs-x.krs-confirm{background:#D92D20;color:#fff}' +
+    '#krs-panel .krs-empty{color:#4A5568;text-align:center;padding:10px 0}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   var fab = document.createElement('button'); fab.id = 'krs-fab'; fab.type = 'button'; fab.textContent = '💾 我的錄音';
   var panel = document.createElement('div'); panel.id = 'krs-panel';
   document.body.appendChild(panel); document.body.appendChild(fab);
   var player = new Audio();
+  var playingId = null, confirmId = null, confirmTimer = null;
 
   function render() {
     fab.textContent = '💾 我的錄音 (' + recs.length + ')';
     var rows = recs.map(function (r, i) {
       return '<div class="krs-row"><span class="krs-t">' + r.label + '<small>' + r.at + ' · ' + r.secs + ' 秒</small></span>' +
         '<button type="button" class="krs-p" data-p="' + i + '">▶</button>' +
-        '<button type="button" class="krs-d" data-d="' + i + '">下載</button></div>';
-    }).join('');
+        '<button type="button" class="krs-d" data-d="' + i + '">下載</button>' +
+        (confirmId === r.id
+          ? '<button type="button" class="krs-x krs-confirm" data-x="' + r.id + '">確定刪除？</button>'
+          : '<button type="button" class="krs-x" data-x="' + r.id + '" aria-label="刪除">🗑️</button>') + '</div>';
+    }).join('') || '<div class="krs-empty">目前沒有錄音</div>';
     panel.innerHTML = '<h4>💾 我的錄音</h4><div class="krs-sub">錄音只存在這台裝置、不會上傳。關掉或重新整理頁面就會消失，想留下來請按「下載」。iPad 上選「儲存到檔案」。</div>' + rows;
   }
 
@@ -95,7 +101,23 @@
   panel.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('button'); if (!b) return;
     var p = b.getAttribute('data-p'), d = b.getAttribute('data-d');
-    if (p !== null) { player.src = URL.createObjectURL(recs[+p].blob); player.play(); }
+    var x = b.getAttribute('data-x');
+    if (p !== null) { playingId = recs[+p].id; player.src = URL.createObjectURL(recs[+p].blob); player.play(); }
     if (d !== null) download(recs[+d]);
+    if (x !== null) {
+      x = +x; clearTimeout(confirmTimer);
+      if (confirmId !== x) {
+        // 第一次按：先變成「確定刪除？」，3 秒內沒再按就恢復
+        confirmId = x;
+        confirmTimer = setTimeout(function () { confirmId = null; render(); }, 3000);
+      } else {
+        // 第二次按：真的刪除
+        confirmId = null;
+        if (playingId === x) { player.pause(); playingId = null; }
+        recs = recs.filter(function (r) { return r.id !== x; });
+        if (!recs.length) { panel.style.display = 'none'; fab.style.display = 'none'; }
+      }
+      render();
+    }
   });
 })();
