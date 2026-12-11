@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Big Debate 2023 · Set 03 (Lexile 500L–550L)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      background-color: #f1f5f9;
+      color: #1e293b;
+    }
+
+    /* iPad Landscape Optimization */
+    @media (min-width: 900px) {
+      .ipad-workspace {
+        display: grid;
+        grid-template-columns: 44% 56%;
+        gap: 1.25rem;
+        height: calc(100vh - 88px);
+        overflow: hidden;
+      }
+      .ipad-scroll-pane {
+        height: 100%;
+        overflow-y: auto;
+        padding-right: 0.35rem;
+      }
+      .ipad-scroll-pane::-webkit-scrollbar {
+        width: 6px;
+      }
+      .ipad-scroll-pane::-webkit-scrollbar-thumb {
+        background-color: #cbd5e1;
+        border-radius: 9999px;
+      }
+    }
+
+    .sentence-highlight {
+      background-color: #fef08a !important;
+      border-radius: 4px;
+      padding: 1px 3px;
+      transition: background-color 0.25s ease;
+    }
+
+    .clickable-word {
+      cursor: pointer;
+      border-bottom: 1px dashed transparent;
+      transition: all 0.15s ease;
+      display: inline-block;
+    }
+    .clickable-word:hover {
+      color: #0284c7;
+      border-bottom-color: #0284c7;
+      background-color: #e0f2fe;
+      border-radius: 3px;
+    }
+
+    /* Printable A4 Worksheet Layout (1-2 Pages Max) */
+    #print-worksheet {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm 15mm;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      #app-shell {
+        display: none !important;
+      }
+      #print-worksheet {
+        display: block !important;
+      }
+      .note-line {
+        border-bottom: 1px dashed #94a3b8;
+        height: 26px;
+        width: 100%;
+      }
+    }
+  </style>
+<script src="../../news/theme.js"></script>
+</head>
+<body>
+
+<!-- ==================== INTERACTIVE WEB APP ==================== -->
+<div id="app-shell" class="min-h-screen flex flex-col">
+  <!-- Top Bar -->
+  <header class="bg-white border-b border-slate-200 px-4 py-3 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="bg-sky-600 text-white text-xs font-extrabold px-2.5 py-1 rounded-lg tracking-wide">DEBATE · SET 03</span>
+        <div>
+          <h1 class="text-base md:text-lg font-extrabold text-slate-800 leading-tight">The Big Debate · Lexile 500L–550L</h1>
+          <p class="text-xs text-slate-500">2023 辯論精選 · 3 Debates · 讀背景、看正反、說出你的立場</p>
+        </div>
+      </div>
+
+      <!-- Story Tabs -->
+      <div id="story-tabs" class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl"></div>
+
+      <!-- Right Controls: Speed + Print -->
+      <div class="flex items-center gap-2">
+        <label class="text-xs font-semibold text-slate-600 hidden sm:inline">語速:</label>
+        <select id="speech-rate" class="text-xs font-semibold bg-slate-100 border border-slate-200 rounded-lg px-2 py-1.5 text-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500">
+          <option value="0.75">0.75x 慢速</option>
+          <option value="0.9" selected>0.90x 適中</option>
+          <option value="1.0">1.00x 標準</option>
+          <option value="1.15">1.15x 進階</option>
+        </select>
+
+        <button onclick="prepareAndPrint()" class="flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-sm transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          列印本篇學習單
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace (iPad Landscape 2-Column) -->
+  <main class="max-w-7xl w-full mx-auto px-4 py-3 flex-1">
+    <div class="ipad-workspace">
+
+      <!-- LEFT COLUMN: Media + Audio Controls + Collapsible Vocab + Full Article -->
+      <section class="ipad-scroll-pane space-y-3 pb-6">
+        <!-- Hero Image Card with Source Link -->
+        <div class="relative rounded-2xl overflow-hidden shadow-sm border border-slate-200 bg-slate-900">
+          <img id="story-image" src="" alt="" class="w-full h-48 object-cover opacity-95" />
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/20 to-transparent"></div>
+          <div class="absolute top-3 left-3 flex items-center gap-2">
+            <span id="story-category" class="bg-sky-500/90 backdrop-blur text-white text-xs font-bold px-2.5 py-0.5 rounded-full"></span>
+            <span id="story-lexile" class="bg-white/90 text-slate-800 text-xs font-bold px-2.5 py-0.5 rounded-full"></span>
+          </div>
+          <div class="absolute bottom-3 left-3 right-3 flex items-end justify-between gap-2">
+            <div>
+              <h2 id="story-title" class="text-white font-extrabold text-lg leading-snug"></h2>
+              <p id="story-subtitle" class="text-slate-200 text-xs mt-0.5"></p>
+            </div>
+            <a id="story-source-link" href="#" target="_blank" rel="noopener noreferrer"
+               class="shrink-0 inline-flex items-center gap-1 bg-white/20 hover:bg-white/30 backdrop-blur-md text-white text-[11px] font-semibold px-2.5 py-1.5 rounded-lg border border-white/25 transition">
+              <span>改寫自：<span id="story-source-name"></span></span>
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Full Article Audio & Shadowing Bar -->
+        <div class="bg-white rounded-2xl p-3 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <button id="btn-play-all" onclick="togglePlayAll()" class="flex items-center gap-1.5 bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition shadow-sm">
+              <span id="play-all-icon">▶</span>
+              <span id="play-all-label">播放整篇朗讀</span>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button id="btn-record-all" onclick="toggleRecordFull()" class="flex items-center gap-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold px-3 py-2 rounded-xl transition">
+              <span id="rec-all-dot" class="w-2 h-2 rounded-full bg-rose-500"></span>
+              <span id="rec-all-label">整篇跟讀錄音</span>
+            </button>
+            <button id="btn-playback-all" onclick="playFullRecording()" disabled class="disabled:opacity-40 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3 py-2 rounded-xl transition">
+              🎧 回放錄音
+            </button>
+          </div>
+        </div>
+
+        <!-- Option C: Collapsible Core Vocabulary Drawer -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <button onclick="toggleVocabDrawer()" class="w-full px-4 py-2.5 bg-amber-50/80 hover:bg-amber-100/70 flex items-center justify-between text-left transition">
+            <div class="flex items-center gap-2">
+              <span class="text-amber-600 font-extrabold text-sm">📚 本篇精選單字庫 (4 Words · 點擊發音與跟讀)</span>
+            </div>
+            <span id="vocab-toggle-icon" class="text-xs font-bold text-amber-700 bg-amber-200/70 px-2 py-0.5 rounded-md">收合 ▲</span>
+          </button>
+          <div id="vocab-drawer-body" class="p-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5 border-t border-amber-100"></div>
+        </div>
+
+        <!-- Bottom-Left Full Paragraph Reading Box -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Full Article · 整段完整閱讀</h3>
+            <button onclick="toggleFullTranslation()" id="btn-toggle-zh" class="text-xs font-semibold text-sky-600 hover:text-sky-800 bg-sky-50 px-2.5 py-1 rounded-lg transition">
+              顯示中文對照
+            </button>
+          </div>
+          <p id="full-article-en" class="text-sm leading-relaxed text-slate-800 font-medium"></p>
+          <p id="full-article-zh" class="hidden mt-3 pt-3 border-t border-slate-100 text-xs leading-relaxed text-slate-600"></p>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: Line-by-Line Shadowing + 3 Quizzes + Discussion -->
+      <section class="ipad-scroll-pane space-y-4 pb-8">
+        <!-- Line-by-Line Shadowing -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h3 id="sentence-list-heading" class="text-sm font-extrabold text-slate-800">🎙️ 逐句點讀與跟讀練習 (11 Sentences)</h3>
+              <p class="text-xs text-slate-500">點擊句中任意單字可單獨發音；點擊麥克風可錄製單句跟讀</p>
+            </div>
+          </div>
+          <div id="sentence-list" class="space-y-2"></div>
+        </div>
+
+        <!-- Integrated 3-Question Reading Comprehension Quiz -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-extrabold text-slate-800">✅ 閱讀理解小測驗 (3 Questions)</h3>
+            <span id="quiz-score-badge" class="text-xs font-bold bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded-full">得分：0 / 3</span>
+          </div>
+          <div id="quiz-container" class="space-y-3"></div>
+        </div>
+
+        <!-- Integrated Critical Thinking & Speaking Prompt -->
+        <div class="bg-gradient-to-br from-slate-800 to-slate-900 text-white rounded-2xl p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-sky-300 uppercase tracking-wider">💬 Think & Speak · 思辨與口說表達</span>
+            <button onclick="speakDiscussionSample()" class="text-xs bg-white/15 hover:bg-white/25 px-2.5 py-1 rounded-lg font-semibold transition">
+              🔊 聽示範回答
+            </button>
+          </div>
+          <p id="discussion-prompt" class="text-sm font-bold text-white mb-2"></p>
+          <div class="bg-white/10 rounded-xl p-3 text-xs text-slate-200 leading-relaxed">
+            <span class="text-amber-300 font-bold">表達句型參考：</span>
+            <span id="discussion-sample"></span>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<!-- ==================== PRINTABLE A4 WORKSHEET (1-2 PAGES) ==================== -->
+<div id="print-worksheet" class="max-w-3xl mx-auto">
+  <div class="border-b-2 border-slate-800 pb-2 mb-3 flex items-end justify-between">
+    <div>
+      <p class="text-[10px] font-bold uppercase tracking-widest text-slate-500">The Big Debate Worksheet · 2023 Set 03 · Lexile 500L–550L</p>
+      <h1 id="ws-title" class="text-xl font-extrabold text-slate-900 mt-0.5"></h1>
+      <p id="ws-subtitle" class="text-xs text-slate-600"></p>
+    </div>
+    <div class="text-right text-xs text-slate-600">
+      <p>Name: ______________________</p>
+      <p class="mt-1">Date: ______________________</p>
+    </div>
+  </div>
+
+  <!-- Top Section: Image + Source + Full Article -->
+  <div class="grid grid-cols-3 gap-4 mb-4 items-start">
+    <div class="col-span-1">
+      <img id="ws-image" src="" alt="" class="w-full h-36 object-cover rounded-lg border border-slate-300" />
+      <p id="ws-source" class="text-[10px] text-slate-500 mt-1 break-all"></p>
+    </div>
+    <div class="col-span-2 bg-slate-50 p-3 rounded-lg border border-slate-200">
+      <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1.5">Full Article 完整文章閱讀</h2>
+      <p id="ws-article" class="text-[13px] leading-relaxed text-slate-900"></p>
+    </div>
+  </div>
+
+  <!-- Middle Section: 4 Key Vocabulary -->
+  <div class="mb-4">
+    <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-2 border-b border-slate-300 pb-1">Key Vocabulary 核心單字</h2>
+    <div id="ws-vocab-grid" class="grid grid-cols-2 gap-2.5"></div>
+  </div>
+
+  <!-- Bottom Section: Blank Handwritten Notes Area -->
+  <div>
+    <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1 border-b border-slate-300 pb-1">My Opinion: YES or NO? Because… 我的立場與理由</h2>
+    <div class="mt-1">
+      <div class="note-line"></div>
+      <div class="note-line"></div>
+      <div class="note-line"></div>
+      <div class="note-line"></div>
+      <div class="note-line"></div>
+      <div class="note-line"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const stories = [
+ {
+  "id": 0,
+  "key": "ebooks",
+  "tabLabel": "1. 電子書比紙本書好嗎",
+  "category": "🇺🇸 美國版 · 閱讀與科技 · Reading",
+  "lexile": "Lexile 520L",
+  "title": "Are E-books Better Than Real Books?",
+  "subtitle": "電子書和紙本書，哪一種比較好？",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/EBook_between_paper_books.jpg/960px-EBook_between_paper_books.jpg",
+  "sourceName": "The Week Junior",
+  "sourceUrl": "https://theweekjunior.com/",
+  "sentences": [
+   {
+    "en": "An e-book is a book you read on a screen.",
+    "zh": "電子書是在螢幕上閱讀的書。"
+   },
+   {
+    "en": "You can read it on a tablet, phone, or e-reader.",
+    "zh": "你可以用平板、手機或電子閱讀器來讀。"
+   },
+   {
+    "en": "One small device can hold thousands of books.",
+    "zh": "一台小小的裝置可以裝下好幾千本書。"
+   },
+   {
+    "en": "E-books also save paper and need no shelf space.",
+    "zh": "電子書也能節省紙張，不需要書架空間。"
+   },
+   {
+    "en": "Still, most readers in the US prefer paper books.",
+    "zh": "不過，美國大多數讀者還是比較喜歡紙本書。"
+   },
+   {
+    "en": "In one survey, only about 30 percent chose e-books.",
+    "zh": "在一項調查中，只有大約百分之三十的人選電子書。"
+   },
+   {
+    "en": "Many people love holding a book and turning its pages.",
+    "zh": "很多人喜歡拿著書、一頁一頁翻。"
+   },
+   {
+    "en": "Studies show people often understand more when reading print.",
+    "zh": "研究顯示，人們讀紙本時常常理解得比較多。"
+   },
+   {
+    "en": "Picture books and comics can also look better on paper.",
+    "zh": "繪本和漫畫在紙上看起來也可能比較漂亮。"
+   },
+   {
+    "en": "But e-readers need charging and sometimes the internet.",
+    "zh": "但電子閱讀器需要充電，有時還需要網路。"
+   },
+   {
+    "en": "Which do you think is better, e-books or real books?",
+    "zh": "你覺得哪一種比較好，電子書還是紙本書？"
+   }
+  ],
+  "yes": [
+   {
+    "en": "One light device can hold many books.",
+    "zh": "一台輕巧的裝置能裝很多書。"
+   },
+   {
+    "en": "E-books need no shelf space at home.",
+    "zh": "電子書不占家裡的書架空間。"
+   },
+   {
+    "en": "E-books save paper and help the planet.",
+    "zh": "電子書節省紙張，對地球比較好。"
+   }
+  ],
+  "no": [
+   {
+    "en": "Holding a real book feels special.",
+    "zh": "拿著真正的書感覺很特別。"
+   },
+   {
+    "en": "Comics and picture books look better on paper.",
+    "zh": "漫畫和繪本印在紙上比較好看。"
+   },
+   {
+    "en": "E-readers need power and the internet.",
+    "zh": "電子閱讀器需要電力和網路。"
+   }
+  ],
+  "vocab": [
+   {
+    "word": "device",
+    "phonetic": "/dɪˈvaɪs/",
+    "pos": "n.",
+    "meaning": "裝置；設備",
+    "example": "A tablet is a useful device for school."
+   },
+   {
+    "word": "prefer",
+    "phonetic": "/prɪˈfɝː/",
+    "pos": "v.",
+    "meaning": "比較喜歡",
+    "example": "I prefer apples to bananas."
+   },
+   {
+    "word": "survey",
+    "phonetic": "/ˈsɝː.veɪ/",
+    "pos": "n.",
+    "meaning": "調查",
+    "example": "Our class did a survey about pets."
+   },
+   {
+    "word": "charge",
+    "phonetic": "/tʃɑːrdʒ/",
+    "pos": "v.",
+    "meaning": "充電",
+    "example": "Please charge your phone before the trip."
+   }
+  ],
+  "quizzes": [
+   {
+    "q": "1. How many books can one small device hold?",
+    "options": [
+     "Thousands",
+     "Only one",
+     "Ten"
+    ],
+    "answer": 0,
+    "explanation": "文中第 3 句提到：One small device can hold thousands of books.（一台小小的裝置可以裝下好幾千本書。）"
+   },
+   {
+    "q": "2. In one survey, about how many people chose e-books?",
+    "options": [
+     "About 90 percent",
+     "Nobody",
+     "About 30 percent"
+    ],
+    "answer": 2,
+    "explanation": "文中第 6 句提到：In one survey, only about 30 percent chose e-books.（在一項調查中，只有大約百分之三十的人選電子書。）"
+   },
+   {
+    "q": "3. What do e-readers need?",
+    "options": [
+     "Water and soil",
+     "Charging and sometimes the internet",
+     "A bookshelf"
+    ],
+    "answer": 1,
+    "explanation": "文中第 10 句提到：But e-readers need charging and sometimes the internet.（但電子閱讀器需要充電，有時還需要網路。）"
+   }
+  ],
+  "discussion": {
+   "prompt": "Do you like reading e-books or paper books more? Why?",
+   "sample": "I like paper books more because I enjoy turning the pages and the pictures look nicer."
+  }
+ },
+ {
+  "id": 1,
+  "key": "rewild",
+  "tabLabel": "2. 該讓土地回歸野生嗎",
+  "category": "🇺🇸 美國版 · 環境與保育 · Nature",
+  "lexile": "Lexile 540L",
+  "title": "Should We Be Rewilding More Land?",
+  "subtitle": "把土地還給大自然，是好主意嗎？",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Antelope_Island_State_Park_-_Bison_herd_and_Wasatch_Range_02.jpg/960px-Antelope_Island_State_Park_-_Bison_herd_and_Wasatch_Range_02.jpg",
+  "sourceName": "The Week Junior",
+  "sourceUrl": "https://theweekjunior.com/",
+  "sentences": [
+   {
+    "en": "Every day, lots of open land is cleared for farms and roads.",
+    "zh": "每天都有大量空地被清出來蓋農場和道路。"
+   },
+   {
+    "en": "When wild land disappears, animals lose their homes.",
+    "zh": "當野地消失，動物就失去了家。"
+   },
+   {
+    "en": "Rewilding means letting land go back to nature.",
+    "zh": "「再野化」的意思是讓土地回到自然狀態。"
+   },
+   {
+    "en": "People may also bring back plants and animals that left.",
+    "zh": "人們也可能把離開的植物和動物帶回來。"
+   },
+   {
+    "en": "In the US, bison and beavers are returning to some areas.",
+    "zh": "在美國，美洲野牛和河狸正回到一些地區。"
+   },
+   {
+    "en": "India has even brought cheetahs back to its wild parks.",
+    "zh": "印度甚至把獵豹帶回了野生公園。"
+   },
+   {
+    "en": "Trees and wild plants take in a gas that warms our planet.",
+    "zh": "樹木和野生植物會吸收一種讓地球變暖的氣體。"
+   },
+   {
+    "en": "So rewilding may help slow down climate change.",
+    "zh": "所以再野化可能有助於減緩氣候變遷。"
+   },
+   {
+    "en": "But rewilding costs a lot and may not always work.",
+    "zh": "但是再野化很花錢，而且不一定總是成功。"
+   },
+   {
+    "en": "Wild animals like wolves might also hurt farm animals.",
+    "zh": "像狼這樣的野生動物也可能傷害家畜。"
+   },
+   {
+    "en": "Should we be rewilding more land?",
+    "zh": "我們應該讓更多土地回歸野生嗎？"
+   }
+  ],
+  "yes": [
+   {
+    "en": "Trees take in gas that causes climate change.",
+    "zh": "樹木會吸收造成氣候變遷的氣體。"
+   },
+   {
+    "en": "It can stop many species from dying out.",
+    "zh": "它能讓很多物種免於滅絕。"
+   },
+   {
+    "en": "It creates jobs in science and tourism.",
+    "zh": "它能創造科學和觀光方面的工作。"
+   }
+  ],
+  "no": [
+   {
+    "en": "It may take away land we need for food.",
+    "zh": "它可能占用種糧食需要的土地。"
+   },
+   {
+    "en": "There is no promise that it will work.",
+    "zh": "沒有人能保證它一定會成功。"
+   },
+   {
+    "en": "Wild predators can put farm animals at risk.",
+    "zh": "野生掠食者可能讓家畜陷入危險。"
+   }
+  ],
+  "vocab": [
+   {
+    "word": "rewilding",
+    "phonetic": "/riːˈwaɪl.dɪŋ/",
+    "pos": "n.",
+    "meaning": "再野化；讓土地回歸自然",
+    "example": "Rewilding brought beavers back to the river."
+   },
+   {
+    "word": "habitat",
+    "phonetic": "/ˈhæb.ə.tæt/",
+    "pos": "n.",
+    "meaning": "棲息地",
+    "example": "The forest is a habitat for many birds."
+   },
+   {
+    "word": "bison",
+    "phonetic": "/ˈbaɪ.sən/",
+    "pos": "n.",
+    "meaning": "美洲野牛",
+    "example": "A big bison walked across the grass."
+   },
+   {
+    "word": "predator",
+    "phonetic": "/ˈpred.ə.t̬ɚ/",
+    "pos": "n.",
+    "meaning": "掠食者",
+    "example": "A wolf is a predator."
+   }
+  ],
+  "quizzes": [
+   {
+    "q": "1. What does rewilding mean?",
+    "options": [
+     "Letting land go back to nature",
+     "Cutting down trees",
+     "Building more roads"
+    ],
+    "answer": 0,
+    "explanation": "文中第 3 句提到：Rewilding means letting land go back to nature.（「再野化」的意思是讓土地回到自然狀態。）"
+   },
+   {
+    "q": "2. Which animal has India brought back to its wild parks?",
+    "options": [
+     "Cheetahs",
+     "Kangaroos",
+     "Penguins"
+    ],
+    "answer": 0,
+    "explanation": "文中第 6 句提到：India has even brought cheetahs back to its wild parks.（印度甚至把獵豹帶回了野生公園。）"
+   },
+   {
+    "q": "3. What might wolves hurt?",
+    "options": [
+     "Farm animals",
+     "Rivers",
+     "Cars"
+    ],
+    "answer": 0,
+    "explanation": "文中第 10 句提到：Wild animals like wolves might also hurt farm animals.（像狼這樣的野生動物也可能傷害家畜。）"
+   }
+  ],
+  "discussion": {
+   "prompt": "Which animal would you like to bring back to the wild in Taiwan?",
+   "sample": "I would like to bring back the Formosan clouded leopard because it is a beautiful wild cat."
+  }
+ },
+ {
+  "id": 2,
+  "key": "handwriting",
+  "tabLabel": "3. 手寫比打字好嗎",
+  "category": "🇺🇸 美國版 · 學習與科技 · Learning",
+  "lexile": "Lexile 520L",
+  "title": "Is Writing by Hand Better Than Typing?",
+  "subtitle": "用筆寫字和用鍵盤打字，哪個比較好？",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Pen-writing-notes-studying.jpg/960px-Pen-writing-notes-studying.jpg",
+  "sourceName": "The Week Junior",
+  "sourceUrl": "https://theweekjunior.com/",
+  "sentences": [
+   {
+    "en": "In 1787, a man wrote the US Constitution by hand.",
+    "zh": "1787 年，有一個人親手寫下了美國憲法。"
+   },
+   {
+    "en": "He used a feather pen, and it took about 40 hours.",
+    "zh": "他用羽毛筆寫，大約花了 40 個小時。"
+   },
+   {
+    "en": "Today, he could type it on a computer much faster.",
+    "zh": "如果是現在，他可以用電腦快很多地打出來。"
+   },
+   {
+    "en": "Many students now do homework on computers or tablets.",
+    "zh": "現在很多學生用電腦或平板寫作業。"
+   },
+   {
+    "en": "Typed words are always neat and easy to read.",
+    "zh": "打出來的字總是整齊又好讀。"
+   },
+   {
+    "en": "It is also easy to fix mistakes when you type.",
+    "zh": "打字的時候，修改錯誤也很容易。"
+   },
+   {
+    "en": "But writing by hand helps the brain learn and remember.",
+    "zh": "但是用手寫字能幫助大腦學習和記憶。"
+   },
+   {
+    "en": "Your handwriting is also special, because it is only yours.",
+    "zh": "你的筆跡也很特別，因為它只屬於你。"
+   },
+   {
+    "en": "A pen and paper have no games or videos to distract you.",
+    "zh": "紙和筆沒有遊戲或影片會讓你分心。"
+   },
+   {
+    "en": "Some people find writing by hand slow and tiring.",
+    "zh": "有些人覺得手寫又慢又累。"
+   },
+   {
+    "en": "Is writing by hand better than typing?",
+    "zh": "手寫比打字好嗎？"
+   }
+  ],
+  "yes": [
+   {
+    "en": "Writing by hand helps you learn and remember.",
+    "zh": "手寫能幫助你學習和記憶。"
+   },
+   {
+    "en": "Handwriting lets you show your creative side.",
+    "zh": "手寫能展現你的創意。"
+   },
+   {
+    "en": "Paper has no internet to distract you.",
+    "zh": "紙張沒有網路讓你分心。"
+   }
+  ],
+  "no": [
+   {
+    "en": "Typing is much faster than writing by hand.",
+    "zh": "打字比手寫快很多。"
+   },
+   {
+    "en": "Typing lets you fix mistakes easily.",
+    "zh": "打字可以輕鬆修改錯誤。"
+   },
+   {
+    "en": "Typed words are always clear to read.",
+    "zh": "打出來的字總是很清楚。"
+   }
+  ],
+  "vocab": [
+   {
+    "word": "constitution",
+    "phonetic": "/ˌkɑːn.stəˈtuː.ʃən/",
+    "pos": "n.",
+    "meaning": "憲法",
+    "example": "The constitution lists the rules of a country."
+   },
+   {
+    "word": "neat",
+    "phonetic": "/niːt/",
+    "pos": "adj.",
+    "meaning": "整齊的",
+    "example": "Her notebook is very neat."
+   },
+   {
+    "word": "mistake",
+    "phonetic": "/mɪˈsteɪk/",
+    "pos": "n.",
+    "meaning": "錯誤",
+    "example": "I made a mistake in my spelling."
+   },
+   {
+    "word": "distract",
+    "phonetic": "/dɪˈstrækt/",
+    "pos": "v.",
+    "meaning": "使分心",
+    "example": "Loud music can distract me from homework."
+   }
+  ],
+  "quizzes": [
+   {
+    "q": "1. About how long did it take to write the Constitution by hand?",
+    "options": [
+     "400 days",
+     "About 40 hours",
+     "4 minutes"
+    ],
+    "answer": 1,
+    "explanation": "文中第 2 句提到：He used a feather pen, and it took about 40 hours.（他用羽毛筆寫，大約花了 40 個小時。）"
+   },
+   {
+    "q": "2. What does writing by hand help the brain do?",
+    "options": [
+     "Play games",
+     "Sleep longer",
+     "Learn and remember"
+    ],
+    "answer": 2,
+    "explanation": "文中第 7 句提到：But writing by hand helps the brain learn and remember.（但是用手寫字能幫助大腦學習和記憶。）"
+   },
+   {
+    "q": "3. Why is a pen and paper less distracting?",
+    "options": [
+     "It has no games or videos",
+     "It is very heavy",
+     "It is always new"
+    ],
+    "answer": 0,
+    "explanation": "文中第 9 句提到：A pen and paper have no games or videos to distract you.（紙和筆沒有遊戲或影片會讓你分心。）"
+   }
+  ],
+  "discussion": {
+   "prompt": "Do you like writing by hand or typing more? When do you use each one?",
+   "sample": "I like writing by hand for my diary, but I type when I need to write something long."
+  }
+ }
+];
+
+let currentStoryIdx = 0;
+let isPlayingAll = false;
+let showTranslation = false;
+let vocabOpen = true;
+let quizAnswers = [{}, {}, {}];
+
+// MediaRecorder state
+let mediaRecorder = null;
+let audioChunks = [];
+let fullAudioUrl = null;
+let sentenceAudioUrls = {};
+let activeRecordingTarget = null;
+let pendingRecordingTarget = null; // 錄音中按了另一個麥克風：停掉目前的，接著錄新的
+
+function init() {
+  renderTabs();
+  loadStory(0);
+}
+
+function renderTabs() {
+  const container = document.getElementById('story-tabs');
+  container.innerHTML = stories.map((s, idx) => `
+    <button onclick="loadStory(${idx})"
+      class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${idx === currentStoryIdx ? 'bg-white text-sky-700 shadow-sm' : 'text-slate-600 hover:text-slate-900'}">
+      ${s.tabLabel}
+    </button>
+  `).join('');
+}
+
+function loadStory(idx) {
+  stopSpeech();
+  currentStoryIdx = idx;
+  renderTabs();
+  const s = stories[idx];
+
+  document.getElementById('story-image').src = s.image;
+  document.getElementById('story-image').alt = s.title;
+  document.getElementById('story-category').textContent = s.category;
+  document.getElementById('story-lexile').textContent = s.lexile;
+  document.getElementById('story-title').textContent = s.title;
+  document.getElementById('story-subtitle').textContent = s.subtitle;
+  document.getElementById('story-source-name').textContent = s.sourceName;
+  document.getElementById('story-source-link').href = s.sourceUrl;
+  document.getElementById('sentence-list-heading').textContent = `🎙️ 逐句點讀與跟讀練習 (${s.sentences.length} Sentences)`;
+
+  fullAudioUrl = null;
+  sentenceAudioUrls = {};
+  document.getElementById('btn-playback-all').disabled = true;
+
+  const fullEnEl = document.getElementById('full-article-en');
+  fullEnEl.innerHTML = s.sentences.map((item, sIdx) =>
+    `<span id="full-sent-${sIdx}" class="transition-colors">${wrapClickableWords(item.en)}</span>`
+  ).join(' ');
+
+  document.getElementById('full-article-zh').textContent = s.sentences.map(item => item.zh).join('');
+
+  renderVocabDrawer(s.vocab);
+  renderSentenceList(s.sentences);
+  renderQuizzes(s.quizzes);
+
+  document.getElementById('discussion-prompt').textContent = s.discussion.prompt;
+  document.getElementById('discussion-sample').textContent = s.discussion.sample;
+}
+
+function wrapClickableWords(sentence) {
+  return sentence.split(' ').map(token => {
+    const clean = token.replace(/[^a-zA-Z'-]/g, '');
+    if (!clean) return token;
+    return `<span class="clickable-word" onclick="speakWord('${clean.replace(/'/g, "\\'")}', event)" title="點擊聽單字發音">${token}</span>`;
+  }).join(' ');
+}
+
+function renderVocabDrawer(vocabList) {
+  const container = document.getElementById('vocab-drawer-body');
+  container.innerHTML = vocabList.map(v => `
+    <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-2.5 flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between gap-1">
+          <div class="flex items-baseline gap-1.5">
+            <span class="font-extrabold text-sm text-sky-800">${v.word}</span>
+            <span class="text-[11px] text-slate-400 font-mono">${v.phonetic}</span>
+            <span class="text-[10px] font-bold bg-slate-200 text-slate-700 px-1.5 rounded">${v.pos}</span>
+          </div>
+          <div class="flex items-center gap-1">
+            <button onclick="speakText('${v.word}', 0.8)" class="p-1 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-700 text-xs" title="單字發音">🔊</button>
+            <button onclick="speakText('${v.example.replace(/'/g, "\\'")}', 0.85)" class="p-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-800 text-[10px] font-bold px-1.5" title="例句發音">例句</button>
+          </div>
+        </div>
+        <p class="text-xs font-bold text-slate-700 mt-1">${v.meaning}</p>
+      </div>
+      <p class="text-[11px] text-slate-500 italic mt-1 leading-snug">"${v.example}"</p>
+    </div>
+  `).join('');
+}
+
+function toggleVocabDrawer() {
+  vocabOpen = !vocabOpen;
+  const body = document.getElementById('vocab-drawer-body');
+  const icon = document.getElementById('vocab-toggle-icon');
+  body.classList.toggle('hidden', !vocabOpen);
+  icon.textContent = vocabOpen ? '收合 ▲' : '展開 ▼';
+}
+
+function toggleFullTranslation() {
+  showTranslation = !showTranslation;
+  const zhEl = document.getElementById('full-article-zh');
+  const btn = document.getElementById('btn-toggle-zh');
+  zhEl.classList.toggle('hidden', !showTranslation);
+  btn.textContent = showTranslation ? '隱藏中文對照' : '顯示中文對照';
+}
+
+function renderSentenceList(sentences) {
+  const container = document.getElementById('sentence-list');
+  container.innerHTML = sentences.map((item, idx) => `
+    <div id="row-sent-${idx}" class="p-2.5 rounded-xl border border-slate-100 bg-slate-50/70 hover:bg-sky-50/40 transition flex items-start justify-between gap-2.5">
+      <div class="flex items-start gap-2.5 flex-1">
+        <span class="shrink-0 w-5 h-5 rounded-full bg-slate-200 text-slate-700 text-[11px] font-bold flex items-center justify-center mt-0.5">${idx + 1}</span>
+        <div>
+          <p class="text-sm font-medium text-slate-800 leading-relaxed">${wrapClickableWords(item.en)}</p>
+          <p class="text-xs text-slate-500 mt-0.5">${item.zh}</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1 shrink-0">
+        <button onclick="speakSingleSentence(${idx})" class="p-1.5 rounded-lg bg-white border border-slate-200 hover:border-sky-400 text-sky-600 text-xs shadow-sm" title="單句朗讀">
+          🔊
+        </button>
+        <button id="rec-btn-${idx}" onclick="toggleRecordSentence(${idx})" class="p-1.5 rounded-lg bg-white border border-slate-200 hover:border-rose-400 text-rose-600 text-xs shadow-sm" title="單句跟讀錄音">
+          🎙️
+        </button>
+        <button id="play-rec-${idx}" onclick="playSentenceRecording(${idx})" disabled class="disabled:opacity-30 p-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs" title="回放我的跟讀">
+          ▶
+        </button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderQuizzes(quizzes) {
+  const container = document.getElementById('quiz-container');
+  const saved = quizAnswers[currentStoryIdx] || {};
+
+  container.innerHTML = quizzes.map((qItem, qIdx) => {
+    const chosen = saved[qIdx];
+    const isAnswered = chosen !== undefined;
+    return `
+      <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/60">
+        <p class="text-xs font-extrabold text-slate-800 mb-2">${qItem.q}</p>
+        <div class="space-y-1.5">
+          ${qItem.options.map((opt, oIdx) => {
+            let btnClass = "bg-white border-slate-200 text-slate-700 hover:bg-sky-50";
+            if (isAnswered) {
+              if (oIdx === qItem.answer) {
+                btnClass = "bg-emerald-50 border-emerald-500 text-emerald-900 font-bold";
+              } else if (oIdx === chosen) {
+                btnClass = "bg-rose-50 border-rose-500 text-rose-900";
+              } else {
+                btnClass = "bg-white border-slate-200 text-slate-400";
+              }
+            }
+            return `
+              <button onclick="selectQuizOption(${qIdx}, ${oIdx})"
+                class="w-full text-left text-xs px-3 py-2 rounded-lg border transition flex items-center justify-between ${btnClass}">
+                <span>${String.fromCharCode(65 + oIdx)}. ${opt}</span>
+                ${isAnswered && oIdx === qItem.answer ? '<span>✔</span>' : ''}
+                ${isAnswered && oIdx === chosen && oIdx !== qItem.answer ? '<span>✘</span>' : ''}
+              </button>
+            `;
+          }).join('')}
+        </div>
+        ${isAnswered ? `<p class="mt-2 text-[11px] text-slate-600 bg-white p-2 rounded-lg border border-slate-200">💡 ${qItem.explanation}</p>` : ''}
+      </div>
+    `;
+  }).join('');
+
+  updateScoreBadge();
+}
+
+function selectQuizOption(qIdx, oIdx) {
+  quizAnswers[currentStoryIdx][qIdx] = oIdx;
+  renderQuizzes(stories[currentStoryIdx].quizzes);
+}
+
+function updateScoreBadge() {
+  const s = stories[currentStoryIdx];
+  const saved = quizAnswers[currentStoryIdx] || {};
+  let score = 0;
+  s.quizzes.forEach((q, idx) => {
+    if (saved[idx] === q.answer) score++;
+  });
+  document.getElementById('quiz-score-badge').textContent = `得分：${score} / ${s.quizzes.length}`;
+}
+
+// ==================== SPEECH SYNTHESIS (TTS) ====================
+function getRate() {
+  return parseFloat(document.getElementById('speech-rate').value) || 0.9;
+}
+
+function clearHighlights() {
+  document.querySelectorAll('.sentence-highlight').forEach(el => el.classList.remove('sentence-highlight'));
+}
+
+function highlightSentence(idx) {
+  clearHighlights();
+  const fullSpan = document.getElementById(`full-sent-${idx}`);
+  const rowDiv = document.getElementById(`row-sent-${idx}`);
+  if (fullSpan) fullSpan.classList.add('sentence-highlight');
+  if (rowDiv) {
+    rowDiv.classList.add('sentence-highlight');
+    rowDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+}
+
+function stopSpeech() {
+  window.speechSynthesis.cancel();
+  isPlayingAll = false;
+  clearHighlights();
+  document.getElementById('play-all-icon').textContent = '▶';
+  document.getElementById('play-all-label').textContent = '播放整篇朗讀';
+}
+
+function speakWord(word, event) {
+  if (event) event.stopPropagation();
+  stopSpeech();
+  const utter = new SpeechSynthesisUtterance(word);
+  utter.lang = 'en-US';
+  utter.rate = 0.78;
+  window.speechSynthesis.speak(utter);
+}
+
+function speakText(text, customRate) {
+  stopSpeech();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'en-US';
+  utter.rate = customRate || getRate();
+  window.speechSynthesis.speak(utter);
+}
+
+function speakSingleSentence(idx) {
+  stopSpeech();
+  const sentence = stories[currentStoryIdx].sentences[idx].en;
+  highlightSentence(idx);
+  const utter = new SpeechSynthesisUtterance(sentence);
+  utter.lang = 'en-US';
+  utter.rate = getRate();
+  utter.onend = () => clearHighlights();
+  window.speechSynthesis.speak(utter);
+}
+
+function togglePlayAll() {
+  if (isPlayingAll) {
+    stopSpeech();
+    return;
+  }
+  isPlayingAll = true;
+  document.getElementById('play-all-icon').textContent = '⏹';
+  document.getElementById('play-all-label').textContent = '停止朗讀';
+  playSentenceChain(0);
+}
+
+function playSentenceChain(idx) {
+  const sentences = stories[currentStoryIdx].sentences;
+  if (!isPlayingAll || idx >= sentences.length) {
+    stopSpeech();
+    return;
+  }
+  highlightSentence(idx);
+  const utter = new SpeechSynthesisUtterance(sentences[idx].en);
+  utter.lang = 'en-US';
+  utter.rate = getRate();
+  utter.onend = () => {
+    if (!isPlayingAll) return;
+    setTimeout(() => playSentenceChain(idx + 1), 550);
+  };
+  window.speechSynthesis.speak(utter);
+}
+
+function speakDiscussionSample() {
+  speakText(stories[currentStoryIdx].discussion.sample, getRate());
+}
+
+// ==================== SHADOWING RECORDING (MediaRecorder) ====================
+async function startRecording(target) {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    audioChunks = [];
+    activeRecordingTarget = target;
+    mediaRecorder = new MediaRecorder(stream);
+
+    mediaRecorder.ondataavailable = e => {
+      if (e.data.size > 0) audioChunks.push(e.data);
+    };
+
+    mediaRecorder.onstop = () => {
+      const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || (audioChunks[0] && audioChunks[0].type) || 'audio/mp4' });
+      const url = URL.createObjectURL(blob);
+      if (activeRecordingTarget === 'all') {
+        fullAudioUrl = url;
+        document.getElementById('btn-playback-all').disabled = false;
+        document.getElementById('rec-all-label').textContent = '整篇跟讀錄音';
+      } else if (typeof activeRecordingTarget === 'number') {
+        const idx = activeRecordingTarget;
+        sentenceAudioUrls[idx] = url;
+        document.getElementById(`play-rec-${idx}`).disabled = false;
+        document.getElementById(`rec-btn-${idx}`).textContent = '🎙️';
+      }
+      stream.getTracks().forEach(t => t.stop());
+      activeRecordingTarget = null;
+      if (pendingRecordingTarget !== null) {
+        const next = pendingRecordingTarget;
+        pendingRecordingTarget = null;
+        startRecording(next);
+      }
+    };
+
+    mediaRecorder.start();
+    if (target === 'all') {
+      document.getElementById('rec-all-label').textContent = '錄音中...點擊停止';
+    } else {
+      document.getElementById(`rec-btn-${target}`).textContent = '⏹';
+    }
+  } catch (err) {
+    alert('請允許瀏覽器使用麥克風權限，即可進行跟讀錄音練習！');
+  }
+}
+
+function toggleRecordFull() {
+  if (mediaRecorder && mediaRecorder.state === 'recording') {
+    if (activeRecordingTarget !== 'all') pendingRecordingTarget = 'all';
+    mediaRecorder.stop();
+  } else {
+    stopSpeech();
+    startRecording('all');
+  }
+}
+
+function playFullRecording() {
+  if (fullAudioUrl) new Audio(fullAudioUrl).play();
+}
+
+function toggleRecordSentence(idx) {
+  if (mediaRecorder && mediaRecorder.state === 'recording') {
+    if (activeRecordingTarget !== idx) pendingRecordingTarget = idx;
+    mediaRecorder.stop();
+  } else {
+    stopSpeech();
+    startRecording(idx);
+  }
+}
+
+function playSentenceRecording(idx) {
+  if (sentenceAudioUrls[idx]) new Audio(sentenceAudioUrls[idx]).play();
+}
+
+// ==================== A4 PRINT WORKSHEET ====================
+function prepareAndPrint() {
+  const s = stories[currentStoryIdx];
+  document.getElementById('ws-title').textContent = s.title;
+  document.getElementById('ws-subtitle').textContent = s.subtitle;
+  document.getElementById('ws-image').src = s.image;
+  document.getElementById('ws-source').textContent = `Source: ${s.sourceName} (${s.sourceUrl})`;
+  document.getElementById('ws-article').textContent = s.sentences.map(item => item.en).join(' ');
+
+  document.getElementById('ws-vocab-grid').innerHTML = s.vocab.map(v => `
+    <div class="border border-slate-300 rounded-md p-2 bg-white">
+      <div class="flex items-baseline justify-between">
+        <span class="font-bold text-sm text-slate-900">${v.word} <span class="text-xs font-normal text-slate-500">${v.phonetic} (${v.pos})</span></span>
+        <span class="text-xs font-bold text-slate-800">${v.meaning}</span>
+      </div>
+      <p class="text-[11px] text-slate-600 italic mt-0.5">"${v.example}"</p>
+    </div>
+  `).join('');
+
+  window.print();
+}
+
+window.addEventListener('DOMContentLoaded', init);
+</script>
+  <script>window.KWN_ARTICLES=["Are E-books Better Than Real Books?", "Should We Be Rewilding More Land?", "Is Writing by Hand Better Than Typing?"]</script>
+  <script src="../stars.js"></script>
+  <script src="../rec-save.js"></script>
+  <script src="../vote.js"></script>
+</body>
+</html>

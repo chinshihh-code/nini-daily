@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Big Debate 2023 · Set 04 (Lexile 500L–550L)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      background-color: #f1f5f9;
+      color: #1e293b;
+    }
+
+    /* iPad Landscape Optimization */
+    @media (min-width: 900px) {
+      .ipad-workspace {
+        display: grid;
+        grid-template-columns: 44% 56%;
+        gap: 1.25rem;
+        height: calc(100vh - 88px);
+        overflow: hidden;
+      }
+      .ipad-scroll-pane {
+        height: 100%;
+        overflow-y: auto;
+        padding-right: 0.35rem;
+      }
+      .ipad-scroll-pane::-webkit-scrollbar {
+        width: 6px;
+      }
+      .ipad-scroll-pane::-webkit-scrollbar-thumb {
+        background-color: #cbd5e1;
+        border-radius: 9999px;
+      }
+    }
+
+    .sentence-highlight {
+      background-color: #fef08a !important;
+      border-radius: 4px;
+      padding: 1px 3px;
+      transition: background-color 0.25s ease;
+    }
+
+    .clickable-word {
+      cursor: pointer;
+      border-bottom: 1px dashed transparent;
+      transition: all 0.15s ease;
+      display: inline-block;
+    }
+    .clickable-word:hover {
+      color: #0284c7;
+      border-bottom-color: #0284c7;
+      background-color: #e0f2fe;
+      border-radius: 3px;
+    }
+
+    /* Printable A4 Worksheet Layout (1-2 Pages Max) */
+    #print-worksheet {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm 15mm;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      #app-shell {
+        display: none !important;
+      }
+      #print-worksheet {
+        display: block !important;
+      }
+      .note-line {
+        border-bottom: 1px dashed #94a3b8;
+        height: 26px;
+        width: 100%;
+      }
+    }
+  </style>
+<script src="../../news/theme.js"></script>
+</head>
+<body>
+
+<!-- ==================== INTERACTIVE WEB APP ==================== -->
+<div id="app-shell" class="min-h-screen flex flex-col">
+  <!-- Top Bar -->
+  <header class="bg-white border-b border-slate-200 px-4 py-3 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="bg-sky-600 text-white text-xs font-extrabold px-2.5 py-1 rounded-lg tracking-wide">DEBATE · SET 04</span>
+        <div>
+          <h1 class="text-base md:text-lg font-extrabold text-slate-800 leading-tight">The Big Debate · Lexile 500L–550L</h1>
+          <p class="text-xs text-slate-500">2023 辯論精選 · 3 Debates · 讀背景、看正反、說出你的立場</p>
+        </div>
+      </div>
+
+      <!-- Story Tabs -->
+      <div id="story-tabs" class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl"></div>
+
+      <!-- Right Controls: Speed + Print -->
+      <div class="flex items-center gap-2">
+        <label class="text-xs font-semibold text-slate-600 hidden sm:inline">語速:</label>
+        <select id="speech-rate" class="text-xs font-semibold bg-slate-100 border border-slate-200 rounded-lg px-2 py-1.5 text-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500">
+          <option value="0.75">0.75x 慢速</option>
+          <option value="0.9" selected>0.90x 適中</option>
+          <option value="1.0">1.00x 標準</option>
+          <option value="1.15">1.15x 進階</option>
+        </select>
+
+        <button onclick="prepareAndPrint()" class="flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-sm transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          列印本篇學習單
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace (iPad Landscape 2-Column) -->
+  <main class="max-w-7xl w-full mx-auto px-4 py-3 flex-1">
+    <div class="ipad-workspace">
+
+      <!-- LEFT COLUMN: Media + Audio Controls + Collapsible Vocab + Full Article -->
+      <section class="ipad-scroll-pane space-y-3 pb-6">
+        <!-- Hero Image Card with Source Link -->
+        <div class="relative rounded-2xl overflow-hidden shadow-sm border border-slate-200 bg-slate-900">
+          <img id="story-image" src="" alt="" class="w-full h-48 object-cover opacity-95" />
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/20 to-transparent"></div>
+          <div class="absolute top-3 left-3 flex items-center gap-2">
+            <span id="story-category" class="bg-sky-500/90 backdrop-blur text-white text-xs font-bold px-2.5 py-0.5 rounded-full"></span>
+            <span id="story-lexile" class="bg-white/90 text-slate-800 text-xs font-bold px-2.5 py-0.5 rounded-full"></span>
+          </div>
+          <div class="absolute bottom-3 left-3 right-3 flex items-end justify-between gap-2">
+            <div>
+              <h2 id="story-title" class="text-white font-extrabold text-lg leading-snug"></h2>
+              <p id="story-subtitle" class="text-slate-200 text-xs mt-0.5"></p>
+            </div>
+            <a id="story-source-link" href="#" target="_blank" rel="noopener noreferrer"
+               class="shrink-0 inline-flex items-center gap-1 bg-white/20 hover:bg-white/30 backdrop-blur-md text-white text-[11px] font-semibold px-2.5 py-1.5 rounded-lg border border-white/25 transition">
+              <span>改寫自：<span id="story-source-name"></span></span>
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Full Article Audio & Shadowing Bar -->
+        <div class="bg-white rounded-2xl p-3 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <button id="btn-play-all" onclick="togglePlayAll()" class="flex items-center gap-1.5 bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition shadow-sm">
+              <span id="play-all-icon">▶</span>
+              <span id="play-all-label">播放整篇朗讀</span>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button id="btn-record-all" onclick="toggleRecordFull()" class="flex items-center gap-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold px-3 py-2 rounded-xl transition">
+              <span id="rec-all-dot" class="w-2 h-2 rounded-full bg-rose-500"></span>
+              <span id="rec-all-label">整篇跟讀錄音</span>
+            </button>
+            <button id="btn-playback-all" onclick="playFullRecording()" disabled class="disabled:opacity-40 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3 py-2 rounded-xl transition">
+              🎧 回放錄音
+            </button>
+          </div>
+        </div>
+
+        <!-- Option C: Collapsible Core Vocabulary Drawer -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <button onclick="toggleVocabDrawer()" class="w-full px-4 py-2.5 bg-amber-50/80 hover:bg-amber-100/70 flex items-center justify-between text-left transition">
+            <div class="flex items-center gap-2">
+              <span class="text-amber-600 font-extrabold text-sm">📚 本篇精選單字庫 (4 Words · 點擊發音與跟讀)</span>
+            </div>
+            <span id="vocab-toggle-icon" class="text-xs font-bold text-amber-700 bg-amber-200/70 px-2 py-0.5 rounded-md">收合 ▲</span>
+          </button>
+          <div id="vocab-drawer-body" class="p-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5 border-t border-amber-100"></div>
+        </div>
+
+        <!-- Bottom-Left Full Paragraph Reading Box -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Full Article · 整段完整閱讀</h3>
+            <button onclick="toggleFullTranslation()" id="btn-toggle-zh" class="text-xs font-semibold text-sky-600 hover:text-sky-800 bg-sky-50 px-2.5 py-1 rounded-lg transition">
+              顯示中文對照
+            </button>
+          </div>
+          <p id="full-article-en" class="text-sm leading-relaxed text-slate-800 font-medium"></p>
+          <p id="full-article-zh" class="hidden mt-3 pt-3 border-t border-slate-100 text-xs leading-relaxed text-slate-600"></p>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: Line-by-Line Shadowing + 3 Quizzes + Discussion -->
+      <section class="ipad-scroll-pane space-y-4 pb-8">
+        <!-- Line-by-Line Shadowing -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h3 id="sentence-list-heading" class="text-sm font-extrabold text-slate-800">🎙️ 逐句點讀與跟讀練習 (11 Sentences)</h3>
+              <p class="text-xs text-slate-500">點擊句中任意單字可單獨發音；點擊麥克風可錄製單句跟讀</p>
+            </div>
+          </div>
+          <div id="sentence-list" class="space-y-2"></div>
+        </div>
+
+        <!-- Integrated 3-Question Reading Comprehension Quiz -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-extrabold text-slate-800">✅ 閱讀理解小測驗 (3 Questions)</h3>
+            <span id="quiz-score-badge" class="text-xs font-bold bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded-full">得分：0 / 3</span>
+          </div>
+          <div id="quiz-container" class="space-y-3"></div>
+        </div>
+
+        <!-- Integrated Critical Thinking & Speaking Prompt -->
+        <div class="bg-gradient-to-br from-slate-800 to-slate-900 text-white rounded-2xl p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-sky-300 uppercase tracking-wider">💬 Think & Speak · 思辨與口說表達</span>
+            <button onclick="speakDiscussionSample()" class="text-xs bg-white/15 hover:bg-white/25 px-2.5 py-1 rounded-lg font-semibold transition">
+              🔊 聽示範回答
+            </button>
+          </div>
+          <p id="discussion-prompt" class="text-sm font-bold text-white mb-2"></p>
+          <div class="bg-white/10 rounded-xl p-3 text-xs text-slate-200 leading-relaxed">
+            <span class="text-amber-300 font-bold">表達句型參考：</span>
+            <span id="discussion-sample"></span>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<!-- ==================== PRINTABLE A4 WORKSHEET (1-2 PAGES) ==================== -->
+<div id="print-worksheet" class="max-w-3xl mx-auto">
+  <div class="border-b-2 border-slate-800 pb-2 mb-3 flex items-end justify-between">
+    <div>
+      <p class="text-[10px] font-bold uppercase tracking-widest text-slate-500">The Big Debate Worksheet · 2023 Set 04 · Lexile 500L–550L</p>
+      <h1 id="ws-title" class="text-xl font-extrabold text-slate-900 mt-0.5"></h1>
+      <p id="ws-subtitle" class="text-xs text-slate-600"></p>
+    </div>
+    <div class="text-right text-xs text-slate-600">
+      <p>Name: ______________________</p>
+      <p class="mt-1">Date: ______________________</p>
+    </div>
+  </div>
+
+  <!-- Top Section: Image + Source + Full Article -->
+  <div class="grid grid-cols-3 gap-4 mb-4 items-start">
+    <div class="col-span-1">
+      <img id="ws-image" src="" alt="" class="w-full h-36 object-cover rounded-lg border border-slate-300" />
+      <p id="ws-source" class="text-[10px] text-slate-500 mt-1 break-all"></p>
+    </div>
+    <div class="col-span-2 bg-slate-50 p-3 rounded-lg border border-slate-200">
+      <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1.5">Full Article 完整文章閱讀</h2>
+      <p id="ws-article" class="text-[13px] leading-relaxed text-slate-900"></p>
+    </div>
+  </div>
+
+  <!-- Middle Section: 4 Key Vocabulary -->
+  <div class="mb-4">
+    <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-2 border-b border-slate-300 pb-1">Key Vocabulary 核心單字</h2>
+    <div id="ws-vocab-grid" class="grid grid-cols-2 gap-2.5"></div>
+  </div>
+
+  <!-- Bottom Section: Blank Handwritten Notes Area -->
+  <div>
+    <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1 border-b border-slate-300 pb-1">My Opinion: YES or NO? Because… 我的立場與理由</h2>
+    <div class="mt-1">
+      <div class="note-line"></div>
+      <div class="note-line"></div>
+      <div class="note-line"></div>
+      <div class="note-line"></div>
+      <div class="note-line"></div>
+      <div class="note-line"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const stories = [
+ {
+  "id": 0,
+  "key": "museum",
+  "tabLabel": "1. 博物館該免費嗎",
+  "category": "🇺🇸 美國版 · 文化與藝術 · Museums",
+  "lexile": "Lexile 530L",
+  "title": "Should Museum Admission Be Free?",
+  "subtitle": "博物館應該讓大家免費參觀嗎？",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/HK_Museum_of_Art_TST_Visitors_7.JPG/960px-HK_Museum_of_Art_TST_Visitors_7.JPG",
+  "sourceName": "The Week Junior",
+  "sourceUrl": "https://theweekjunior.com/",
+  "sentences": [
+   {
+    "en": "Many museums charge money for a ticket to get in.",
+    "zh": "很多博物館進場需要買門票。"
+   },
+   {
+    "en": "In the US, tickets can cost from 5 to 30 dollars.",
+    "zh": "在美國，門票從 5 美元到 30 美元都有。"
+   },
+   {
+    "en": "Lately, some big museums have stopped charging for tickets.",
+    "zh": "最近，有些大型博物館不再收門票了。"
+   },
+   {
+    "en": "One museum in California became free to everyone.",
+    "zh": "加州有一間博物館開放所有人免費參觀。"
+   },
+   {
+    "en": "After that, more people visited, and many came back again.",
+    "zh": "之後，參觀的人變多了，而且很多人還會再來。"
+   },
+   {
+    "en": "Free museums let everyone enjoy art and history.",
+    "zh": "免費的博物館讓每個人都能欣賞藝術和歷史。"
+   },
+   {
+    "en": "But ticket money helps museums take care of old treasures.",
+    "zh": "但門票收入能幫助博物館照顧古老的珍寶。"
+   },
+   {
+    "en": "Without tickets, museums must ask rich people for money.",
+    "zh": "沒有門票收入，博物館就得向有錢人募款。"
+   },
+   {
+    "en": "Free museums might also become very crowded.",
+    "zh": "免費的博物館也可能變得非常擁擠。"
+   },
+   {
+    "en": "Today, some museums show their art online for free.",
+    "zh": "現在，有些博物館在網路上免費展示藝術品。"
+   },
+   {
+    "en": "Should museum admission be free?",
+    "zh": "博物館應該免費入場嗎？"
+   }
+  ],
+  "yes": [
+   {
+    "en": "Museums should be open to everyone, not only the rich.",
+    "zh": "博物館應該對所有人開放，不只給有錢人。"
+   },
+   {
+    "en": "Free entry lets people visit many times.",
+    "zh": "免費入場讓人們可以去很多次。"
+   },
+   {
+    "en": "Museums can get money from other places.",
+    "zh": "博物館可以從其他地方籌錢。"
+   }
+  ],
+  "no": [
+   {
+    "en": "Ticket money helps protect our history.",
+    "zh": "門票收入有助於保護我們的歷史。"
+   },
+   {
+    "en": "Free museums could get too crowded.",
+    "zh": "免費博物館可能變得太擁擠。"
+   },
+   {
+    "en": "Many museums already share art online for free.",
+    "zh": "許多博物館已經在網路上免費分享藝術品。"
+   }
+  ],
+  "vocab": [
+   {
+    "word": "admission",
+    "phonetic": "/ədˈmɪʃ.ən/",
+    "pos": "n.",
+    "meaning": "入場；入場費",
+    "example": "Admission to the park is free on Sunday."
+   },
+   {
+    "word": "ticket",
+    "phonetic": "/ˈtɪk.ɪt/",
+    "pos": "n.",
+    "meaning": "票",
+    "example": "I bought a ticket for the concert."
+   },
+   {
+    "word": "treasure",
+    "phonetic": "/ˈtreʒ.ɚ/",
+    "pos": "n.",
+    "meaning": "珍寶；寶藏",
+    "example": "The old gold crown is a treasure."
+   },
+   {
+    "word": "crowded",
+    "phonetic": "/ˈkraʊ.dɪd/",
+    "pos": "adj.",
+    "meaning": "擁擠的",
+    "example": "The train was very crowded this morning."
+   }
+  ],
+  "quizzes": [
+   {
+    "q": "1. How much can museum tickets cost in the US?",
+    "options": [
+     "From 100 to 300 dollars",
+     "From 5 to 30 dollars",
+     "Always one dollar"
+    ],
+    "answer": 1,
+    "explanation": "文中第 2 句提到：In the US, tickets can cost from 5 to 30 dollars.（在美國，門票從 5 美元到 30 美元都有。）"
+   },
+   {
+    "q": "2. What happened after the California museum became free?",
+    "options": [
+     "Nobody came",
+     "More people visited",
+     "It closed"
+    ],
+    "answer": 1,
+    "explanation": "文中第 5 句提到：After that, more people visited, and many came back again.（之後，參觀的人變多了，而且很多人還會再來。）"
+   },
+   {
+    "q": "3. What might happen if museums are free?",
+    "options": [
+     "They might become very crowded",
+     "They will sell toys",
+     "They will move outside"
+    ],
+    "answer": 0,
+    "explanation": "文中第 9 句提到：Free museums might also become very crowded.（免費的博物館也可能變得非常擁擠。）"
+   }
+  ],
+  "discussion": {
+   "prompt": "Which museum would you like to visit for free? Why?",
+   "sample": "I would visit the National Palace Museum because I want to see the famous jade cabbage."
+  }
+ },
+ {
+  "id": 1,
+  "key": "comedy",
+  "tabLabel": "2. 喜劇比劇情片好嗎",
+  "category": "🇺🇸 美國版 · 電影與故事 · Stories",
+  "lexile": "Lexile 520L",
+  "title": "Is Comedy Better Than Drama?",
+  "subtitle": "好笑的喜劇和感人的劇情片，你選哪一個？",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Comedy_and_tragedy_%288107431738%29.jpg/960px-Comedy_and_tragedy_%288107431738%29.jpg",
+  "sourceName": "The Week Junior",
+  "sourceUrl": "https://theweekjunior.com/",
+  "sentences": [
+   {
+    "en": "When choosing a movie, some people pick a comedy.",
+    "zh": "選電影的時候，有些人會選喜劇。"
+   },
+   {
+    "en": "A comedy is a funny story with a happy ending.",
+    "zh": "喜劇是有快樂結局的好笑故事。"
+   },
+   {
+    "en": "Shrek and Minions are famous comedy movies for kids.",
+    "zh": "《史瑞克》和《小小兵》是有名的兒童喜劇電影。"
+   },
+   {
+    "en": "Other people pick a drama with a serious story.",
+    "zh": "其他人會選故事比較嚴肅的劇情片。"
+   },
+   {
+    "en": "Dramas show strong feelings and hard problems in life.",
+    "zh": "劇情片呈現強烈的情感和人生中的困難。"
+   },
+   {
+    "en": "The Lion King is a drama that makes many people cry.",
+    "zh": "《獅子王》是一部讓很多人流淚的劇情片。"
+   },
+   {
+    "en": "Studies show that laughing is good for our health.",
+    "zh": "研究顯示，笑對我們的健康有好處。"
+   },
+   {
+    "en": "Funny stories can cheer us up after a bad day.",
+    "zh": "好笑的故事能在糟糕的一天之後讓我們開心起來。"
+   },
+   {
+    "en": "But dramas can teach us important life lessons.",
+    "zh": "但劇情片能教我們重要的人生道理。"
+   },
+   {
+    "en": "They can also help us understand our own feelings.",
+    "zh": "它們也能幫助我們了解自己的感受。"
+   },
+   {
+    "en": "Is comedy better than drama?",
+    "zh": "喜劇比劇情片好嗎？"
+   }
+  ],
+  "yes": [
+   {
+    "en": "Laughing is good for your health.",
+    "zh": "笑對你的健康有益。"
+   },
+   {
+    "en": "Comedy can cheer people up.",
+    "zh": "喜劇能讓人開心起來。"
+   },
+   {
+    "en": "Making good jokes takes a lot of skill.",
+    "zh": "創作好笑話需要很多技巧。"
+   }
+  ],
+  "no": [
+   {
+    "en": "Drama teaches important lessons about real life.",
+    "zh": "劇情片教我們關於真實人生的重要道理。"
+   },
+   {
+    "en": "Drama helps people deal with their feelings.",
+    "zh": "劇情片幫助人們面對自己的情緒。"
+   },
+   {
+    "en": "Drama is exciting and keeps you watching.",
+    "zh": "劇情片很刺激，讓你一直想看下去。"
+   }
+  ],
+  "vocab": [
+   {
+    "word": "comedy",
+    "phonetic": "/ˈkɑː.mə.di/",
+    "pos": "n.",
+    "meaning": "喜劇",
+    "example": "We laughed a lot at the comedy."
+   },
+   {
+    "word": "drama",
+    "phonetic": "/ˈdrɑː.mə/",
+    "pos": "n.",
+    "meaning": "劇情片；戲劇",
+    "example": "The drama was sad but beautiful."
+   },
+   {
+    "word": "serious",
+    "phonetic": "/ˈsɪr.i.əs/",
+    "pos": "adj.",
+    "meaning": "嚴肅的；認真的",
+    "example": "He has a serious face today."
+   },
+   {
+    "word": "lesson",
+    "phonetic": "/ˈles.ən/",
+    "pos": "n.",
+    "meaning": "教訓；課",
+    "example": "The story taught me a good lesson."
+   }
+  ],
+  "quizzes": [
+   {
+    "q": "1. What kind of ending does a comedy have?",
+    "options": [
+     "A happy ending",
+     "A scary ending",
+     "No ending"
+    ],
+    "answer": 0,
+    "explanation": "文中第 2 句提到：A comedy is a funny story with a happy ending.（喜劇是有快樂結局的好笑故事。）"
+   },
+   {
+    "q": "2. Which movie is named as a drama that makes people cry?",
+    "options": [
+     "Shrek",
+     "The Lion King",
+     "Minions"
+    ],
+    "answer": 1,
+    "explanation": "文中第 6 句提到：The Lion King is a drama that makes many people cry.（《獅子王》是一部讓很多人流淚的劇情片。）"
+   },
+   {
+    "q": "3. What do studies say about laughing?",
+    "options": [
+     "It is bad for us",
+     "It makes us sleepy",
+     "It is good for our health"
+    ],
+    "answer": 2,
+    "explanation": "文中第 7 句提到：Studies show that laughing is good for our health.（研究顯示，笑對我們的健康有好處。）"
+   }
+  ],
+  "discussion": {
+   "prompt": "What is your favorite funny or serious movie? Why do you like it?",
+   "sample": "My favorite is Shrek because the jokes are silly and it always makes me laugh."
+  }
+ },
+ {
+  "id": 2,
+  "key": "manners",
+  "tabLabel": "3. 好禮貌重要嗎",
+  "category": "🇺🇸 美國版 · 生活與文化 · Manners",
+  "lexile": "Lexile 510L",
+  "title": "Is It Important to Have Good Manners?",
+  "subtitle": "說「請」和「謝謝」，禮貌真的那麼重要嗎？",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Shaking_hands_%282990340386%29.jpg/960px-Shaking_hands_%282990340386%29.jpg",
+  "sourceName": "The Week Junior",
+  "sourceUrl": "https://theweekjunior.com/",
+  "sentences": [
+   {
+    "en": "For hundreds of years, kids have been taught good manners.",
+    "zh": "幾百年來，孩子們都被教導要有禮貌。"
+   },
+   {
+    "en": "We learn to say please and thank you.",
+    "zh": "我們學著說「請」和「謝謝」。"
+   },
+   {
+    "en": "We learn not to talk with food in our mouths.",
+    "zh": "我們學著嘴裡有食物時不要講話。"
+   },
+   {
+    "en": "But manners change over time.",
+    "zh": "但是禮貌的規矩會隨著時間改變。"
+   },
+   {
+    "en": "Long ago, children could not speak until adults spoke first.",
+    "zh": "很久以前，大人先開口之前，小孩不能說話。"
+   },
+   {
+    "en": "Manners are also different around the world.",
+    "zh": "世界各地的禮貌也不一樣。"
+   },
+   {
+    "en": "In the US, looking into someone's eyes is polite.",
+    "zh": "在美國，看著對方的眼睛是有禮貌的。"
+   },
+   {
+    "en": "In some other places, it can seem rude.",
+    "zh": "在其他一些地方，這可能會顯得沒禮貌。"
+   },
+   {
+    "en": "Some people say manners show we care about others.",
+    "zh": "有些人說禮貌表示我們在乎別人。"
+   },
+   {
+    "en": "Others say some rules are old and do not matter.",
+    "zh": "也有人說有些規矩很老舊，根本不重要。"
+   },
+   {
+    "en": "Is it important to have good manners?",
+    "zh": "有好禮貌很重要嗎？"
+   }
+  ],
+  "yes": [
+   {
+    "en": "Good manners show others that we care.",
+    "zh": "好禮貌讓別人知道我們在乎他們。"
+   },
+   {
+    "en": "Some manners stop germs from spreading.",
+    "zh": "有些禮貌能防止細菌傳播。"
+   },
+   {
+    "en": "Manners help people feel happy and respected.",
+    "zh": "禮貌讓人感到開心和受尊重。"
+   }
+  ],
+  "no": [
+   {
+    "en": "Manners can make people hide their real feelings.",
+    "zh": "禮貌可能讓人隱藏真正的感受。"
+   },
+   {
+    "en": "Some table rules are out of date.",
+    "zh": "有些餐桌規矩已經過時了。"
+   },
+   {
+    "en": "Being kind matters more than random rules.",
+    "zh": "善良比隨便訂的規矩更重要。"
+   }
+  ],
+  "vocab": [
+   {
+    "word": "manners",
+    "phonetic": "/ˈmæn.ɚz/",
+    "pos": "n.",
+    "meaning": "禮貌；規矩",
+    "example": "Good manners make people feel welcome."
+   },
+   {
+    "word": "polite",
+    "phonetic": "/pəˈlaɪt/",
+    "pos": "adj.",
+    "meaning": "有禮貌的",
+    "example": "It is polite to say thank you."
+   },
+   {
+    "word": "rude",
+    "phonetic": "/ruːd/",
+    "pos": "adj.",
+    "meaning": "無禮的",
+    "example": "It is rude to push in line."
+   },
+   {
+    "word": "respect",
+    "phonetic": "/rɪˈspekt/",
+    "pos": "v.",
+    "meaning": "尊重",
+    "example": "We should respect our teachers."
+   }
+  ],
+  "quizzes": [
+   {
+    "q": "1. What did children have to do long ago?",
+    "options": [
+     "Sing at dinner",
+     "Wait for adults to speak first",
+     "Eat alone"
+    ],
+    "answer": 1,
+    "explanation": "文中第 5 句提到：Long ago, children could not speak until adults spoke first.（很久以前，大人先開口之前，小孩不能說話。）"
+   },
+   {
+    "q": "2. In the US, what is polite?",
+    "options": [
+     "Never saying thank you",
+     "Talking with food in your mouth",
+     "Looking into someone's eyes"
+    ],
+    "answer": 2,
+    "explanation": "文中第 7 句提到：In the US, looking into someone's eyes is polite.（在美國，看著對方的眼睛是有禮貌的。）"
+   },
+   {
+    "q": "3. What do some people say manners show?",
+    "options": [
+     "That we care about others",
+     "That we are rich",
+     "That we are tired"
+    ],
+    "answer": 0,
+    "explanation": "文中第 9 句提到：Some people say manners show we care about others.（有些人說禮貌表示我們在乎別人。）"
+   }
+  ],
+  "discussion": {
+   "prompt": "Which good manner do you think is the most important? Why?",
+   "sample": "I think saying thank you is the most important because it makes people feel happy."
+  }
+ }
+];
+
+let currentStoryIdx = 0;
+let isPlayingAll = false;
+let showTranslation = false;
+let vocabOpen = true;
+let quizAnswers = [{}, {}, {}];
+
+// MediaRecorder state
+let mediaRecorder = null;
+let audioChunks = [];
+let fullAudioUrl = null;
+let sentenceAudioUrls = {};
+let activeRecordingTarget = null;
+let pendingRecordingTarget = null; // 錄音中按了另一個麥克風：停掉目前的，接著錄新的
+
+function init() {
+  renderTabs();
+  loadStory(0);
+}
+
+function renderTabs() {
+  const container = document.getElementById('story-tabs');
+  container.innerHTML = stories.map((s, idx) => `
+    <button onclick="loadStory(${idx})"
+      class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${idx === currentStoryIdx ? 'bg-white text-sky-700 shadow-sm' : 'text-slate-600 hover:text-slate-900'}">
+      ${s.tabLabel}
+    </button>
+  `).join('');
+}
+
+function loadStory(idx) {
+  stopSpeech();
+  currentStoryIdx = idx;
+  renderTabs();
+  const s = stories[idx];
+
+  document.getElementById('story-image').src = s.image;
+  document.getElementById('story-image').alt = s.title;
+  document.getElementById('story-category').textContent = s.category;
+  document.getElementById('story-lexile').textContent = s.lexile;
+  document.getElementById('story-title').textContent = s.title;
+  document.getElementById('story-subtitle').textContent = s.subtitle;
+  document.getElementById('story-source-name').textContent = s.sourceName;
+  document.getElementById('story-source-link').href = s.sourceUrl;
+  document.getElementById('sentence-list-heading').textContent = `🎙️ 逐句點讀與跟讀練習 (${s.sentences.length} Sentences)`;
+
+  fullAudioUrl = null;
+  sentenceAudioUrls = {};
+  document.getElementById('btn-playback-all').disabled = true;
+
+  const fullEnEl = document.getElementById('full-article-en');
+  fullEnEl.innerHTML = s.sentences.map((item, sIdx) =>
+    `<span id="full-sent-${sIdx}" class="transition-colors">${wrapClickableWords(item.en)}</span>`
+  ).join(' ');
+
+  document.getElementById('full-article-zh').textContent = s.sentences.map(item => item.zh).join('');
+
+  renderVocabDrawer(s.vocab);
+  renderSentenceList(s.sentences);
+  renderQuizzes(s.quizzes);
+
+  document.getElementById('discussion-prompt').textContent = s.discussion.prompt;
+  document.getElementById('discussion-sample').textContent = s.discussion.sample;
+}
+
+function wrapClickableWords(sentence) {
+  return sentence.split(' ').map(token => {
+    const clean = token.replace(/[^a-zA-Z'-]/g, '');
+    if (!clean) return token;
+    return `<span class="clickable-word" onclick="speakWord('${clean.replace(/'/g, "\\'")}', event)" title="點擊聽單字發音">${token}</span>`;
+  }).join(' ');
+}
+
+function renderVocabDrawer(vocabList) {
+  const container = document.getElementById('vocab-drawer-body');
+  container.innerHTML = vocabList.map(v => `
+    <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-2.5 flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between gap-1">
+          <div class="flex items-baseline gap-1.5">
+            <span class="font-extrabold text-sm text-sky-800">${v.word}</span>
+            <span class="text-[11px] text-slate-400 font-mono">${v.phonetic}</span>
+            <span class="text-[10px] font-bold bg-slate-200 text-slate-700 px-1.5 rounded">${v.pos}</span>
+          </div>
+          <div class="flex items-center gap-1">
+            <button onclick="speakText('${v.word}', 0.8)" class="p-1 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-700 text-xs" title="單字發音">🔊</button>
+            <button onclick="speakText('${v.example.replace(/'/g, "\\'")}', 0.85)" class="p-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-800 text-[10px] font-bold px-1.5" title="例句發音">例句</button>
+          </div>
+        </div>
+        <p class="text-xs font-bold text-slate-700 mt-1">${v.meaning}</p>
+      </div>
+      <p class="text-[11px] text-slate-500 italic mt-1 leading-snug">"${v.example}"</p>
+    </div>
+  `).join('');
+}
+
+function toggleVocabDrawer() {
+  vocabOpen = !vocabOpen;
+  const body = document.getElementById('vocab-drawer-body');
+  const icon = document.getElementById('vocab-toggle-icon');
+  body.classList.toggle('hidden', !vocabOpen);
+  icon.textContent = vocabOpen ? '收合 ▲' : '展開 ▼';
+}
+
+function toggleFullTranslation() {
+  showTranslation = !showTranslation;
+  const zhEl = document.getElementById('full-article-zh');
+  const btn = document.getElementById('btn-toggle-zh');
+  zhEl.classList.toggle('hidden', !showTranslation);
+  btn.textContent = showTranslation ? '隱藏中文對照' : '顯示中文對照';
+}
+
+function renderSentenceList(sentences) {
+  const container = document.getElementById('sentence-list');
+  container.innerHTML = sentences.map((item, idx) => `
+    <div id="row-sent-${idx}" class="p-2.5 rounded-xl border border-slate-100 bg-slate-50/70 hover:bg-sky-50/40 transition flex items-start justify-between gap-2.5">
+      <div class="flex items-start gap-2.5 flex-1">
+        <span class="shrink-0 w-5 h-5 rounded-full bg-slate-200 text-slate-700 text-[11px] font-bold flex items-center justify-center mt-0.5">${idx + 1}</span>
+        <div>
+          <p class="text-sm font-medium text-slate-800 leading-relaxed">${wrapClickableWords(item.en)}</p>
+          <p class="text-xs text-slate-500 mt-0.5">${item.zh}</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1 shrink-0">
+        <button onclick="speakSingleSentence(${idx})" class="p-1.5 rounded-lg bg-white border border-slate-200 hover:border-sky-400 text-sky-600 text-xs shadow-sm" title="單句朗讀">
+          🔊
+        </button>
+        <button id="rec-btn-${idx}" onclick="toggleRecordSentence(${idx})" class="p-1.5 rounded-lg bg-white border border-slate-200 hover:border-rose-400 text-rose-600 text-xs shadow-sm" title="單句跟讀錄音">
+          🎙️
+        </button>
+        <button id="play-rec-${idx}" onclick="playSentenceRecording(${idx})" disabled class="disabled:opacity-30 p-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs" title="回放我的跟讀">
+          ▶
+        </button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderQuizzes(quizzes) {
+  const container = document.getElementById('quiz-container');
+  const saved = quizAnswers[currentStoryIdx] || {};
+
+  container.innerHTML = quizzes.map((qItem, qIdx) => {
+    const chosen = saved[qIdx];
+    const isAnswered = chosen !== undefined;
+    return `
+      <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/60">
+        <p class="text-xs font-extrabold text-slate-800 mb-2">${qItem.q}</p>
+        <div class="space-y-1.5">
+          ${qItem.options.map((opt, oIdx) => {
+            let btnClass = "bg-white border-slate-200 text-slate-700 hover:bg-sky-50";
+            if (isAnswered) {
+              if (oIdx === qItem.answer) {
+                btnClass = "bg-emerald-50 border-emerald-500 text-emerald-900 font-bold";
+              } else if (oIdx === chosen) {
+                btnClass = "bg-rose-50 border-rose-500 text-rose-900";
+              } else {
+                btnClass = "bg-white border-slate-200 text-slate-400";
+              }
+            }
+            return `
+              <button onclick="selectQuizOption(${qIdx}, ${oIdx})"
+                class="w-full text-left text-xs px-3 py-2 rounded-lg border transition flex items-center justify-between ${btnClass}">
+                <span>${String.fromCharCode(65 + oIdx)}. ${opt}</span>
+                ${isAnswered && oIdx === qItem.answer ? '<span>✔</span>' : ''}
+                ${isAnswered && oIdx === chosen && oIdx !== qItem.answer ? '<span>✘</span>' : ''}
+              </button>
+            `;
+          }).join('')}
+        </div>
+        ${isAnswered ? `<p class="mt-2 text-[11px] text-slate-600 bg-white p-2 rounded-lg border border-slate-200">💡 ${qItem.explanation}</p>` : ''}
+      </div>
+    `;
+  }).join('');
+
+  updateScoreBadge();
+}
+
+function selectQuizOption(qIdx, oIdx) {
+  quizAnswers[currentStoryIdx][qIdx] = oIdx;
+  renderQuizzes(stories[currentStoryIdx].quizzes);
+}
+
+function updateScoreBadge() {
+  const s = stories[currentStoryIdx];
+  const saved = quizAnswers[currentStoryIdx] || {};
+  let score = 0;
+  s.quizzes.forEach((q, idx) => {
+    if (saved[idx] === q.answer) score++;
+  });
+  document.getElementById('quiz-score-badge').textContent = `得分：${score} / ${s.quizzes.length}`;
+}
+
+// ==================== SPEECH SYNTHESIS (TTS) ====================
+function getRate() {
+  return parseFloat(document.getElementById('speech-rate').value) || 0.9;
+}
+
+function clearHighlights() {
+  document.querySelectorAll('.sentence-highlight').forEach(el => el.classList.remove('sentence-highlight'));
+}
+
+function highlightSentence(idx) {
+  clearHighlights();
+  const fullSpan = document.getElementById(`full-sent-${idx}`);
+  const rowDiv = document.getElementById(`row-sent-${idx}`);
+  if (fullSpan) fullSpan.classList.add('sentence-highlight');
+  if (rowDiv) {
+    rowDiv.classList.add('sentence-highlight');
+    rowDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+}
+
+function stopSpeech() {
+  window.speechSynthesis.cancel();
+  isPlayingAll = false;
+  clearHighlights();
+  document.getElementById('play-all-icon').textContent = '▶';
+  document.getElementById('play-all-label').textContent = '播放整篇朗讀';
+}
+
+function speakWord(word, event) {
+  if (event) event.stopPropagation();
+  stopSpeech();
+  const utter = new SpeechSynthesisUtterance(word);
+  utter.lang = 'en-US';
+  utter.rate = 0.78;
+  window.speechSynthesis.speak(utter);
+}
+
+function speakText(text, customRate) {
+  stopSpeech();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'en-US';
+  utter.rate = customRate || getRate();
+  window.speechSynthesis.speak(utter);
+}
+
+function speakSingleSentence(idx) {
+  stopSpeech();
+  const sentence = stories[currentStoryIdx].sentences[idx].en;
+  highlightSentence(idx);
+  const utter = new SpeechSynthesisUtterance(sentence);
+  utter.lang = 'en-US';
+  utter.rate = getRate();
+  utter.onend = () => clearHighlights();
+  window.speechSynthesis.speak(utter);
+}
+
+function togglePlayAll() {
+  if (isPlayingAll) {
+    stopSpeech();
+    return;
+  }
+  isPlayingAll = true;
+  document.getElementById('play-all-icon').textContent = '⏹';
+  document.getElementById('play-all-label').textContent = '停止朗讀';
+  playSentenceChain(0);
+}
+
+function playSentenceChain(idx) {
+  const sentences = stories[currentStoryIdx].sentences;
+  if (!isPlayingAll || idx >= sentences.length) {
+    stopSpeech();
+    return;
+  }
+  highlightSentence(idx);
+  const utter = new SpeechSynthesisUtterance(sentences[idx].en);
+  utter.lang = 'en-US';
+  utter.rate = getRate();
+  utter.onend = () => {
+    if (!isPlayingAll) return;
+    setTimeout(() => playSentenceChain(idx + 1), 550);
+  };
+  window.speechSynthesis.speak(utter);
+}
+
+function speakDiscussionSample() {
+  speakText(stories[currentStoryIdx].discussion.sample, getRate());
+}
+
+// ==================== SHADOWING RECORDING (MediaRecorder) ====================
+async function startRecording(target) {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    audioChunks = [];
+    activeRecordingTarget = target;
+    mediaRecorder = new MediaRecorder(stream);
+
+    mediaRecorder.ondataavailable = e => {
+      if (e.data.size > 0) audioChunks.push(e.data);
+    };
+
+    mediaRecorder.onstop = () => {
+      const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || (audioChunks[0] && audioChunks[0].type) || 'audio/mp4' });
+      const url = URL.createObjectURL(blob);
+      if (activeRecordingTarget === 'all') {
+        fullAudioUrl = url;
+        document.getElementById('btn-playback-all').disabled = false;
+        document.getElementById('rec-all-label').textContent = '整篇跟讀錄音';
+      } else if (typeof activeRecordingTarget === 'number') {
+        const idx = activeRecordingTarget;
+        sentenceAudioUrls[idx] = url;
+        document.getElementById(`play-rec-${idx}`).disabled = false;
+        document.getElementById(`rec-btn-${idx}`).textContent = '🎙️';
+      }
+      stream.getTracks().forEach(t => t.stop());
+      activeRecordingTarget = null;
+      if (pendingRecordingTarget !== null) {
+        const next = pendingRecordingTarget;
+        pendingRecordingTarget = null;
+        startRecording(next);
+      }
+    };
+
+    mediaRecorder.start();
+    if (target === 'all') {
+      document.getElementById('rec-all-label').textContent = '錄音中...點擊停止';
+    } else {
+      document.getElementById(`rec-btn-${target}`).textContent = '⏹';
+    }
+  } catch (err) {
+    alert('請允許瀏覽器使用麥克風權限，即可進行跟讀錄音練習！');
+  }
+}
+
+function toggleRecordFull() {
+  if (mediaRecorder && mediaRecorder.state === 'recording') {
+    if (activeRecordingTarget !== 'all') pendingRecordingTarget = 'all';
+    mediaRecorder.stop();
+  } else {
+    stopSpeech();
+    startRecording('all');
+  }
+}
+
+function playFullRecording() {
+  if (fullAudioUrl) new Audio(fullAudioUrl).play();
+}
+
+function toggleRecordSentence(idx) {
+  if (mediaRecorder && mediaRecorder.state === 'recording') {
+    if (activeRecordingTarget !== idx) pendingRecordingTarget = idx;
+    mediaRecorder.stop();
+  } else {
+    stopSpeech();
+    startRecording(idx);
+  }
+}
+
+function playSentenceRecording(idx) {
+  if (sentenceAudioUrls[idx]) new Audio(sentenceAudioUrls[idx]).play();
+}
+
+// ==================== A4 PRINT WORKSHEET ====================
+function prepareAndPrint() {
+  const s = stories[currentStoryIdx];
+  document.getElementById('ws-title').textContent = s.title;
+  document.getElementById('ws-subtitle').textContent = s.subtitle;
+  document.getElementById('ws-image').src = s.image;
+  document.getElementById('ws-source').textContent = `Source: ${s.sourceName} (${s.sourceUrl})`;
+  document.getElementById('ws-article').textContent = s.sentences.map(item => item.en).join(' ');
+
+  document.getElementById('ws-vocab-grid').innerHTML = s.vocab.map(v => `
+    <div class="border border-slate-300 rounded-md p-2 bg-white">
+      <div class="flex items-baseline justify-between">
+        <span class="font-bold text-sm text-slate-900">${v.word} <span class="text-xs font-normal text-slate-500">${v.phonetic} (${v.pos})</span></span>
+        <span class="text-xs font-bold text-slate-800">${v.meaning}</span>
+      </div>
+      <p class="text-[11px] text-slate-600 italic mt-0.5">"${v.example}"</p>
+    </div>
+  `).join('');
+
+  window.print();
+}
+
+window.addEventListener('DOMContentLoaded', init);
+</script>
+  <script>window.KWN_ARTICLES=["Should Museum Admission Be Free?", "Is Comedy Better Than Drama?", "Is It Important to Have Good Manners?"]</script>
+  <script src="../stars.js"></script>
+  <script src="../rec-save.js"></script>
+  <script src="../vote.js"></script>
+</body>
+</html>

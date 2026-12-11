@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Big Debate · 英文思辨辯論</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500..700&family=Nunito:wght@400..800&family=Noto+Sans+TC:wght@400;700&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#4A4642;font-family:'Nunito','Noto Sans TC',Arial,sans-serif;font-size:19px;background:#EEEAE4}
+header{background:#F7F5F1;color:#4A4642;padding:38px 20px 34px;text-align:center;border-bottom:2px solid #DDD6CD}
+h1{font-family:'Fredoka',Arial,sans-serif;font-size:50px;margin:0;color:#5E7059}
+header p{color:#78716A;font-size:20px;font-weight:700;margin:10px 0 0}
+main{max-width:780px;margin:0 auto;padding:30px 20px 70px}
+h2{font-family:'Fredoka','Noto Sans TC',Arial,sans-serif;font-size:28px;margin:0 0 16px;color:#4A4642}
+.list{display:flex;flex-direction:column;gap:16px}
+.issue{position:relative;display:flex;align-items:center;gap:18px;background:#F7F5F1;border:2px solid #DDD6CD;border-radius:22px;padding:20px 22px;text-decoration:none;color:#4A4642;transition:transform .15s}
+.issue:hover{border-color:#74866F}
+.issue:active{transform:scale(.98)}
+.issue .d{flex:0 0 auto;background:#E3E7DF;border-radius:16px;padding:10px 14px;font-family:'Fredoka',Arial,sans-serif;font-weight:700;font-size:22px;text-align:center;line-height:1.1;color:#5E7059}
+.issue .d small{display:block;font-size:14px;font-weight:600;color:#78716A}
+.issue .t{font-family:'Fredoka','Noto Sans TC',sans-serif;font-weight:700;font-size:23px}
+.issue .s{color:#78716A;font-size:17px;margin-top:4px;line-height:1.5}
+.issue.latest{border-color:#74866F}
+.new{display:inline-block;background:#74866F;color:#fff;font-size:14px;font-weight:800;border-radius:99px;padding:3px 12px;margin-left:8px;vertical-align:middle}
+.empty{background:#F7F5F1;border:2px dashed #DDD6CD;border-radius:22px;padding:30px;text-align:center;color:#78716A}
+.plan{background:#E2E7EB;border:2px solid #CBD4DB;border-radius:20px;padding:18px 20px;margin-bottom:26px;line-height:1.7}
+.prog{flex:0 0 auto;margin-left:auto;font-weight:800;font-size:16px;border-radius:99px;padding:6px 12px;background:#E8E4DE;color:#78716A}
+.prog.full{background:#DCE3D6;color:#5E7059}
+.back{display:inline-block;margin-top:30px;background:#F7F5F1;border:2px solid #74866F;border-radius:99px;padding:10px 20px;color:#5E7059;font-weight:800;text-decoration:none}
+.foot{text-align:center;color:#78716A;margin-top:30px}
+.hide-btn{flex:0 0 auto;margin-left:6px;border:0;border-radius:14px;background:#E8E4DE;color:#5E7059;font:800 16px 'Nunito','Noto Sans TC',sans-serif;
+  padding:10px 12px;cursor:pointer;min-width:48px}
+.hide-btn.confirm{background:#74866F;color:#fff}
+.prog+.hide-btn{margin-left:6px}
+.issue:not(:has(.prog)) .hide-btn{margin-left:auto}
+.issue.is-hidden{display:none}
+.show-hidden .issue.is-hidden{display:flex;opacity:.55;border-style:dashed}
+.hidden-bar{margin-top:18px;text-align:center}
+.hidden-bar button{border:2px solid #CBD4DB;background:#F7F5F1;color:#61727F;border-radius:99px;padding:9px 18px;font:800 16px 'Nunito','Noto Sans TC',sans-serif;cursor:pointer}
+@media (max-width:560px){h1{font-size:40px}.issue{flex-wrap:wrap}.issue .t{font-size:20px}}
+</style>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="魔法城堡">
+<meta name="theme-color" content="#FFF5F7">
+<script src="../offline.js" defer></script>
+</head>
+<body>
+<header>
+<h1>The Big Debate</h1>
+<p>英文思辨辯論 · 每組 3 題 · 朗讀、跟讀、小測驗、說出你的立場</p>
+</header>
+<main>
+<div class="plan"><b>⭐ 星星集點計劃</b><br>每讀完一題（讀背景、跟讀、做小測驗、投下 YES / NO 並寫一句理由）就按左下角「⭐ 集點」→「我完成了」：<b>每題 +2⭐</b>。一組三題都完成，<b>再加碼 +2⭐</b>（一組最多 8⭐）。星星會直接存進打卡城堡的星星銀行。<br><span style="font-size:15px;color:#78716A">內容改寫自 The Week Junior「The Big Debate」2023 年專欄（🇺🇸 美國版、🇬🇧 英國版）。</span></div>
+<h2>🗣️ 2023 辯論精選</h2>
+<div class="list" id="issues">
+<a class="issue" href="2023-01/"><div class="d">01<small>SET</small></div><div><div class="t">太空值得花錢嗎 · 特別日子能晚睡嗎 · 還該吃緬因龍蝦嗎</div><div class="s">Is Exploring Space Worth the Money? · Should Kids Stay Up Late for Special Events? · Should We Stop Eating Maine Lobster?</div></div></a>
+<a class="issue" href="2023-02/"><div class="d">02<small>SET</small></div><div><div class="t">該限制螢幕時間嗎 · 商店可以不收現金嗎 · 化石可以賣高價嗎</div><div class="s">Should Screen Time Be Limited? · Should Stores Be Allowed to Refuse Cash? · Is It OK to Sell Fossils for Big Money?</div></div></a>
+<a class="issue" href="2023-03/"><div class="d">03<small>SET</small></div><div><div class="t">電子書比紙本書好嗎 · 該讓土地回歸野生嗎 · 手寫比打字好嗎</div><div class="s">Are E-books Better Than Real Books? · Should We Be Rewilding More Land? · Is Writing by Hand Better Than Typing?</div></div></a>
+<a class="issue" href="2023-04/"><div class="d">04<small>SET</small></div><div><div class="t">博物館該免費嗎 · 喜劇比劇情片好嗎 · 好禮貌重要嗎</div><div class="s">Should Museum Admission Be Free? · Is Comedy Better Than Drama? · Is It Important to Have Good Manners?</div></div></a>
+<a class="issue" href="2023-05/"><div class="d">05<small>SET</small></div><div><div class="t">全壘打球能留下嗎 · 學校該禁用聊天機器人嗎 · 植物奶能叫牛奶嗎</div><div class="s">Should Fans Keep Home Run Balls? · Should Chatbots Be Banned in School? · Should Plant-Based Drinks Be Called Milk?</div></div></a>
+<a class="issue" href="2023-06/"><div class="d">06<small>SET</small></div><div><div class="t">老書該被改寫嗎 · 狗可以進餐廳嗎 · 在家看電影比較好嗎</div><div class="s">Should Publishers Change Old Books? · Should Dogs Be Allowed at Restaurants? · Is It Better to Watch Movies at Home?</div></div></a>
+<a class="issue" href="2023-07/"><div class="d">07<small>SET</small></div><div><div class="t">自拍會傷害大自然嗎 · 比賽時可以大吼嗎 · 畢業紀念冊改數位嗎</div><div class="s">Is Taking Selfies Bad for Nature? · Is Shouting at Youth Sports OK? · Should Yearbooks Go Fully Digital?</div></div></a>
+<a class="issue" href="2023-08/"><div class="d">08<small>SET</small></div><div><div class="t">保育該重視小動物嗎 · 驚嘆號有必要嗎 · 該拍真人翻拍版嗎</div><div class="s">Should Conservation Focus on Smaller Animals? · Are Exclamation Points Necessary? · Should There Be Live-Action Remakes?</div></div></a>
+<a class="issue" href="2023-09/"><div class="d">09<small>SET</small></div><div><div class="t">數學要學到 18 歲嗎 · 一月就賣復活節巧克力？ · 商店能隨便漲價嗎</div><div class="s">Should Everyone Study Maths Until 18? · Should Easter Eggs Be on Sale in January? · Is It OK for Shops to Raise Prices?</div></div></a>
+<a class="issue" href="2023-10/"><div class="d">10<small>SET</small></div><div><div class="t">該搬到鄉下住嗎 · 乾淨空氣是人權嗎 · 章魚可以養殖嗎</div><div class="s">Should People Move to the Countryside? · Should Clean Air Be a Human Right? · Should Octopuses Be Farmed?</div></div></a>
+<a class="issue" href="2023-11/"><div class="d">11<small>SET</small></div><div><div class="t">國定假日該更多嗎 · 還要寄卡片和信嗎 · 貓晚上該關在家嗎</div><div class="s">Should There Be More Public Holidays? · Should We Stop Sending Cards and Letters? · Should Cats Be Kept Inside at Night?</div></div></a>
+<a class="issue" href="2023-12/"><div class="d">12<small>SET</small></div><div><div class="t">灰松鼠該上菜單嗎 · 該吃基因編輯食物嗎 · 大型考試該取消嗎</div><div class="s">Should Grey Squirrels Be on Menus? · Should We Eat Gene-Edited Food? · Should Big School Tests Be Scrapped?</div></div></a>
+<a class="issue" href="2023-13/"><div class="d">13<small>SET</small></div><div><div class="t">可以用縮寫嗎 · 泡澡比淋浴好嗎 · AI 對新音樂有害嗎</div><div class="s">Is It OK to Use Abbreviations? · Are Baths Better Than Showers? · Is AI Bad for New Music?</div></div></a>
+
+</div>
+<div class="empty" id="empty">辯論題即將上線！</div>
+<a class="back" href="../">← 回到打卡網站</a> <a class="back" href="../news/" style="margin-left:8px;border-color:#CBD4DB;color:#61727F">📰 以前的每週新聞</a>
+</main>
+<script>
+(function(){var recs={};try{recs=(JSON.parse(localStorage.getItem('magicCastleRoutine_v2_oct')||'{}')||{}).newsRecords||{};}catch(e){}
+document.querySelectorAll('#issues .issue').forEach(function(a){var w=(a.getAttribute('href')||'').replace(/\/$/,'');var r=recs['debate-'+w];var c=0;if(r&&r.done){for(var k in r.done)if(r.done[k])c++;}var full=r&&r.bonus;a.insertAdjacentHTML('beforeend','<span class="prog'+(full?' full':'')+'">'+(full?'🏆 3/3 · +8⭐':'⭐ '+c+'/3')+'</span>');});
+var l=document.querySelectorAll('#issues .issue');if(l.length){document.getElementById('empty').style.display='none';var t=l[0].querySelector('.t');}})();
+</script>
+<script>
+/* 🗑️ 隱藏組別：只在這台裝置上隱藏（存在瀏覽器裡），可用「顯示已隱藏」救回 */
+(function(){
+  var KEY='bdHiddenSets', hidden=[];
+  try{hidden=JSON.parse(localStorage.getItem(KEY)||'[]')||[];}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(hidden));}catch(e){}}
+  var list=document.getElementById('issues'), bar=document.createElement('div');
+  bar.className='hidden-bar'; list.parentNode.insertBefore(bar,list.nextSibling);
+  var timer=null;
+  function week(a){return (a.getAttribute('href')||'').replace(/\/$/,'');}
+  function refresh(){
+    var n=0;
+    list.querySelectorAll('.issue').forEach(function(a){
+      var h=hidden.indexOf(week(a))>=0; a.classList.toggle('is-hidden',h); if(h)n++;
+      var b=a.querySelector('.hide-btn'); b.classList.remove('confirm');
+      b.textContent=h?'↩️ 救回':'🗑️'; b.setAttribute('aria-label',h?'取消隱藏':'隱藏這一組');
+    });
+    var show=list.classList.contains('show-hidden');
+    bar.innerHTML=n?'<button type="button">'+(show?'收起已隱藏的組別':'👀 顯示已隱藏（'+n+'）')+'</button>':'';
+    if(!n)list.classList.remove('show-hidden');
+    var vis=list.querySelectorAll('.issue:not(.is-hidden)').length, e=document.getElementById('empty');
+    if(e)e.style.display=vis?'none':'block';
+    if(e&&!vis)e.textContent='所有組別都隱藏了，按下方「顯示已隱藏」可以救回來。';
+  }
+  list.querySelectorAll('.issue').forEach(function(a){
+    var b=document.createElement('button'); b.type='button'; b.className='hide-btn'; a.appendChild(b);
+    b.addEventListener('click',function(ev){
+      ev.preventDefault(); ev.stopPropagation();
+      var w=week(a), i=hidden.indexOf(w);
+      if(i>=0){hidden.splice(i,1);save();refresh();return;}
+      if(!b.classList.contains('confirm')){
+        refresh(); b.classList.add('confirm'); b.textContent='確定隱藏？';
+        clearTimeout(timer); timer=setTimeout(refresh,3000); return;
+      }
+      clearTimeout(timer); hidden.push(w); save(); refresh();
+    });
+  });
+  bar.addEventListener('click',function(){list.classList.toggle('show-hidden');refresh();});
+  refresh();
+})();
+</script>
+</body>
+</html>

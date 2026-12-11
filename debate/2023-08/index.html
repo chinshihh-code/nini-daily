@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Big Debate 2023 · Set 08 (Lexile 500L–550L)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      background-color: #f1f5f9;
+      color: #1e293b;
+    }
+
+    /* iPad Landscape Optimization */
+    @media (min-width: 900px) {
+      .ipad-workspace {
+        display: grid;
+        grid-template-columns: 44% 56%;
+        gap: 1.25rem;
+        height: calc(100vh - 88px);
+        overflow: hidden;
+      }
+      .ipad-scroll-pane {
+        height: 100%;
+        overflow-y: auto;
+        padding-right: 0.35rem;
+      }
+      .ipad-scroll-pane::-webkit-scrollbar {
+        width: 6px;
+      }
+      .ipad-scroll-pane::-webkit-scrollbar-thumb {
+        background-color: #cbd5e1;
+        border-radius: 9999px;
+      }
+    }
+
+    .sentence-highlight {
+      background-color: #fef08a !important;
+      border-radius: 4px;
+      padding: 1px 3px;
+      transition: background-color 0.25s ease;
+    }
+
+    .clickable-word {
+      cursor: pointer;
+      border-bottom: 1px dashed transparent;
+      transition: all 0.15s ease;
+      display: inline-block;
+    }
+    .clickable-word:hover {
+      color: #0284c7;
+      border-bottom-color: #0284c7;
+      background-color: #e0f2fe;
+      border-radius: 3px;
+    }
+
+    /* Printable A4 Worksheet Layout (1-2 Pages Max) */
+    #print-worksheet {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm 15mm;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      #app-shell {
+        display: none !important;
+      }
+      #print-worksheet {
+        display: block !important;
+      }
+      .note-line {
+        border-bottom: 1px dashed #94a3b8;
+        height: 26px;
+        width: 100%;
+      }
+    }
+  </style>
+<script src="../../news/theme.js"></script>
+</head>
+<body>
+
+<!-- ==================== INTERACTIVE WEB APP ==================== -->
+<div id="app-shell" class="min-h-screen flex flex-col">
+  <!-- Top Bar -->
+  <header class="bg-white border-b border-slate-200 px-4 py-3 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="bg-sky-600 text-white text-xs font-extrabold px-2.5 py-1 rounded-lg tracking-wide">DEBATE · SET 08</span>
+        <div>
+          <h1 class="text-base md:text-lg font-extrabold text-slate-800 leading-tight">The Big Debate · Lexile 500L–550L</h1>
+          <p class="text-xs text-slate-500">2023 辯論精選 · 3 Debates · 讀背景、看正反、說出你的立場</p>
+        </div>
+      </div>
+
+      <!-- Story Tabs -->
+      <div id="story-tabs" class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl"></div>
+
+      <!-- Right Controls: Speed + Print -->
+      <div class="flex items-center gap-2">
+        <label class="text-xs font-semibold text-slate-600 hidden sm:inline">語速:</label>
+        <select id="speech-rate" class="text-xs font-semibold bg-slate-100 border border-slate-200 rounded-lg px-2 py-1.5 text-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500">
+          <option value="0.75">0.75x 慢速</option>
+          <option value="0.9" selected>0.90x 適中</option>
+          <option value="1.0">1.00x 標準</option>
+          <option value="1.15">1.15x 進階</option>
+        </select>
+
+        <button onclick="prepareAndPrint()" class="flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-sm transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          列印本篇學習單
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace (iPad Landscape 2-Column) -->
+  <main class="max-w-7xl w-full mx-auto px-4 py-3 flex-1">
+    <div class="ipad-workspace">
+
+      <!-- LEFT COLUMN: Media + Audio Controls + Collapsible Vocab + Full Article -->
+      <section class="ipad-scroll-pane space-y-3 pb-6">
+        <!-- Hero Image Card with Source Link -->
+        <div class="relative rounded-2xl overflow-hidden shadow-sm border border-slate-200 bg-slate-900">
+          <img id="story-image" src="" alt="" class="w-full h-48 object-cover opacity-95" />
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/20 to-transparent"></div>
+          <div class="absolute top-3 left-3 flex items-center gap-2">
+            <span id="story-category" class="bg-sky-500/90 backdrop-blur text-white text-xs font-bold px-2.5 py-0.5 rounded-full"></span>
+            <span id="story-lexile" class="bg-white/90 text-slate-800 text-xs font-bold px-2.5 py-0.5 rounded-full"></span>
+          </div>
+          <div class="absolute bottom-3 left-3 right-3 flex items-end justify-between gap-2">
+            <div>
+              <h2 id="story-title" class="text-white font-extrabold text-lg leading-snug"></h2>
+              <p id="story-subtitle" class="text-slate-200 text-xs mt-0.5"></p>
+            </div>
+            <a id="story-source-link" href="#" target="_blank" rel="noopener noreferrer"
+               class="shrink-0 inline-flex items-center gap-1 bg-white/20 hover:bg-white/30 backdrop-blur-md text-white text-[11px] font-semibold px-2.5 py-1.5 rounded-lg border border-white/25 transition">
+              <span>改寫自：<span id="story-source-name"></span></span>
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Full Article Audio & Shadowing Bar -->
+        <div class="bg-white rounded-2xl p-3 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <button id="btn-play-all" onclick="togglePlayAll()" class="flex items-center gap-1.5 bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition shadow-sm">
+              <span id="play-all-icon">▶</span>
+              <span id="play-all-label">播放整篇朗讀</span>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button id="btn-record-all" onclick="toggleRecordFull()" class="flex items-center gap-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold px-3 py-2 rounded-xl transition">
+              <span id="rec-all-dot" class="w-2 h-2 rounded-full bg-rose-500"></span>
+              <span id="rec-all-label">整篇跟讀錄音</span>
+            </button>
+            <button id="btn-playback-all" onclick="playFullRecording()" disabled class="disabled:opacity-40 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3 py-2 rounded-xl transition">
+              🎧 回放錄音
+            </button>
+          </div>
+        </div>
+
+        <!-- Option C: Collapsible Core Vocabulary Drawer -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <button onclick="toggleVocabDrawer()" class="w-full px-4 py-2.5 bg-amber-50/80 hover:bg-amber-100/70 flex items-center justify-between text-left transition">
+            <div class="flex items-center gap-2">
+              <span class="text-amber-600 font-extrabold text-sm">📚 本篇精選單字庫 (4 Words · 點擊發音與跟讀)</span>
+            </div>
+            <span id="vocab-toggle-icon" class="text-xs font-bold text-amber-700 bg-amber-200/70 px-2 py-0.5 rounded-md">收合 ▲</span>
+          </button>
+          <div id="vocab-drawer-body" class="p-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5 border-t border-amber-100"></div>
+        </div>
+
+        <!-- Bottom-Left Full Paragraph Reading Box -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Full Article · 整段完整閱讀</h3>
+            <button onclick="toggleFullTranslation()" id="btn-toggle-zh" class="text-xs font-semibold text-sky-600 hover:text-sky-800 bg-sky-50 px-2.5 py-1 rounded-lg transition">
+              顯示中文對照
+            </button>
+          </div>
+          <p id="full-article-en" class="text-sm leading-relaxed text-slate-800 font-medium"></p>
+          <p id="full-article-zh" class="hidden mt-3 pt-3 border-t border-slate-100 text-xs leading-relaxed text-slate-600"></p>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: Line-by-Line Shadowing + 3 Quizzes + Discussion -->
+      <section class="ipad-scroll-pane space-y-4 pb-8">
+        <!-- Line-by-Line Shadowing -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h3 id="sentence-list-heading" class="text-sm font-extrabold text-slate-800">🎙️ 逐句點讀與跟讀練習 (11 Sentences)</h3>
+              <p class="text-xs text-slate-500">點擊句中任意單字可單獨發音；點擊麥克風可錄製單句跟讀</p>
+            </div>
+          </div>
+          <div id="sentence-list" class="space-y-2"></div>
+        </div>
+
+        <!-- Integrated 3-Question Reading Comprehension Quiz -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-extrabold text-slate-800">✅ 閱讀理解小測驗 (3 Questions)</h3>
+            <span id="quiz-score-badge" class="text-xs font-bold bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded-full">得分：0 / 3</span>
+          </div>
+          <div id="quiz-container" class="space-y-3"></div>
+        </div>
+
+        <!-- Integrated Critical Thinking & Speaking Prompt -->
+        <div class="bg-gradient-to-br from-slate-800 to-slate-900 text-white rounded-2xl p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-sky-300 uppercase tracking-wider">💬 Think & Speak · 思辨與口說表達</span>
+            <button onclick="speakDiscussionSample()" class="text-xs bg-white/15 hover:bg-white/25 px-2.5 py-1 rounded-lg font-semibold transition">
+              🔊 聽示範回答
+            </button>
+          </div>
+          <p id="discussion-prompt" class="text-sm font-bold text-white mb-2"></p>
+          <div class="bg-white/10 rounded-xl p-3 text-xs text-slate-200 leading-relaxed">
+            <span class="text-amber-300 font-bold">表達句型參考：</span>
+            <span id="discussion-sample"></span>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<!-- ==================== PRINTABLE A4 WORKSHEET (1-2 PAGES) ==================== -->
+<div id="print-worksheet" class="max-w-3xl mx-auto">
+  <div class="border-b-2 border-slate-800 pb-2 mb-3 flex items-end justify-between">
+    <div>
+      <p class="text-[10px] font-bold uppercase tracking-widest text-slate-500">The Big Debate Worksheet · 2023 Set 08 · Lexile 500L–550L</p>
+      <h1 id="ws-title" class="text-xl font-extrabold text-slate-900 mt-0.5"></h1>
+      <p id="ws-subtitle" class="text-xs text-slate-600"></p>
+    </div>
+    <div class="text-right text-xs text-slate-600">
+      <p>Name: ______________________</p>
+      <p class="mt-1">Date: ______________________</p>
+    </div>
+  </div>
+
+  <!-- Top Section: Image + Source + Full Article -->
+  <div class="grid grid-cols-3 gap-4 mb-4 items-start">
+    <div class="col-span-1">
+      <img id="ws-image" src="" alt="" class="w-full h-36 object-cover rounded-lg border border-slate-300" />
+      <p id="ws-source" class="text-[10px] text-slate-500 mt-1 break-all"></p>
+    </div>
+    <div class="col-span-2 bg-slate-50 p-3 rounded-lg border border-slate-200">
+      <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1.5">Full Article 完整文章閱讀</h2>
+      <p id="ws-article" class="text-[13px] leading-relaxed text-slate-900"></p>
+    </div>
+  </div>
+
+  <!-- Middle Section: 4 Key Vocabulary -->
+  <div class="mb-4">
+    <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-2 border-b border-slate-300 pb-1">Key Vocabulary 核心單字</h2>
+    <div id="ws-vocab-grid" class="grid grid-cols-2 gap-2.5"></div>
+  </div>
+
+  <!-- Bottom Section: Blank Handwritten Notes Area -->
+  <div>
+    <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1 border-b border-slate-300 pb-1">My Opinion: YES or NO? Because… 我的立場與理由</h2>
+    <div class="mt-1">
+      <div class="note-line"></div>
+      <div class="note-line"></div>
+      <div class="note-line"></div>
+      <div class="note-line"></div>
+      <div class="note-line"></div>
+      <div class="note-line"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const stories = [
+ {
+  "id": 0,
+  "key": "smallanimals",
+  "tabLabel": "1. 保育該重視小動物嗎",
+  "category": "🇺🇸 美國版 · 動物與保育 · Wildlife",
+  "lexile": "Lexile 540L",
+  "title": "Should Conservation Focus on Smaller Animals?",
+  "subtitle": "保育工作是否該多關心小動物？",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Bumblebee_on_a_Flower_in_St_Austell.jpg/960px-Bumblebee_on_a_Flower_in_St_Austell.jpg",
+  "sourceName": "The Week Junior",
+  "sourceUrl": "https://theweekjunior.com/",
+  "sentences": [
+   {
+    "en": "Big animals like pandas and tigers get lots of attention.",
+    "zh": "像熊貓和老虎這樣的大型動物受到很多關注。"
+   },
+   {
+    "en": "People love to see them and give money to help them.",
+    "zh": "人們喜歡看牠們，也願意捐錢幫助牠們。"
+   },
+   {
+    "en": "But small animals need help too.",
+    "zh": "但是小動物也需要幫助。"
+   },
+   {
+    "en": "Many bees, frogs, and beetles are in danger of dying out.",
+    "zh": "許多蜜蜂、青蛙和甲蟲正面臨滅絕的危險。"
+   },
+   {
+    "en": "Bees help plants grow fruit that we eat.",
+    "zh": "蜜蜂幫助植物結出我們吃的水果。"
+   },
+   {
+    "en": "Frogs and bugs are food for birds and other animals.",
+    "zh": "青蛙和蟲子是鳥類和其他動物的食物。"
+   },
+   {
+    "en": "If small animals disappear, big animals can suffer too.",
+    "zh": "如果小動物消失，大型動物也會受到影響。"
+   },
+   {
+    "en": "Some people say we should spend more on tiny creatures.",
+    "zh": "有些人說我們應該花更多錢在小生物身上。"
+   },
+   {
+    "en": "Others say big animals help protect whole habitats.",
+    "zh": "也有人說大型動物能幫助保護整個棲息地。"
+   },
+   {
+    "en": "When we save a tiger's forest, many small animals are saved too.",
+    "zh": "保護老虎的森林時，很多小動物也一起被保護了。"
+   },
+   {
+    "en": "Should conservation focus more on smaller animals?",
+    "zh": "保育工作應該更專注於小動物嗎？"
+   }
+  ],
+  "yes": [
+   {
+    "en": "Small animals like bees help us grow food.",
+    "zh": "像蜜蜂這樣的小動物幫我們種出食物。"
+   },
+   {
+    "en": "Many small animals are in danger.",
+    "zh": "許多小動物正面臨危險。"
+   },
+   {
+    "en": "Small animals feed many bigger animals.",
+    "zh": "小動物是很多大型動物的食物。"
+   }
+  ],
+  "no": [
+   {
+    "en": "Big animals make people care about nature.",
+    "zh": "大型動物讓人們關心自然。"
+   },
+   {
+    "en": "Saving big animals protects whole habitats.",
+    "zh": "保護大型動物也保護了整個棲息地。"
+   },
+   {
+    "en": "Small animals are helped at the same time.",
+    "zh": "小動物也同時得到保護。"
+   }
+  ],
+  "vocab": [
+   {
+    "word": "conservation",
+    "phonetic": "/ˌkɑːn.sɚˈveɪ.ʃən/",
+    "pos": "n.",
+    "meaning": "保育",
+    "example": "Conservation helps save wild animals."
+   },
+   {
+    "word": "beetle",
+    "phonetic": "/ˈbiː.t̬əl/",
+    "pos": "n.",
+    "meaning": "甲蟲",
+    "example": "A shiny beetle crawled on the leaf."
+   },
+   {
+    "word": "creature",
+    "phonetic": "/ˈkriː.tʃɚ/",
+    "pos": "n.",
+    "meaning": "生物",
+    "example": "The ocean is home to many strange creatures."
+   },
+   {
+    "word": "suffer",
+    "phonetic": "/ˈsʌf.ɚ/",
+    "pos": "v.",
+    "meaning": "受苦；受害",
+    "example": "Plants suffer when there is no rain."
+   }
+  ],
+  "quizzes": [
+   {
+    "q": "1. Which big animals get lots of attention?",
+    "options": [
+     "Bees and frogs",
+     "Ants and worms",
+     "Pandas and tigers"
+    ],
+    "answer": 2,
+    "explanation": "文中第 1 句提到：Big animals like pandas and tigers get lots of attention.（像熊貓和老虎這樣的大型動物受到很多關注。）"
+   },
+   {
+    "q": "2. What do bees help plants do?",
+    "options": [
+     "Move fast",
+     "Grow fruit",
+     "Make noise"
+    ],
+    "answer": 1,
+    "explanation": "文中第 5 句提到：Bees help plants grow fruit that we eat.（蜜蜂幫助植物結出我們吃的水果。）"
+   },
+   {
+    "q": "3. What happens when we save a tiger's forest?",
+    "options": [
+     "Many small animals are saved too",
+     "The tigers leave",
+     "The forest gets smaller"
+    ],
+    "answer": 0,
+    "explanation": "文中第 10 句提到：When we save a tiger's forest, many small animals are saved too.（保護老虎的森林時，很多小動物也一起被保護了。）"
+   }
+  ],
+  "discussion": {
+   "prompt": "Which small animal do you think needs more help? Why?",
+   "sample": "I think bees need more help because without them we would have less fruit."
+  }
+ },
+ {
+  "id": 1,
+  "key": "exclaim",
+  "tabLabel": "2. 驚嘆號有必要嗎",
+  "category": "🇺🇸 美國版 · 語言與寫作 · Writing",
+  "lexile": "Lexile 510L",
+  "title": "Are Exclamation Points Necessary?",
+  "subtitle": "寫字時一定要用驚嘆號嗎？！",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Exclamation_mark%21.jpg/960px-Exclamation_mark%21.jpg",
+  "sourceName": "The Week Junior",
+  "sourceUrl": "https://theweekjunior.com/",
+  "sentences": [
+   {
+    "en": "An exclamation point looks like a line with a dot under it.",
+    "zh": "驚嘆號看起來像一條直線下面加一個點。"
+   },
+   {
+    "en": "Writers use it to show strong feelings, like joy or surprise.",
+    "zh": "作家用它表達強烈的情緒，例如開心或驚訝。"
+   },
+   {
+    "en": "Many people put them in text messages all the time.",
+    "zh": "很多人傳訊息時一直在用驚嘆號。"
+   },
+   {
+    "en": "A message like thanks! can sound warm and friendly.",
+    "zh": "像「謝謝！」這樣的訊息聽起來溫暖又友善。"
+   },
+   {
+    "en": "Without it, thanks. might sound cold or upset.",
+    "zh": "沒有驚嘆號，「謝謝。」聽起來可能冷淡或不高興。"
+   },
+   {
+    "en": "But some writing teachers say to use them rarely.",
+    "zh": "但是有些寫作老師說要少用驚嘆號。"
+   },
+   {
+    "en": "They say good words can show feelings on their own.",
+    "zh": "他們說好的用字本身就能表達情感。"
+   },
+   {
+    "en": "Too many exclamation points can look like shouting!!!",
+    "zh": "太多驚嘆號看起來像在大吼！！！"
+   },
+   {
+    "en": "In school essays, they are often not needed.",
+    "zh": "在學校作文裡，通常不需要驚嘆號。"
+   },
+   {
+    "en": "Still, they can add fun and energy to a story.",
+    "zh": "不過，它們能為故事增添樂趣和活力。"
+   },
+   {
+    "en": "Are exclamation points necessary?",
+    "zh": "驚嘆號是必要的嗎？"
+   }
+  ],
+  "yes": [
+   {
+    "en": "They show strong feelings quickly.",
+    "zh": "它們能快速表現強烈情感。"
+   },
+   {
+    "en": "They make messages sound friendly.",
+    "zh": "它們讓訊息聽起來很友善。"
+   },
+   {
+    "en": "They add energy to stories.",
+    "zh": "它們讓故事更有活力。"
+   }
+  ],
+  "no": [
+   {
+    "en": "Good words can show feelings by themselves.",
+    "zh": "好的字詞本身就能表達情感。"
+   },
+   {
+    "en": "Too many look like shouting.",
+    "zh": "太多驚嘆號看起來像在吼叫。"
+   },
+   {
+    "en": "Serious writing does not need them.",
+    "zh": "正式的文章不需要它們。"
+   }
+  ],
+  "vocab": [
+   {
+    "word": "exclamation point",
+    "phonetic": "/ˌek.skləˈmeɪ.ʃən pɔɪnt/",
+    "pos": "n.",
+    "meaning": "驚嘆號",
+    "example": "Put an exclamation point after Wow."
+   },
+   {
+    "word": "surprise",
+    "phonetic": "/sɚˈpraɪz/",
+    "pos": "n.",
+    "meaning": "驚訝；驚喜",
+    "example": "The party was a big surprise."
+   },
+   {
+    "word": "message",
+    "phonetic": "/ˈmes.ɪdʒ/",
+    "pos": "n.",
+    "meaning": "訊息",
+    "example": "I sent my mom a message."
+   },
+   {
+    "word": "essay",
+    "phonetic": "/ˈes.eɪ/",
+    "pos": "n.",
+    "meaning": "短文；作文",
+    "example": "I wrote an essay about my dog."
+   }
+  ],
+  "quizzes": [
+   {
+    "q": "1. What do writers use exclamation points to show?",
+    "options": [
+     "Numbers",
+     "Page names",
+     "Strong feelings"
+    ],
+    "answer": 2,
+    "explanation": "文中第 2 句提到：Writers use it to show strong feelings, like joy or surprise.（作家用它表達強烈的情緒，例如開心或驚訝。）"
+   },
+   {
+    "q": "2. How might thanks. sound without an exclamation point?",
+    "options": [
+     "Cold or upset",
+     "Very loud",
+     "Like singing"
+    ],
+    "answer": 0,
+    "explanation": "文中第 5 句提到：Without it, thanks. might sound cold or upset.（沒有驚嘆號，「謝謝。」聽起來可能冷淡或不高興。）"
+   },
+   {
+    "q": "3. What can too many exclamation points look like?",
+    "options": [
+     "Shouting",
+     "Whispering",
+     "Sleeping"
+    ],
+    "answer": 0,
+    "explanation": "文中第 8 句提到：Too many exclamation points can look like shouting!!!（太多驚嘆號看起來像在大吼！！！）"
+   }
+  ],
+  "discussion": {
+   "prompt": "When do you like to use an exclamation point?",
+   "sample": "I like to use one when I say happy birthday to my friends, because it shows I am excited!"
+  }
+ },
+ {
+  "id": 2,
+  "key": "remakes",
+  "tabLabel": "3. 該拍真人翻拍版嗎",
+  "category": "🇺🇸 美國版 · 電影與動畫 · Movies",
+  "lexile": "Lexile 530L",
+  "title": "Should There Be Live-Action Remakes?",
+  "subtitle": "經典動畫拍成真人電影，好不好？",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Vancouver_Film_School_production_site_2011-02-24.jpg/960px-Vancouver_Film_School_production_site_2011-02-24.jpg",
+  "sourceName": "The Week Junior",
+  "sourceUrl": "https://theweekjunior.com/",
+  "sentences": [
+   {
+    "en": "Many movie studios are turning cartoons into live-action films.",
+    "zh": "很多電影公司把卡通改拍成真人電影。"
+   },
+   {
+    "en": "Live-action movies use real actors and real-looking scenes.",
+    "zh": "真人電影使用真的演員和逼真的場景。"
+   },
+   {
+    "en": "The Lion King and The Little Mermaid were both remade.",
+    "zh": "《獅子王》和《小美人魚》都被重新翻拍過。"
+   },
+   {
+    "en": "How to Train Your Dragon also got a new version in 2025.",
+    "zh": "《馴龍高手》也在 2025 年推出了新版本。"
+   },
+   {
+    "en": "Fans enjoy seeing their favorite stories brought to life.",
+    "zh": "影迷喜歡看到最愛的故事變得栩栩如生。"
+   },
+   {
+    "en": "New special effects can make magic worlds look real.",
+    "zh": "新的特效能讓魔法世界看起來像真的一樣。"
+   },
+   {
+    "en": "Remakes also help a new generation learn old stories.",
+    "zh": "翻拍也讓新一代認識老故事。"
+   },
+   {
+    "en": "But some people think the cartoons were already perfect.",
+    "zh": "但有些人認為原本的卡通已經很完美了。"
+   },
+   {
+    "en": "Artists worked very hard on the first drawings.",
+    "zh": "藝術家們在最初的畫作上非常努力。"
+   },
+   {
+    "en": "Critics say it is better to make brand-new stories.",
+    "zh": "評論家說創作全新的故事比較好。"
+   },
+   {
+    "en": "Should there be more live-action remakes?",
+    "zh": "應該有更多真人翻拍電影嗎？"
+   }
+  ],
+  "yes": [
+   {
+    "en": "Remakes bring old stories to new kids.",
+    "zh": "翻拍讓新一代孩子認識老故事。"
+   },
+   {
+    "en": "Special effects make fantasy look real.",
+    "zh": "特效讓奇幻世界看起來很真實。"
+   },
+   {
+    "en": "Fans love seeing stories in a new way.",
+    "zh": "影迷喜歡用新方式看故事。"
+   }
+  ],
+  "no": [
+   {
+    "en": "The cartoons were already great.",
+    "zh": "原本的卡通已經很棒了。"
+   },
+   {
+    "en": "Remakes can disrespect the first artists' work.",
+    "zh": "翻拍可能不尊重原本藝術家的心血。"
+   },
+   {
+    "en": "New stories are more creative.",
+    "zh": "全新的故事更有創意。"
+   }
+  ],
+  "vocab": [
+   {
+    "word": "live-action",
+    "phonetic": "/ˌlaɪv ˈæk.ʃən/",
+    "pos": "adj.",
+    "meaning": "真人演出的",
+    "example": "I watched the live-action movie last night."
+   },
+   {
+    "word": "remake",
+    "phonetic": "/ˈriː.meɪk/",
+    "pos": "n.",
+    "meaning": "翻拍版",
+    "example": "The remake looks very real."
+   },
+   {
+    "word": "actor",
+    "phonetic": "/ˈæk.tɚ/",
+    "pos": "n.",
+    "meaning": "演員",
+    "example": "The actor smiled at the camera."
+   },
+   {
+    "word": "generation",
+    "phonetic": "/ˌdʒen.əˈreɪ.ʃən/",
+    "pos": "n.",
+    "meaning": "世代",
+    "example": "My grandma's generation had no phones."
+   }
+  ],
+  "quizzes": [
+   {
+    "q": "1. What do live-action movies use?",
+    "options": [
+     "Real actors and real-looking scenes",
+     "Only music",
+     "Only drawings"
+    ],
+    "answer": 0,
+    "explanation": "文中第 2 句提到：Live-action movies use real actors and real-looking scenes.（真人電影使用真的演員和逼真的場景。）"
+   },
+   {
+    "q": "2. Which movie got a new version in 2025?",
+    "options": [
+     "Minions",
+     "Shrek",
+     "How to Train Your Dragon"
+    ],
+    "answer": 2,
+    "explanation": "文中第 4 句提到：How to Train Your Dragon also got a new version in 2025.（《馴龍高手》也在 2025 年推出了新版本。）"
+   },
+   {
+    "q": "3. What do critics say is better?",
+    "options": [
+     "Making brand-new stories",
+     "Making movies shorter",
+     "Watching only cartoons"
+    ],
+    "answer": 0,
+    "explanation": "文中第 10 句提到：Critics say it is better to make brand-new stories.（評論家說創作全新的故事比較好。）"
+   }
+  ],
+  "discussion": {
+   "prompt": "Which cartoon would you like to see as a live-action movie? Why?",
+   "sample": "I would like to see Spirited Away as a live-action movie because the bathhouse would look amazing."
+  }
+ }
+];
+
+let currentStoryIdx = 0;
+let isPlayingAll = false;
+let showTranslation = false;
+let vocabOpen = true;
+let quizAnswers = [{}, {}, {}];
+
+// MediaRecorder state
+let mediaRecorder = null;
+let audioChunks = [];
+let fullAudioUrl = null;
+let sentenceAudioUrls = {};
+let activeRecordingTarget = null;
+let pendingRecordingTarget = null; // 錄音中按了另一個麥克風：停掉目前的，接著錄新的
+
+function init() {
+  renderTabs();
+  loadStory(0);
+}
+
+function renderTabs() {
+  const container = document.getElementById('story-tabs');
+  container.innerHTML = stories.map((s, idx) => `
+    <button onclick="loadStory(${idx})"
+      class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${idx === currentStoryIdx ? 'bg-white text-sky-700 shadow-sm' : 'text-slate-600 hover:text-slate-900'}">
+      ${s.tabLabel}
+    </button>
+  `).join('');
+}
+
+function loadStory(idx) {
+  stopSpeech();
+  currentStoryIdx = idx;
+  renderTabs();
+  const s = stories[idx];
+
+  document.getElementById('story-image').src = s.image;
+  document.getElementById('story-image').alt = s.title;
+  document.getElementById('story-category').textContent = s.category;
+  document.getElementById('story-lexile').textContent = s.lexile;
+  document.getElementById('story-title').textContent = s.title;
+  document.getElementById('story-subtitle').textContent = s.subtitle;
+  document.getElementById('story-source-name').textContent = s.sourceName;
+  document.getElementById('story-source-link').href = s.sourceUrl;
+  document.getElementById('sentence-list-heading').textContent = `🎙️ 逐句點讀與跟讀練習 (${s.sentences.length} Sentences)`;
+
+  fullAudioUrl = null;
+  sentenceAudioUrls = {};
+  document.getElementById('btn-playback-all').disabled = true;
+
+  const fullEnEl = document.getElementById('full-article-en');
+  fullEnEl.innerHTML = s.sentences.map((item, sIdx) =>
+    `<span id="full-sent-${sIdx}" class="transition-colors">${wrapClickableWords(item.en)}</span>`
+  ).join(' ');
+
+  document.getElementById('full-article-zh').textContent = s.sentences.map(item => item.zh).join('');
+
+  renderVocabDrawer(s.vocab);
+  renderSentenceList(s.sentences);
+  renderQuizzes(s.quizzes);
+
+  document.getElementById('discussion-prompt').textContent = s.discussion.prompt;
+  document.getElementById('discussion-sample').textContent = s.discussion.sample;
+}
+
+function wrapClickableWords(sentence) {
+  return sentence.split(' ').map(token => {
+    const clean = token.replace(/[^a-zA-Z'-]/g, '');
+    if (!clean) return token;
+    return `<span class="clickable-word" onclick="speakWord('${clean.replace(/'/g, "\\'")}', event)" title="點擊聽單字發音">${token}</span>`;
+  }).join(' ');
+}
+
+function renderVocabDrawer(vocabList) {
+  const container = document.getElementById('vocab-drawer-body');
+  container.innerHTML = vocabList.map(v => `
+    <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-2.5 flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between gap-1">
+          <div class="flex items-baseline gap-1.5">
+            <span class="font-extrabold text-sm text-sky-800">${v.word}</span>
+            <span class="text-[11px] text-slate-400 font-mono">${v.phonetic}</span>
+            <span class="text-[10px] font-bold bg-slate-200 text-slate-700 px-1.5 rounded">${v.pos}</span>
+          </div>
+          <div class="flex items-center gap-1">
+            <button onclick="speakText('${v.word}', 0.8)" class="p-1 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-700 text-xs" title="單字發音">🔊</button>
+            <button onclick="speakText('${v.example.replace(/'/g, "\\'")}', 0.85)" class="p-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-800 text-[10px] font-bold px-1.5" title="例句發音">例句</button>
+          </div>
+        </div>
+        <p class="text-xs font-bold text-slate-700 mt-1">${v.meaning}</p>
+      </div>
+      <p class="text-[11px] text-slate-500 italic mt-1 leading-snug">"${v.example}"</p>
+    </div>
+  `).join('');
+}
+
+function toggleVocabDrawer() {
+  vocabOpen = !vocabOpen;
+  const body = document.getElementById('vocab-drawer-body');
+  const icon = document.getElementById('vocab-toggle-icon');
+  body.classList.toggle('hidden', !vocabOpen);
+  icon.textContent = vocabOpen ? '收合 ▲' : '展開 ▼';
+}
+
+function toggleFullTranslation() {
+  showTranslation = !showTranslation;
+  const zhEl = document.getElementById('full-article-zh');
+  const btn = document.getElementById('btn-toggle-zh');
+  zhEl.classList.toggle('hidden', !showTranslation);
+  btn.textContent = showTranslation ? '隱藏中文對照' : '顯示中文對照';
+}
+
+function renderSentenceList(sentences) {
+  const container = document.getElementById('sentence-list');
+  container.innerHTML = sentences.map((item, idx) => `
+    <div id="row-sent-${idx}" class="p-2.5 rounded-xl border border-slate-100 bg-slate-50/70 hover:bg-sky-50/40 transition flex items-start justify-between gap-2.5">
+      <div class="flex items-start gap-2.5 flex-1">
+        <span class="shrink-0 w-5 h-5 rounded-full bg-slate-200 text-slate-700 text-[11px] font-bold flex items-center justify-center mt-0.5">${idx + 1}</span>
+        <div>
+          <p class="text-sm font-medium text-slate-800 leading-relaxed">${wrapClickableWords(item.en)}</p>
+          <p class="text-xs text-slate-500 mt-0.5">${item.zh}</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1 shrink-0">
+        <button onclick="speakSingleSentence(${idx})" class="p-1.5 rounded-lg bg-white border border-slate-200 hover:border-sky-400 text-sky-600 text-xs shadow-sm" title="單句朗讀">
+          🔊
+        </button>
+        <button id="rec-btn-${idx}" onclick="toggleRecordSentence(${idx})" class="p-1.5 rounded-lg bg-white border border-slate-200 hover:border-rose-400 text-rose-600 text-xs shadow-sm" title="單句跟讀錄音">
+          🎙️
+        </button>
+        <button id="play-rec-${idx}" onclick="playSentenceRecording(${idx})" disabled class="disabled:opacity-30 p-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs" title="回放我的跟讀">
+          ▶
+        </button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderQuizzes(quizzes) {
+  const container = document.getElementById('quiz-container');
+  const saved = quizAnswers[currentStoryIdx] || {};
+
+  container.innerHTML = quizzes.map((qItem, qIdx) => {
+    const chosen = saved[qIdx];
+    const isAnswered = chosen !== undefined;
+    return `
+      <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/60">
+        <p class="text-xs font-extrabold text-slate-800 mb-2">${qItem.q}</p>
+        <div class="space-y-1.5">
+          ${qItem.options.map((opt, oIdx) => {
+            let btnClass = "bg-white border-slate-200 text-slate-700 hover:bg-sky-50";
+            if (isAnswered) {
+              if (oIdx === qItem.answer) {
+                btnClass = "bg-emerald-50 border-emerald-500 text-emerald-900 font-bold";
+              } else if (oIdx === chosen) {
+                btnClass = "bg-rose-50 border-rose-500 text-rose-900";
+              } else {
+                btnClass = "bg-white border-slate-200 text-slate-400";
+              }
+            }
+            return `
+              <button onclick="selectQuizOption(${qIdx}, ${oIdx})"
+                class="w-full text-left text-xs px-3 py-2 rounded-lg border transition flex items-center justify-between ${btnClass}">
+                <span>${String.fromCharCode(65 + oIdx)}. ${opt}</span>
+                ${isAnswered && oIdx === qItem.answer ? '<span>✔</span>' : ''}
+                ${isAnswered && oIdx === chosen && oIdx !== qItem.answer ? '<span>✘</span>' : ''}
+              </button>
+            `;
+          }).join('')}
+        </div>
+        ${isAnswered ? `<p class="mt-2 text-[11px] text-slate-600 bg-white p-2 rounded-lg border border-slate-200">💡 ${qItem.explanation}</p>` : ''}
+      </div>
+    `;
+  }).join('');
+
+  updateScoreBadge();
+}
+
+function selectQuizOption(qIdx, oIdx) {
+  quizAnswers[currentStoryIdx][qIdx] = oIdx;
+  renderQuizzes(stories[currentStoryIdx].quizzes);
+}
+
+function updateScoreBadge() {
+  const s = stories[currentStoryIdx];
+  const saved = quizAnswers[currentStoryIdx] || {};
+  let score = 0;
+  s.quizzes.forEach((q, idx) => {
+    if (saved[idx] === q.answer) score++;
+  });
+  document.getElementById('quiz-score-badge').textContent = `得分：${score} / ${s.quizzes.length}`;
+}
+
+// ==================== SPEECH SYNTHESIS (TTS) ====================
+function getRate() {
+  return parseFloat(document.getElementById('speech-rate').value) || 0.9;
+}
+
+function clearHighlights() {
+  document.querySelectorAll('.sentence-highlight').forEach(el => el.classList.remove('sentence-highlight'));
+}
+
+function highlightSentence(idx) {
+  clearHighlights();
+  const fullSpan = document.getElementById(`full-sent-${idx}`);
+  const rowDiv = document.getElementById(`row-sent-${idx}`);
+  if (fullSpan) fullSpan.classList.add('sentence-highlight');
+  if (rowDiv) {
+    rowDiv.classList.add('sentence-highlight');
+    rowDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+}
+
+function stopSpeech() {
+  window.speechSynthesis.cancel();
+  isPlayingAll = false;
+  clearHighlights();
+  document.getElementById('play-all-icon').textContent = '▶';
+  document.getElementById('play-all-label').textContent = '播放整篇朗讀';
+}
+
+function speakWord(word, event) {
+  if (event) event.stopPropagation();
+  stopSpeech();
+  const utter = new SpeechSynthesisUtterance(word);
+  utter.lang = 'en-US';
+  utter.rate = 0.78;
+  window.speechSynthesis.speak(utter);
+}
+
+function speakText(text, customRate) {
+  stopSpeech();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'en-US';
+  utter.rate = customRate || getRate();
+  window.speechSynthesis.speak(utter);
+}
+
+function speakSingleSentence(idx) {
+  stopSpeech();
+  const sentence = stories[currentStoryIdx].sentences[idx].en;
+  highlightSentence(idx);
+  const utter = new SpeechSynthesisUtterance(sentence);
+  utter.lang = 'en-US';
+  utter.rate = getRate();
+  utter.onend = () => clearHighlights();
+  window.speechSynthesis.speak(utter);
+}
+
+function togglePlayAll() {
+  if (isPlayingAll) {
+    stopSpeech();
+    return;
+  }
+  isPlayingAll = true;
+  document.getElementById('play-all-icon').textContent = '⏹';
+  document.getElementById('play-all-label').textContent = '停止朗讀';
+  playSentenceChain(0);
+}
+
+function playSentenceChain(idx) {
+  const sentences = stories[currentStoryIdx].sentences;
+  if (!isPlayingAll || idx >= sentences.length) {
+    stopSpeech();
+    return;
+  }
+  highlightSentence(idx);
+  const utter = new SpeechSynthesisUtterance(sentences[idx].en);
+  utter.lang = 'en-US';
+  utter.rate = getRate();
+  utter.onend = () => {
+    if (!isPlayingAll) return;
+    setTimeout(() => playSentenceChain(idx + 1), 550);
+  };
+  window.speechSynthesis.speak(utter);
+}
+
+function speakDiscussionSample() {
+  speakText(stories[currentStoryIdx].discussion.sample, getRate());
+}
+
+// ==================== SHADOWING RECORDING (MediaRecorder) ====================
+async function startRecording(target) {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    audioChunks = [];
+    activeRecordingTarget = target;
+    mediaRecorder = new MediaRecorder(stream);
+
+    mediaRecorder.ondataavailable = e => {
+      if (e.data.size > 0) audioChunks.push(e.data);
+    };
+
+    mediaRecorder.onstop = () => {
+      const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || (audioChunks[0] && audioChunks[0].type) || 'audio/mp4' });
+      const url = URL.createObjectURL(blob);
+      if (activeRecordingTarget === 'all') {
+        fullAudioUrl = url;
+        document.getElementById('btn-playback-all').disabled = false;
+        document.getElementById('rec-all-label').textContent = '整篇跟讀錄音';
+      } else if (typeof activeRecordingTarget === 'number') {
+        const idx = activeRecordingTarget;
+        sentenceAudioUrls[idx] = url;
+        document.getElementById(`play-rec-${idx}`).disabled = false;
+        document.getElementById(`rec-btn-${idx}`).textContent = '🎙️';
+      }
+      stream.getTracks().forEach(t => t.stop());
+      activeRecordingTarget = null;
+      if (pendingRecordingTarget !== null) {
+        const next = pendingRecordingTarget;
+        pendingRecordingTarget = null;
+        startRecording(next);
+      }
+    };
+
+    mediaRecorder.start();
+    if (target === 'all') {
+      document.getElementById('rec-all-label').textContent = '錄音中...點擊停止';
+    } else {
+      document.getElementById(`rec-btn-${target}`).textContent = '⏹';
+    }
+  } catch (err) {
+    alert('請允許瀏覽器使用麥克風權限，即可進行跟讀錄音練習！');
+  }
+}
+
+function toggleRecordFull() {
+  if (mediaRecorder && mediaRecorder.state === 'recording') {
+    if (activeRecordingTarget !== 'all') pendingRecordingTarget = 'all';
+    mediaRecorder.stop();
+  } else {
+    stopSpeech();
+    startRecording('all');
+  }
+}
+
+function playFullRecording() {
+  if (fullAudioUrl) new Audio(fullAudioUrl).play();
+}
+
+function toggleRecordSentence(idx) {
+  if (mediaRecorder && mediaRecorder.state === 'recording') {
+    if (activeRecordingTarget !== idx) pendingRecordingTarget = idx;
+    mediaRecorder.stop();
+  } else {
+    stopSpeech();
+    startRecording(idx);
+  }
+}
+
+function playSentenceRecording(idx) {
+  if (sentenceAudioUrls[idx]) new Audio(sentenceAudioUrls[idx]).play();
+}
+
+// ==================== A4 PRINT WORKSHEET ====================
+function prepareAndPrint() {
+  const s = stories[currentStoryIdx];
+  document.getElementById('ws-title').textContent = s.title;
+  document.getElementById('ws-subtitle').textContent = s.subtitle;
+  document.getElementById('ws-image').src = s.image;
+  document.getElementById('ws-source').textContent = `Source: ${s.sourceName} (${s.sourceUrl})`;
+  document.getElementById('ws-article').textContent = s.sentences.map(item => item.en).join(' ');
+
+  document.getElementById('ws-vocab-grid').innerHTML = s.vocab.map(v => `
+    <div class="border border-slate-300 rounded-md p-2 bg-white">
+      <div class="flex items-baseline justify-between">
+        <span class="font-bold text-sm text-slate-900">${v.word} <span class="text-xs font-normal text-slate-500">${v.phonetic} (${v.pos})</span></span>
+        <span class="text-xs font-bold text-slate-800">${v.meaning}</span>
+      </div>
+      <p class="text-[11px] text-slate-600 italic mt-0.5">"${v.example}"</p>
+    </div>
+  `).join('');
+
+  window.print();
+}
+
+window.addEventListener('DOMContentLoaded', init);
+</script>
+  <script>window.KWN_ARTICLES=["Should Conservation Focus on Smaller Animals?", "Are Exclamation Points Necessary?", "Should There Be Live-Action Remakes?"]</script>
+  <script src="../stars.js"></script>
+  <script src="../rec-save.js"></script>
+  <script src="../vote.js"></script>
+</body>
+</html>
