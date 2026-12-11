@@ -85,11 +85,34 @@
     for (var j = 0; j < vs.length; j++) if (/en[-_]US/i.test(vs[j].lang)) return (voice = vs[j]);
   }
   if (window.speechSynthesis) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+  var SND = {}, clip = null;   // 預先錄好的單字、例句、題目語音（靜音模式也會響）
   function say(text, r) {
+    stopAudio();
+    if (window.speechSynthesis) speechSynthesis.cancel();
+    var u0 = SND[text];
+    if (u0) {
+      if (!clip) clip = new Audio();
+      clip.pause(); clip.src = u0; clip.currentTime = 0;
+      var p = clip.play(); if (p && p.catch) p.catch(function () { toast('請再按一次 🔊'); });
+      return;
+    }
     if (!window.speechSynthesis) { toast('這個瀏覽器不支援朗讀'); return; }
-    stopAudio(); speechSynthesis.cancel();
-    var u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = r || 0.85; if (voice) u.voice = voice;
-    speechSynthesis.speak(u);
+    setTimeout(function () {   // iPhone：cancel 之後馬上 speak 會被吃掉，等一下再念
+      var u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = r || 0.85; if (voice) u.voice = voice;
+      speechSynthesis.speak(u);
+    }, 120);
+  }
+  function loadSnd() {
+    SND = {};
+    if (!BOOK.snd) return;
+    var my = BID;
+    getJSON(BID + '/' + BOOK.snd).then(function (m) {
+      if (BID !== my) return;
+      Object.keys(m).forEach(function (t) {
+        var b = atob(m[t]), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i);
+        SND[t] = URL.createObjectURL(new Blob([a], { type: 'audio/mpeg' }));
+      });
+    }).catch(function () {});
   }
 
   /* ---------- state ---------- */
@@ -195,7 +218,9 @@
         document.documentElement.style.setProperty('--bookL', mix(bk.color, 0.82));
         if (audioUrl) { URL.revokeObjectURL(audioUrl); audioUrl = null; } audio = null;
         loading();
+        loadSnd();
         prefetchPages();
+        setTimeout(function () { if (BID === bid) ensureAudio().catch(function () {}); }, 1500);   // 先把有聲書下載好，按了就能馬上播
       });
     }).catch(function () { loading(); lockAgain(); });
   }
@@ -402,13 +427,16 @@
   }
   function playRange(a, b, m, g) {
     if (window.speechSynthesis) speechSynthesis.cancel();
-    ensureAudio().then(function (au) {
+    if (clip && !clip.paused) clip.pause();
+    if (audio) return go2(audio);
+    ensureAudio().then(go2).catch(function () {});
+    function go2(au) {
       stopAt = b; mode = m;
       au.playbackRate = rate();
       try { au.currentTime = Math.max(0, a); } catch (e) {}
       var p = au.play(); if (p && p.catch) p.catch(function () { toast('請再按一次播放'); });
       if (m === 'one' && g != null) markSent(g, false);
-    }).catch(function () {});
+    }
   }
   function onTime() {
     if (!audio) return;
@@ -443,7 +471,7 @@
       if (r.top < b.top + 10 || r.bottom > b.bottom - 10) box.scrollTo({ top: box.scrollTop + (r.top - b.top) - box.clientHeight / 3, behavior: 'smooth' });
     } else if (r.top < 70 || r.bottom > innerHeight - 110) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
   }
-  function stopAudio() { if (audio && !audio.paused) audio.pause(); stopAt = null; if (mode === 'one') mode = null; clearHL(); playUI(); }
+  function stopAudio() { if (clip && !clip.paused) clip.pause(); if (audio && !audio.paused) audio.pause(); stopAt = null; if (mode === 'one') mode = null; clearHL(); playUI(); }
 
   /* vocab popup */
   var popEl = null;
