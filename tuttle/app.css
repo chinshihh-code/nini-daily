@@ -191,3 +191,5 @@ textarea:focus{outline:none;border-color:var(--mist)}
 .recrow .rb.x{flex:none;width:40px;padding:8px 0}
 @keyframes pulse{50%{opacity:.6}}
 @media(max-width:560px){.recrow .rs{display:none}.recrow .rb{font-size:14.5px;padding:8px 2px}}
+
+.recrow .rb.blink{background:var(--ok);border-color:var(--ok);color:#fff;animation:pulse 1s infinite}

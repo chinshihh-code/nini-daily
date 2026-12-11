@@ -372,6 +372,7 @@
       closePop();
       var g = +sEl.getAttribute('data-g'); selectSent(g); playSentence(g);
     });
+    loadRecs();
     renderNav();
     if (mode === 'cont' && audio && !audio.paused) markSent(curSent, false);
   }
@@ -477,7 +478,8 @@
 
 
   /* ---------- 🎙️ 跟讀錄音（存在這台裝置的 IndexedDB） ---------- */
-  var SEL = -1, recState = null, myClip = null;
+  var SEL = -1, recState = null, myClip = null, RECURL = {};   // 錄音先準備好成網址，按了才能馬上播（iPhone 規定）
+  function audioSession(t) { try { if (navigator.audioSession) navigator.audioSession.type = t; } catch (e) {} }
   var DBP = null;
   function db() {
     if (DBP) return DBP;
@@ -493,6 +495,16 @@
   function recMap() { var d = DS(BID, DAY); return d.rec = d.rec || {}; }
   function hasRec(n, i) { return !!recMap()[n + ':' + i]; }
   function recN() { return Object.keys(recMap()).length; }
+  function loadRecs() {
+    var m = recMap(), keys = Object.keys(m), my = BID + DAY;
+    keys.forEach(function (k) {
+      var p = k.split(':'), rk = recKey(+p[0], +p[1]);
+      if (RECURL[rk]) return;
+      idb('readonly', function (s) { return s.get(rk); }).then(function (blob) {
+        if (blob && BID + DAY === my && !RECURL[rk]) { RECURL[rk] = URL.createObjectURL(blob); var b = $('#r-mine'); if (b && SEL >= 0 && recKey(SENTS[SEL].n, SENTS[SEL].i) === rk) b.disabled = false; }
+      }).catch(function () {});
+    });
+  }
   function recHint() {
     var n = recN();
     return n >= NEED_REC ? '🎙️ 今天跟讀 ' + n + ' 句 ✅ 已達成！想多練幾句也可以' : '🎙️ 點一句聽原聲，再按「錄音」跟著念。今天跟讀 <b>' + n + ' / ' + NEED_REC + '</b> 句';
@@ -503,7 +515,7 @@
     return '<div class="in recrow"><span class="rs">第 ' + st.n + ' 頁</span>' +
       '<button class="rb" id="r-orig">▶ 原聲</button>' +
       '<button class="rb mic' + (rec ? ' on' : '') + '" id="r-rec">' + (rec ? '⏹ 停止' : '🎙️ 錄音') + '</button>' +
-      '<button class="rb" id="r-mine"' + (hasRec(st.n, st.i) ? '' : ' disabled') + '>▶ 我的</button>' +
+      '<button class="rb' + (recState === null && SEL === justRec ? ' blink' : '') + '" id="r-mine"' + (RECURL[recKey(st.n, st.i)] ? '' : ' disabled') + '>▶ 我的</button>' +
       '<button class="rb x" id="r-x" aria-label="關閉">✕</button></div>';
   }
   function bindRecRow() {
@@ -526,33 +538,39 @@
     for (var i = 0; i < c.length; i++) if (MediaRecorder.isTypeSupported(c[i])) return c[i];
     return '';
   }
+  var justRec = -1;
   function startRec(g) {
+    justRec = -1;
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) { toast('這個瀏覽器不能錄音，請用 Safari 或 Chrome'); return; }
     stopAudio();
     var st = SENTS[g];
+    audioSession('play-and-record');
     navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }).then(function (stream) {
       var mime = pickMime(), mr = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream), chunks = [];
       recState = { g: g, mr: mr, stream: stream, discard: false };
       mr.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
       mr.onstop = function () {
         stream.getTracks().forEach(function (t) { t.stop(); });
+        audioSession('playback');   // 錄完把聲音切回喇叭
         var discard = recState && recState.discard; recState = null; clearTimeout(startRec._t);
         if (discard || !chunks.length) { renderNav(); return; }
         var blob = new Blob(chunks, { type: mr.mimeType || mime || 'audio/mp4' });
-        idb('readwrite', function (s) { return s.put(blob, recKey(st.n, st.i)); }).then(function () {
+        var rk = recKey(st.n, st.i);
+        if (RECURL[rk]) URL.revokeObjectURL(RECURL[rk]);
+        RECURL[rk] = URL.createObjectURL(blob);
+        idb('readwrite', function (s) { return s.put(blob, rk); }).then(function () {
           var first = !hasRec(st.n, st.i);
           recMap()[st.n + ':' + st.i] = Date.now(); persist();
           var el = document.querySelector('.sent[data-g="' + g + '"]'); if (el) el.classList.add('rec');
           var h = $('#rechint'); if (h) h.innerHTML = recHint();
-          renderNav();
-          if (first && recN() === NEED_REC) toast('🎉 今天跟讀 ' + NEED_REC + ' 句達成！');
-          playMine(g);
+          justRec = g; renderNav();
+          toast(first && recN() === NEED_REC ? '🎉 今天跟讀 ' + NEED_REC + ' 句達成！按「▶ 我的」聽聽看' : '✅ 錄好了！按「▶ 我的」聽聽看');
         }).catch(function () { toast('錄音存不進去（可能是無痕模式）'); renderNav(); });
       };
       mr.start();
       startRec._t = setTimeout(function () { stopRec(false); }, 20000);   // 最長 20 秒
       renderNav();
-    }).catch(function () { toast('沒有麥克風權限：請到「設定 › Safari › 麥克風」允許'); });
+    }).catch(function () { audioSession('playback'); toast('沒有麥克風權限：請到「設定 › Safari › 麥克風」允許'); });
   }
   function stopRec(discard) {
     if (!recState) return;
@@ -561,15 +579,15 @@
   }
   function playMine(g) {
     var st = SENTS[g]; if (!st) return;
-    stopAudio();
-    idb('readonly', function (s) { return s.get(recKey(st.n, st.i)); }).then(function (blob) {
-      if (!blob) { toast('這句還沒有錄音'); return; }
-      if (!myClip) myClip = new Audio();
-      if (myClip._u) URL.revokeObjectURL(myClip._u);
-      myClip._u = URL.createObjectURL(blob); myClip.src = myClip._u;
-      var p = myClip.play(); if (p && p.catch) p.catch(function () { toast('再按一次「▶ 我的」'); });
-    }).catch(function () { toast('讀不到錄音'); });
+    stopAudio(); justRec = -1;
+    var b = $('#r-mine'); if (b) b.classList.remove('blink');
+    var u = RECURL[recKey(st.n, st.i)];
+    if (!u) { toast('這句還沒有錄音'); return; }
+    if (!myClip) myClip = new Audio();
+    myClip.src = u;
+    var p = myClip.play(); if (p && p.catch) p.catch(function () { toast('播放失敗，請再按一次「▶ 我的」'); });
   }
+
 
   /* vocab popup */
   var popEl = null;
