@@ -2,10 +2,11 @@
  * 改了網站內容不用改這裡：網頁一律「有網路先抓最新、沒網路用存好的」。
  * 只有新增了「新的檔案種類／資料夾」時，才需要把路徑加進 CORE 並把 VERSION 加 1。
  */
-const VERSION = 'v6';
+const VERSION = 'v7';
 const CORE = 'nini-core-' + VERSION;   // 網頁與程式
 const FONT = 'nini-font-v1';           // 教育部標準楷書（16 MB，分開存，改版不用重抓）
-const EXT = 'nini-ext-v1';             // 外部資源（Tailwind、字型 CSS、彩帶、新聞圖片）
+const EXT = 'nini-ext-v1';
+const TUTTLE = 'nini-tuttle-v1';      // Tuttle Twins 加密書頁與有聲書（檔名帶版本，存一次就好）             // 外部資源（Tailwind、字型 CSS、彩帶、新聞圖片）
 
 const CORE_FILES = [
   './', 'index.html', 'manifest.webmanifest', 'offline.js',
@@ -14,7 +15,8 @@ const CORE_FILES = [
   'guoyu/ziyin/', 'guoyu/ziyin/index.html', 'guoyu/ziyin/data.js',
   'news/', 'news/index.html', 'news/rec-save.js', 'news/stars.js', 'news/theme.js', 'news/uploaded.json',
   'debate/', 'debate/index.html', 'debate/sets.json', 'debate/stars.js', 'debate/rec-save.js', 'debate/vote.js',
-  'debate/app.css', 'debate/app.js', 'debate/words.html', 'debate/data/words.js'
+  'debate/app.css', 'debate/app.js', 'debate/words.html', 'debate/data/words.js',
+  'tuttle/', 'tuttle/index.html', 'tuttle/app.css', 'tuttle/app.js'
 ];
 const FONT_FILE = 'guoyu/fonts/edukai-5.1.ttf';
 const EXT_FILES = [
@@ -79,7 +81,7 @@ self.addEventListener('install', e => {
 
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
-    const keep = [CORE, FONT, EXT];
+    const keep = [CORE, FONT, EXT, TUTTLE];
     for (const k of await caches.keys()) if (k.startsWith('nini-') && !keep.includes(k)) await caches.delete(k);
     await self.clients.claim();
   })());
@@ -126,6 +128,7 @@ self.addEventListener('fetch', e => {
   if (url.origin === location.origin) {
     if (!url.href.startsWith(self.registration.scope)) return;
     if (url.pathname.endsWith('.ttf')) return e.respondWith(cacheFirst(req, FONT));
+    if (url.pathname.indexOf('/tuttle/enc/b') >= 0 && url.search) return e.respondWith(cacheFirst(req, TUTTLE));
     return e.respondWith(networkFirst(req));
   }
   if (/^(fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.tailwindcss\.com|cdn\.jsdelivr\.net|upload\.wikimedia\.org)$/.test(url.hostname)) {

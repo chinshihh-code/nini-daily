@@ -177,6 +177,13 @@
 
             <!-- 星星錢包與連勝紀錄 -->
             <div class="flex items-center gap-1.5 md:gap-3 shrink-0">
+                <a href="tuttle/" class="hidden md:flex items-center bg-amber-50 hover:bg-amber-100 border-2 border-amber-200 px-3 py-1.5 rounded-2xl transition">
+                    <span class="text-xl mr-1.5">📚</span>
+                    <div>
+                        <div class="text-[10px] text-amber-700 font-bold leading-none">Tuttle Twins</div>
+                        <div class="text-sm font-black text-amber-800">英文讀本</div>
+                    </div>
+                </a>
                 <a href="debate/" class="hidden md:flex items-center bg-sky-50 hover:bg-sky-100 border-2 border-sky-200 px-3 py-1.5 rounded-2xl transition">
                     <span class="text-xl mr-1.5">🗣️</span>
                     <div>
@@ -1046,10 +1053,11 @@
     <!-- 底部狀態提示彈出框 (Toast) -->
     <!-- 手機底部導覽列 (iPhone) -->
     <nav id="bottom-nav" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-pink-100 shadow-[0_-4px_16px_rgba(255,107,139,0.12)]" style="padding-bottom: env(safe-area-inset-bottom);">
-        <div class="grid grid-cols-6 max-w-md mx-auto">
+        <div class="grid grid-cols-7 max-w-md mx-auto">
             <button onclick="switchMainView('schedule')" data-view="schedule" class="bnav-btn active"><span class="bnav-ico">📅</span><span>任務</span></button>
             <button onclick="switchMainView('shop')" data-view="shop" class="bnav-btn"><span class="bnav-ico">🎁</span><span>許願池</span></button>
             <a href="debate/" class="bnav-btn"><span class="bnav-ico">🗣️</span><span>英文辯論</span></a>
+            <a href="tuttle/" class="bnav-btn"><span class="bnav-ico">📚</span><span>英文讀本</span></a>
             <a href="guoyu/" class="bnav-btn"><span class="bnav-ico">📖</span><span>國語闖關</span></a>
             <button onclick="switchMainView('rules')" data-view="rules" class="bnav-btn"><span class="bnav-ico">💡</span><span>秘訣</span></button>
             <button onclick="switchMainView('settings')" data-view="settings" class="bnav-btn"><span class="bnav-ico">⚙️</span><span>家長</span></button>
