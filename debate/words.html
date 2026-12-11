@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>📒 我的單字本 · The Big Debate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<style>
+  .modes{display:flex;gap:8px;margin:16px 0 12px}
+  .modes button{flex:1;border:3px solid var(--line);background:var(--card);border-radius:18px;padding:10px;font-weight:900;font-size:17px}
+  .modes button.on{border-color:var(--sage);background:var(--sageL)}
+  .flash{min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer}
+  .flash .w{font-size:42px;font-weight:900;color:var(--sageD);line-height:1.2}
+  .flash .ph{color:var(--sub);font-size:18px;margin-top:4px}
+  .flash .m{font-size:26px;font-weight:900;margin-top:14px}
+  .flash .ex{font-style:italic;color:var(--sub);margin-top:8px;max-width:520px}
+  .flash .tap{color:var(--sub);font-size:15px;margin-top:18px}
+  .rate{display:flex;gap:10px;margin-top:12px}
+  .rate .btn{flex:1;justify-content:center;font-size:19px;padding:14px}
+  .lvl{font-size:13px;color:var(--sub);white-space:nowrap}
+  .wrow{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:8px 2px}
+  .wrow .w{font-weight:900;color:var(--sageD);min-width:120px}
+  .wrow .m{flex:1}
+  .grp{font-weight:900;margin:14px 0 4px;color:var(--sub);font-size:15px}
+  .stat{color:var(--sub);font-size:15px;margin-bottom:6px}
+</style>
+</head>
+<body style="padding-bottom:30px">
+<header class="top"><div class="wrap">
+  <a class="back" href="./">← 辯論首頁</a>
+  <div class="ttl">📒 我的單字本<small>辯論裡學過的關鍵字 · 卡片複習</small></div>
+</div></header>
+<div class="wrap">
+  <div class="modes"><button type="button" data-mode="review" class="on">🃏 今天複習</button><button type="button" data-mode="list">📋 全部單字</button></div>
+  <div id="view"></div>
+</div>
+<div id="toast"></div>
+<script src="data/words.js"></script>
+<script>
+(function () {
+  var WORDS = window.DEBATE_WORDS || [], KEY = 'bdWordBox', GAP = [0, 1, 2, 4, 7, 15];
+  function get() { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } }
+  function put(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
+  function today() { var d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); }
+  function addDays(n) { var d = new Date(); d.setDate(d.getDate() + n); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); }
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var voice = null;
+  function pick() { var vs = speechSynthesis.getVoices(); var pref = ['Samantha', 'Ava', 'Allison', 'Google US English', 'Microsoft Aria']; for (var p = 0; p < pref.length; p++) for (var i = 0; i < vs.length; i++) if (vs[i].name.indexOf(pref[p]) >= 0) { voice = vs[i]; return; } for (var j = 0; j < vs.length; j++) if (/en[-_]US/i.test(vs[j].lang)) { voice = vs[j]; return; } }
+  if (window.speechSynthesis) { pick(); speechSynthesis.onvoiceschanged = pick; }
+  function say(t, r) { if (!window.speechSynthesis) return; speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = r || 0.85; if (voice) u.voice = voice; speechSynthesis.speak(u); }
+  var mode = 'review', flipped = false, queue = null;
+  function due() { var b = get(), t = today(); return WORDS.filter(function (w) { var x = b[w.w]; return !x || x.due <= t; }); }
+  function render() {
+    document.querySelectorAll('[data-mode]').forEach(function (x) { x.classList.toggle('on', x.dataset.mode === mode); });
+    var v = document.getElementById('view'), b = get();
+    if (mode === 'list') {
+      var html = '<div class="stat">共 ' + WORDS.length + ' 個字。⭐ 越多代表記得越牢。</div>', last = '';
+      WORDS.forEach(function (w) {
+        var g = w.set.replace('2023-', 'Set ') + ' · ' + w.t;
+        if (g !== last) { html += '<div class="grp">' + esc(g) + '</div>'; last = g; }
+        var lv = (b[w.w] && b[w.w].b) || 0;
+        html += '<div class="wrow"><button type="button" class="mini" data-say="' + esc(w.w) + '">🔊</button><span class="w">' + esc(w.w) + '</span><span class="m">' + esc(w.m) + '</span><span class="lvl">' + (lv ? '⭐'.repeat(Math.min(lv, 5)) : '新') + '</span></div>';
+      });
+      v.innerHTML = '<div class="card">' + html + '</div>'; return;
+    }
+    if (!queue) queue = due();
+    if (!queue.length) { v.innerHTML = '<div class="card flash"><div class="w">🎉</div><div class="m">今天的單字都複習完了！</div><div class="tap">明天再來，記得的字會隔幾天才再出現。</div></div>'; return; }
+    var w = queue[0];
+    v.innerHTML = '<div class="stat">今天還要複習 ' + queue.length + ' 個字</div><div class="card flash" id="card"><div class="w">' + esc(w.w) + '</div><div class="ph">' + esc(w.ph) + ' · ' + esc(w.pos) + '</div>' +
+      (flipped ? '<div class="m">' + esc(w.m) + '</div><div class="ex">"' + esc(w.ex) + '"</div>' : '<div class="tap">先想想它的意思，再點卡片翻面 👆</div>') + '</div>' +
+      '<div class="toolbar" style="justify-content:center"><button type="button" class="btn soft" data-say="' + esc(w.w) + '">🔊 單字</button><button type="button" class="btn soft" data-say="' + esc(w.ex) + '">🔊 例句</button></div>' +
+      (flipped ? '<div class="rate"><button type="button" class="btn rose" data-grade="0">✗ 忘了</button><button type="button" class="btn sage" data-grade="1">✓ 記得</button></div>' : '');
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('button, #card'); if (!t) return;
+    if (t.id === 'card') { if (!flipped) { flipped = true; render(); say(queue[0].w); } return; }
+    if (t.dataset.mode) { mode = t.dataset.mode; flipped = false; queue = null; render(); return; }
+    if (t.dataset.say) { say(t.dataset.say); return; }
+    if (t.dataset.grade != null) {
+      var w = queue.shift(), b = get(), x = b[w.w] || { b: 0 };
+      if (t.dataset.grade === '1') { x.b = Math.min(x.b + 1, GAP.length - 1); x.due = addDays(GAP[x.b]); }
+      else { x.b = 0; x.due = today(); queue.push(w); }
+      b[w.w] = x; put(b); flipped = false; render();
+    }
+  });
+  render();
+})();
+</script>
+</body>
+</html>

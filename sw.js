@@ -2,7 +2,7 @@
  * 改了網站內容不用改這裡：網頁一律「有網路先抓最新、沒網路用存好的」。
  * 只有新增了「新的檔案種類／資料夾」時，才需要把路徑加進 CORE 並把 VERSION 加 1。
  */
-const VERSION = 'v3';
+const VERSION = 'v4';
 const CORE = 'nini-core-' + VERSION;   // 網頁與程式
 const FONT = 'nini-font-v1';           // 教育部標準楷書（16 MB，分開存，改版不用重抓）
 const EXT = 'nini-ext-v1';             // 外部資源（Tailwind、字型 CSS、彩帶、新聞圖片）
@@ -13,7 +13,8 @@ const CORE_FILES = [
   'guoyu/', 'guoyu/index.html',
   'guoyu/ziyin/', 'guoyu/ziyin/index.html', 'guoyu/ziyin/data.js',
   'news/', 'news/index.html', 'news/rec-save.js', 'news/stars.js', 'news/theme.js', 'news/uploaded.json',
-  'debate/', 'debate/index.html', 'debate/sets.json', 'debate/stars.js', 'debate/rec-save.js', 'debate/vote.js'
+  'debate/', 'debate/index.html', 'debate/sets.json', 'debate/stars.js', 'debate/rec-save.js', 'debate/vote.js',
+  'debate/app.css', 'debate/app.js', 'debate/words.html', 'debate/data/words.js'
 ];
 const FONT_FILE = 'guoyu/fonts/edukai-5.1.ttf';
 const EXT_FILES = [
@@ -45,7 +46,7 @@ async function cacheNews() {
   /* 英文辯論：讀 debate/sets.json，每一組辯論頁和圖片也都存起來 */
   try {
     const s = await (await fetch(abs('debate/sets.json'), { cache: 'reload' })).json();
-    pages = pages.concat(s.map(t => 'debate/' + t + '/'));
+    pages = pages.concat(s.map(t => 'debate/' + t + '/'), s.map(t => 'debate/data/' + t + '.js'));
   } catch (e) {}
   for (const p of pages) {
     const url = abs(p);
