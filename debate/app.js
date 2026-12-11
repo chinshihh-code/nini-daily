@@ -126,7 +126,9 @@
       return '<button type="button" class="step' + (i === st.step ? ' on' : (i <= st.max ? ' done' : '')) + '" data-step="' + i + '"><b>' + (i <= st.max && i !== st.step ? '✓ ' : '') + 'STEP ' + (i + 1) + '</b>' + s[0] + '</button>';
     }).join('');
     $('#bar').style.width = Math.round(((st.step + 1) / STEPS.length) * 100) + '%';
-    var on = $('#steps .step.on'); if (on && on.scrollIntoView) on.scrollIntoView({ block: 'nearest', inline: 'center' });
+    /* 只左右捲動步驟列，不移動整頁 */
+    var box = $('#steps'), on = $('#steps .step.on');
+    if (box && on) box.scrollLeft = Math.max(0, on.offsetLeft - (box.clientWidth - on.offsetWidth) / 2);
   }
   function renderNav() {
     var st = S(ITEMS[cur].key), last = st.step === STEPS.length - 1;
@@ -276,6 +278,7 @@
   };
 
   function render(keepScroll) {
+    var y = window.pageYOffset;   // 答題時記住目前位置
     stop();
     var it = ITEMS[cur], st = S(it.key);
     window.currentStoryIdx = cur;
@@ -283,6 +286,7 @@
     app.innerHTML = R[st.step](it, st);
     renderNav(); refreshRecButtons();
     if (!keepScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+    else window.scrollTo(0, y);   // 停在原位
   }
   function goStep(n) {
     var st = S(ITEMS[cur].key);
