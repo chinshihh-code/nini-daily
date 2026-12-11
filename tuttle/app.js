@@ -6,7 +6,7 @@
 (function () {
   'use strict';
   var KEYSTORE = 'tuttleKey_v1', SKEY = 'tuttleState_v1', BANK = 'magicCastleRoutine_v2_oct';
-  var PER = 2, BONUS = 3;
+  var PER = 2, BONUS = 3, NEED_REC = 5;   // 每天至少跟讀 5 句
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var app = $('#app'), navbar = $('#navbar');
 
@@ -122,7 +122,7 @@
   function go(h) { if (location.hash === h) route(); else location.hash = h; }
   window.addEventListener('hashchange', route);
   function route() {
-    stopAudio(); closePop();
+    stopAudio(); closePop(); if (typeof stopRec === 'function') stopRec(true); SEL = -1;
     if (!KEY) return renderLock();
     var m = location.hash.match(/^#\/(b\d\d)(?:\/(d\d|discuss))?/);
     if (!m) return renderLibrary();
@@ -278,7 +278,7 @@
   function renderDay() {
     var d = day(), s = DS(BID, DAY);
     header('Book ' + BOOK.no + ' · Day ' + (DAY + 1) + '：' + d.title, BOOK.title + ' · 第 ' + d.from + '–' + d.to + ' 頁', ['← 書架', '#/'], true);
-    var done = [s.words, s.read, quizDone(), !!recOf(BID).done[DAY + 1]];
+    var done = [s.words, s.read && recN() >= NEED_REC, quizDone(), !!recOf(BID).done[DAY + 1]];
     var steps = '<div class="steps">' + STEPS.map(function (t, i) { return '<button class="step' + (s.step === i ? ' on' : '') + (done[i] ? ' dn' : '') + '" data-step="' + i + '">' + t + (done[i] && s.step !== i ? ' ✓' : '') + '</button>'; }).join('') + '</div>';
     var pct = done.filter(Boolean).length * 25;
     app.innerHTML = tabsHTML(DAY) + steps + '<div class="bar"><i style="width:' + pct + '%"></i></div><div id="body"></div>';
@@ -289,7 +289,7 @@
     [renderWords, renderRead, renderQuiz, renderDone][s.step]();
     window.scrollTo(0, 0);
   }
-  function setStep(i) { stopAudio(); closePop(); DS(BID, DAY).step = i; persist(); renderDay(); }
+  function setStep(i) { stopAudio(); closePop(); stopRec(true); SEL = -1; DS(BID, DAY).step = i; persist(); renderDay(); }
   function nextBtn(label, step) { return '<div class="next"><button class="btn" data-go="' + step + '">' + label + '</button></div>'; }
   function bindNext() { app.querySelectorAll('[data-go]').forEach(function (b) { b.addEventListener('click', function () { setStep(+b.getAttribute('data-go')); }); }); }
 
@@ -336,7 +336,7 @@
     SENTS = daySents();
     var pg = sp[s.spread];
     var h = '<div class="rd"><div class="lft"><div class="spread' + (pg.length === 1 ? ' one' : '') + '" id="spr">' + pg.map(function (n) { return '<div class="ph" data-n="' + n + '"></div>'; }).join('') + '</div>' +
-      '<div class="pgno">第 ' + pg.join('–') + ' 頁　·　' + (s.spread + 1) + ' / ' + sp.length + '</div></div><div class="rgt"><div class="text" id="txt">';
+      '<div class="pgno">第 ' + pg.join('–') + ' 頁　·　' + (s.spread + 1) + ' / ' + sp.length + '</div></div><div class="rgt"><div class="rechint" id="rechint">' + recHint() + '</div><div class="text" id="txt">';
     var any = false;
     pg.forEach(function (n) {
       var p = BOOK.pageData[n]; if (!p || !p.s.length) return;
@@ -346,7 +346,7 @@
       p.s.forEach(function (st, i) {
         if (st.pi !== lastPi) { if (open) h += '</p>'; h += '<p>'; open = true; lastPi = st.pi; }
         var gi = SENTS.findIndex(function (x) { return x.n === n && x.i === i; });
-        h += '<span class="sent" data-g="' + gi + '">' + vocabMark(esc(st.en)) + '</span> ';
+        h += '<span class="sent' + (hasRec(n, i) ? ' rec' : '') + (gi === SEL ? ' sel' : '') + '" data-g="' + gi + '">' + vocabMark(esc(st.en)) + '</span> ';
       });
       if (open) h += '</p>';
     });
@@ -370,7 +370,7 @@
       if (v) { e.stopPropagation(); showPop(v); return; }
       var sEl = e.target.closest('.sent'); if (!sEl) return;
       closePop();
-      var g = +sEl.getAttribute('data-g'); playSentence(g);
+      var g = +sEl.getAttribute('data-g'); selectSent(g); playSentence(g);
     });
     renderNav();
     if (mode === 'cont' && audio && !audio.paused) markSent(curSent, false);
@@ -382,7 +382,7 @@
   function renderNav() {
     var s = DS(BID, DAY), n = spreads().length;
     navbar.classList.remove('hide');
-    navbar.innerHTML = '<div class="in"><button class="nb" id="prv"' + (s.spread ? '' : ' disabled style="opacity:.4"') + '>◀</button>' +
+    navbar.innerHTML = recRowHTML() + '<div class="in"><button class="nb" id="prv"' + (s.spread ? '' : ' disabled style="opacity:.4"') + '>◀</button>' +
       '<button class="play" id="ply">▶ 播放這頁</button>' +
       '<button class="nb" id="nxt"' + (s.spread < n - 1 ? '' : ' disabled style="opacity:.4"') + '>▶</button>' +
       '<label class="auto"><input type="checkbox" id="auto"' + (lsGet('tuttleAuto', true) ? ' checked' : '') + '><span>自動翻頁</span></label></div>';
@@ -390,6 +390,7 @@
     $('#nxt').onclick = function () { turn(1, true); };
     $('#ply').onclick = function () { if (audio && !audio.paused) { stopAudio(); } else playSpread(); };
     $('#auto').onchange = function () { lsSet('tuttleAuto', this.checked); };
+    bindRecRow();
     playUI();
   }
   function playUI() {
@@ -402,6 +403,7 @@
     var s = DS(BID, DAY), n = spreads().length, t = s.spread + dir;
     if (t < 0 || t >= n) return;
     if (manual) stopAudio();
+    SEL = -1; stopRec(true);
     s.spread = t; persist(); renderRead();
     if (manual) window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -471,7 +473,103 @@
       if (r.top < b.top + 10 || r.bottom > b.bottom - 10) box.scrollTo({ top: box.scrollTop + (r.top - b.top) - box.clientHeight / 3, behavior: 'smooth' });
     } else if (r.top < 70 || r.bottom > innerHeight - 110) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
   }
-  function stopAudio() { if (clip && !clip.paused) clip.pause(); if (audio && !audio.paused) audio.pause(); stopAt = null; if (mode === 'one') mode = null; clearHL(); playUI(); }
+  function stopAudio() { if (myClip && !myClip.paused) myClip.pause(); if (clip && !clip.paused) clip.pause(); if (audio && !audio.paused) audio.pause(); stopAt = null; if (mode === 'one') mode = null; clearHL(); playUI(); }
+
+
+  /* ---------- 🎙️ 跟讀錄音（存在這台裝置的 IndexedDB） ---------- */
+  var SEL = -1, recState = null, myClip = null;
+  var DBP = null;
+  function db() {
+    if (DBP) return DBP;
+    return (DBP = new Promise(function (ok, no) {
+      if (!window.indexedDB) return no(new Error('no idb'));
+      var r = indexedDB.open('tuttleRec', 1);
+      r.onupgradeneeded = function () { r.result.createObjectStore('rec'); };
+      r.onsuccess = function () { ok(r.result); }; r.onerror = function () { DBP = null; no(r.error); };
+    }));
+  }
+  function idb(mode, fn) { return db().then(function (d) { return new Promise(function (ok, no) { var t = d.transaction('rec', mode), st = t.objectStore('rec'), q = fn(st); t.oncomplete = function () { ok(q && q.result); }; t.onerror = function () { no(t.error); }; }); }); }
+  function recKey(n, i) { return BID + '|' + n + '|' + i; }
+  function recMap() { var d = DS(BID, DAY); return d.rec = d.rec || {}; }
+  function hasRec(n, i) { return !!recMap()[n + ':' + i]; }
+  function recN() { return Object.keys(recMap()).length; }
+  function recHint() {
+    var n = recN();
+    return n >= NEED_REC ? '🎙️ 今天跟讀 ' + n + ' 句 ✅ 已達成！想多練幾句也可以' : '🎙️ 點一句聽原聲，再按「錄音」跟著念。今天跟讀 <b>' + n + ' / ' + NEED_REC + '</b> 句';
+  }
+  function recRowHTML() {
+    if (SEL < 0 || !SENTS[SEL]) return '';
+    var st = SENTS[SEL], rec = recState && recState.g === SEL;
+    return '<div class="in recrow"><span class="rs">第 ' + st.n + ' 頁</span>' +
+      '<button class="rb" id="r-orig">▶ 原聲</button>' +
+      '<button class="rb mic' + (rec ? ' on' : '') + '" id="r-rec">' + (rec ? '⏹ 停止' : '🎙️ 錄音') + '</button>' +
+      '<button class="rb" id="r-mine"' + (hasRec(st.n, st.i) ? '' : ' disabled') + '>▶ 我的</button>' +
+      '<button class="rb x" id="r-x" aria-label="關閉">✕</button></div>';
+  }
+  function bindRecRow() {
+    if (!$('#r-orig')) return;
+    $('#r-orig').onclick = function () { stopRec(true); playSentence(SEL); };
+    $('#r-rec').onclick = function () { if (recState) stopRec(false); else startRec(SEL); };
+    $('#r-mine').onclick = function () { stopRec(true); playMine(SEL); };
+    $('#r-x').onclick = function () { stopRec(true); SEL = -1; document.querySelectorAll('.sent.sel').forEach(function (e) { e.classList.remove('sel'); }); renderNav(); };
+  }
+  function selectSent(g) {
+    if (recState && recState.g !== g) stopRec(true);
+    SEL = g;
+    document.querySelectorAll('.sent.sel').forEach(function (e) { e.classList.remove('sel'); });
+    var el = document.querySelector('.sent[data-g="' + g + '"]'); if (el) el.classList.add('sel');
+    renderNav();
+  }
+  function pickMime() {
+    if (!window.MediaRecorder || !MediaRecorder.isTypeSupported) return '';
+    var c = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg'];
+    for (var i = 0; i < c.length; i++) if (MediaRecorder.isTypeSupported(c[i])) return c[i];
+    return '';
+  }
+  function startRec(g) {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) { toast('這個瀏覽器不能錄音，請用 Safari 或 Chrome'); return; }
+    stopAudio();
+    var st = SENTS[g];
+    navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }).then(function (stream) {
+      var mime = pickMime(), mr = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream), chunks = [];
+      recState = { g: g, mr: mr, stream: stream, discard: false };
+      mr.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+      mr.onstop = function () {
+        stream.getTracks().forEach(function (t) { t.stop(); });
+        var discard = recState && recState.discard; recState = null; clearTimeout(startRec._t);
+        if (discard || !chunks.length) { renderNav(); return; }
+        var blob = new Blob(chunks, { type: mr.mimeType || mime || 'audio/mp4' });
+        idb('readwrite', function (s) { return s.put(blob, recKey(st.n, st.i)); }).then(function () {
+          var first = !hasRec(st.n, st.i);
+          recMap()[st.n + ':' + st.i] = Date.now(); persist();
+          var el = document.querySelector('.sent[data-g="' + g + '"]'); if (el) el.classList.add('rec');
+          var h = $('#rechint'); if (h) h.innerHTML = recHint();
+          renderNav();
+          if (first && recN() === NEED_REC) toast('🎉 今天跟讀 ' + NEED_REC + ' 句達成！');
+          playMine(g);
+        }).catch(function () { toast('錄音存不進去（可能是無痕模式）'); renderNav(); });
+      };
+      mr.start();
+      startRec._t = setTimeout(function () { stopRec(false); }, 20000);   // 最長 20 秒
+      renderNav();
+    }).catch(function () { toast('沒有麥克風權限：請到「設定 › Safari › 麥克風」允許'); });
+  }
+  function stopRec(discard) {
+    if (!recState) return;
+    recState.discard = !!discard;
+    try { if (recState.mr.state !== 'inactive') recState.mr.stop(); } catch (e) {}
+  }
+  function playMine(g) {
+    var st = SENTS[g]; if (!st) return;
+    stopAudio();
+    idb('readonly', function (s) { return s.get(recKey(st.n, st.i)); }).then(function (blob) {
+      if (!blob) { toast('這句還沒有錄音'); return; }
+      if (!myClip) myClip = new Audio();
+      if (myClip._u) URL.revokeObjectURL(myClip._u);
+      myClip._u = URL.createObjectURL(blob); myClip.src = myClip._u;
+      var p = myClip.play(); if (p && p.catch) p.catch(function () { toast('再按一次「▶ 我的」'); });
+    }).catch(function () { toast('讀不到錄音'); });
+  }
 
   /* vocab popup */
   var popEl = null;
@@ -542,9 +640,9 @@
   function renderDone() {
     var s = DS(BID, DAY), r = recOf(BID), got = !!r.done[DAY + 1], qd = quizDone();
     var h = '<div class="card done"><div class="big">' + (got ? '🌟' : '📘') + '</div><h3>Day ' + (DAY + 1) + '：' + esc(day().zh) + '</h3><ul class="chk">' +
-      '<li>' + (s.words ? '✅' : '⬜') + ' ① 認識 5 個生字</li><li>' + (s.read ? '✅' : '⬜') + ' ② 讀完今天的故事</li><li>' + (qd ? '✅' : '⬜') + ' ③ 測驗完成</li></ul>';
+      '<li>' + (s.words ? '✅' : '⬜') + ' ① 認識 5 個生字</li><li>' + (s.read ? '✅' : '⬜') + ' ② 讀完今天的故事</li><li>' + (recN() >= NEED_REC ? '✅' : '⬜') + ' 🎙️ 跟讀 ' + NEED_REC + ' 句（目前 ' + Math.min(recN(), NEED_REC) + ' / ' + NEED_REC + '）</li><li>' + (qd ? '✅' : '⬜') + ' ③ 測驗完成</li></ul>';
     if (got) h += '<p>已經領過 +' + PER + '⭐ 了，好棒！</p>';
-    else if (s.read && qd) h += '<button class="btn or" id="claim">領取 +' + PER + '⭐</button>';
+    else if (s.read && qd && recN() >= NEED_REC) h += '<button class="btn or" id="claim">領取 +' + PER + '⭐</button>';
     else h += '<p class="muted">還有步驟沒完成，回到上面打勾還沒完成的地方喔！</p>';
     h += '</div><div class="next">';
     if (DAY < BOOK.days.length - 1) h += '<button class="btn ghost" data-nd="' + (DAY + 2) + '">去 Day ' + (DAY + 2) + ' →</button>';

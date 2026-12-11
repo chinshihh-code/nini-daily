@@ -173,5 +173,21 @@ textarea:focus{outline:none;border-color:var(--mist)}
   .rd .lft{position:sticky;top:78px}
   .rd .spread img,.rd .spread .ph{width:min(50%, calc((100vh - 290px) * 900 / 1340))}
   .rd .spread.one img,.rd .spread.one .ph{width:min(62%, calc((100vh - 290px) * 900 / 1340))}
-  .rd .text{margin-top:6px;font-size:22px;max-height:calc(100vh - 290px);overflow-y:auto}
+  .rd .text{margin-top:6px;font-size:22px;max-height:calc(100vh - 410px);overflow-y:auto}
 }
+
+/* 🎙️ 跟讀 */
+.rechint{background:var(--mistL);color:var(--mistD);border-radius:16px;padding:8px 14px;font-size:16px;font-weight:800;margin:12px 0 0}
+.rd .rechint{margin-top:6px}
+.sent.sel{background:var(--mistL);box-shadow:0 0 0 2px var(--mistL)}
+.sent.hl.sel{background:var(--hl)}
+.sent.rec::after{content:'🎙️';font-size:.6em;vertical-align:super;margin-left:2px}
+.recrow{margin-bottom:8px!important;background:var(--mistL);border-radius:16px;padding:6px}
+.recrow .rs{font-size:13px;font-weight:900;color:var(--mistD);white-space:nowrap;padding:0 4px}
+.recrow .rb{flex:1;border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 6px;font-weight:900;font-size:16px;white-space:nowrap}
+.recrow .rb.mic{background:var(--orange);border-color:var(--orange);color:#fff}
+.recrow .rb.mic.on{background:var(--bad);border-color:var(--bad);animation:pulse 1s infinite}
+.recrow .rb[disabled]{opacity:.4}
+.recrow .rb.x{flex:none;width:40px;padding:8px 0}
+@keyframes pulse{50%{opacity:.6}}
+@media(max-width:560px){.recrow .rs{display:none}.recrow .rb{font-size:14.5px;padding:8px 2px}}
