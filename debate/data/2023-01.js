@@ -11,7 +11,7 @@ window.DEBATE_SET = {
    "lex": "Lexile 520L",
    "edition": "🇺🇸 美國版",
    "photo": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/James_Webb_Space_Telescope_Mirror37.jpg/960px-James_Webb_Space_Telescope_Mirror37.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/James_Webb_Space_Telescope_Mirror37.jpg/960px-James_Webb_Space_Telescope_Mirror37.jpg",
     "by": "NASA/MSFC/David Higginbotham/Emmett Given",
     "lic": "Public domain",
     "page": "https://commons.wikimedia.org/wiki/File:James_Webb_Space_Telescope_Mirror37.jpg"
