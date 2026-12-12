@@ -65,6 +65,10 @@
   }
   function dec(buf, key) { var a = new Uint8Array(buf); return crypto.subtle.decrypt({ name: 'AES-GCM', iv: a.slice(0, 12) }, key || KEY, a.slice(12)); }
   function getEnc(url, onProg) { return fetchBuf('enc/' + url, onProg).then(function (b) { return dec(b); }); }
+  function isArt() { return BOOK && BOOK.plain; }
+  function asset(url, onProg) {   // 主題文章不加密，直接讀；Tuttle 書要解密
+    return isArt() ? fetchBuf('articles/' + BID + '/' + url, onProg) : getEnc(BID + '/' + url, onProg);
+  }
   function getJSON(url) { return getEnc(url).then(function (b) { return JSON.parse(new TextDecoder().decode(b)); }); }
 
   function savedKey() {
@@ -106,7 +110,7 @@
     SND = {};
     if (!BOOK.snd) return;
     var my = BID;
-    getJSON(BID + '/' + BOOK.snd).then(function (m) {
+    asset(BOOK.snd).then(function (b) { return JSON.parse(new TextDecoder().decode(b)); }).then(function (m) {
       if (BID !== my) return;
       Object.keys(m).forEach(function (t) {
         var b = atob(m[t]), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i);
@@ -123,9 +127,9 @@
   window.addEventListener('hashchange', route);
   function route() {
     stopAudio(); closePop(); if (typeof stopRec === 'function') stopRec(true); SEL = -1;
-    if (!KEY) return renderLock();
-    var m = location.hash.match(/^#\/(b\d\d)(?:\/(d\d|discuss))?/);
+    var m = location.hash.match(/^#\/([ab]\d\d)(?:\/(d\d|discuss))?/);
     if (!m) return renderLibrary();
+    if (m[1][0] === 'b' && !KEY) return renderLibrary();
     openBook(m[1]).then(function () {
       if (!BOOK) return;
       if (m[2] === 'discuss') return renderDiscuss();
@@ -142,14 +146,15 @@
     $('#rate').classList.toggle('hide', !showRate);
     showStars();
   }
-  function renderLock() {
-    header('📚 Tuttle Twins 英文讀本', '原版有聲書 · 生字 · 測驗 · 思辨', ['← 城堡', '../'], false);
-    navbar.classList.add('hide');
-    app.innerHTML = '<div class="lock"><div style="font-size:54px">🔐</div><h1>Tuttle Twins 英文讀本</h1>' +
-      '<p>請輸入密碼。這台裝置輸入一次就會記住，之後不用再打。</p>' +
-      '<form id="lf"><input id="pw" type="password" autocomplete="current-password" placeholder="密碼" aria-label="密碼">' +
-      '<button class="btn" type="submit">解鎖 🔓</button></form><div class="err" id="err"></div></div>';
-    $('#lf').addEventListener('submit', function (e) {
+  function lockFormHTML() {
+    return '<div class="lockcard"><div class="lk-ico">🔐</div><div class="lk-body"><b>Tuttle Twins 書架需要密碼</b>' +
+      '<div class="muted" style="font-size:15px">這台裝置輸入一次就會記住，之後不用再打。</div>' +
+      '<form id="lf" class="lk-form"><input id="pw" type="password" autocomplete="current-password" placeholder="密碼" aria-label="密碼">' +
+      '<button class="btn" type="submit">解鎖 🔓</button></form><div class="err" id="err"></div></div></div>';
+  }
+  function bindLockForm() {
+    var f = $('#lf'); if (!f) return;
+    f.addEventListener('submit', function (e) {
       e.preventDefault();
       var pw = $('#pw').value; if (!pw) return;
       $('#err').textContent = '解鎖中…';
@@ -161,42 +166,61 @@
       }).then(function () { toast('🔓 解鎖成功！'); route(); })
         .catch(function () { $('#err').textContent = '密碼不對，再試一次'; $('#pw').select(); });
     });
-    setTimeout(function () { var p = $('#pw'); if (p) p.focus(); }, 60);
   }
+  function renderLock() { renderLibrary(); }
 
   /* ---------- library ---------- */
   function loadLib() { return LIB ? Promise.resolve(LIB) : getJSON('lib.bin').then(function (l) { LIB = l; return l; }); }
+  function progText(id, total) {
+    var r = recOf(id), n = 0; for (var k in r.done) if (r.done[k]) n++;
+    return { r: r, n: n };
+  }
   function renderLibrary() {
     document.body.classList.remove('reading');
-    header('📚 Tuttle Twins 英文讀本', '原版有聲書 · 生字 · 測驗 · 思辨', ['← 城堡', '../'], false);
+    header('📚 英文讀本', 'Tuttle Twins · 主題文章', ['← 城堡', '../'], false);
     navbar.classList.add('hide');
     BOOK = null; BID = null;
+    app.innerHTML = '<div class="hero"><h2>📚 Tuttle Twins 書架</h2><p>一本書分 4 天讀：先學生字，再聽原版有聲書讀故事，最後做測驗。每天完成 +' + PER + '⭐，整本讀完寫好思辨題再 +' + BONUS + '⭐！</p></div>' +
+      '<div id="tshelf"></div>' +
+      '<div class="hero"><h2>🌍 主題文章</h2><p>一篇一次讀完：生字、讀＋聽、跟讀、測驗，完成 +' + PER + '⭐。</p></div><div class="shelf" id="ashelf"></div>' +
+      '<div class="foot">Tuttle Twins 的故事與插圖來自 Connor Boyack《The Tuttle Twins》系列，只供家裡自己學習使用。<br>' +
+      (KEY ? '<button class="linkbtn" id="lockdev">🔒 鎖上這台裝置（之後要重新輸入密碼）</button>' : '') + '</div>';
+    // 主題文章（不用密碼）
+    loadArts().then(function (arts) {
+      var h = '';
+      arts.forEach(function (a) {
+        var p = progText(a.id);
+        h += '<a class="bk" href="#/' + a.id + '" style="--c:' + a.color + '"><div class="cv"><img alt="" src="articles/' + a.cover + '"><span class="no">🌍 ' + a.no + '</span></div>' +
+          '<div class="info"><div class="t">' + esc(a.title) + '</div><div class="z">' + esc(a.zh) + '</div><div class="pr">' + (p.r.done[1] ? '✅ 已完成' : '開始讀 →') + '</div></div></a>';
+      });
+      $('#ashelf').innerHTML = h || '<p class="muted">即將推出</p>';
+    }).catch(function () { $('#ashelf').innerHTML = '<p class="muted">文章載入失敗，請檢查網路</p>'; });
+    var ld = $('#lockdev');
+    if (ld) ld.addEventListener('click', function (e) {
+      var b = e.currentTarget;
+      if (!b._sure) { b._sure = true; b.textContent = '確定要鎖上嗎？再按一次'; return; }
+      try { localStorage.removeItem(KEYSTORE); } catch (x) {}
+      KEY = null; LIB = null; route();
+    });
+    if (!KEY) { $('#tshelf').innerHTML = lockFormHTML(); bindLockForm(); return; }
     loadLib().then(function (lib) {
-      var h = '<div class="hero"><h2>我的書架</h2><p>一本書分 4 天讀：先學生字，再聽原版有聲書讀故事，最後做測驗。每天完成 +' + PER + '⭐，整本讀完寫好思辨題再 +' + BONUS + '⭐！</p></div><div class="shelf">';
+      var h = '<div class="shelf">';
       lib.forEach(function (b) {
-        var r = recOf(b.id), n = 0; for (var k in r.done) if (r.done[k]) n++;
+        var p = progText(b.id), r = p.r, n = p.n;
         var pr = !b.ready ? '即將推出' : (r.bonus ? '🏆 整本完成！' : (n ? '已完成 ' + n + ' / 4 天' : '開始讀 →'));
         h += '<a class="bk' + (b.ready ? '' : ' soon') + '" ' + (b.ready ? 'href="#/' + b.id + '"' : '') + ' style="--c:' + b.color + '">' +
           '<div class="cv" data-cover="' + (b.ready ? b.id + ':' + b.v : '') + '"><span class="no">Book ' + b.no + '</span><span class="big">' + b.no + '</span></div>' +
           '<div class="info"><div class="t">' + esc(b.title.replace('The Tuttle Twins ', '')) + '</div><div class="z">' + esc(b.zh) + '</div><div class="pr">' + pr + '</div></div></a>';
       });
-      h += '</div><div class="foot">故事與插圖來自 Connor Boyack《The Tuttle Twins》系列，只供家裡自己學習使用。<br>' +
-        '<button class="linkbtn" id="lockdev">🔒 鎖上這台裝置（之後要重新輸入密碼）</button></div>';
-      app.innerHTML = h;
+      $('#tshelf').innerHTML = h + '</div>';
       app.querySelectorAll('[data-cover]').forEach(function (el) {
         var v = el.getAttribute('data-cover'); if (!v) return;
         var bid = v.split(':')[0];
         coverURL(bid).then(function (u) { if (u) el.innerHTML = '<img alt="" src="' + u + '"><span class="no">Book ' + bid.slice(1).replace(/^0/, '') + '</span>'; });
       });
-      $('#lockdev').addEventListener('click', function (e) {
-        var b = e.currentTarget;
-        if (!b._sure) { b._sure = true; b.textContent = '確定要鎖上嗎？再按一次'; return; }
-        try { localStorage.removeItem(KEYSTORE); } catch (x) {}
-        KEY = null; LIB = null; route();
-      });
     }).catch(function () { lockAgain(); });
   }
-  function lockAgain() { try { localStorage.removeItem(KEYSTORE); } catch (x) {} KEY = null; LIB = null; toast('需要重新輸入密碼'); renderLock(); }
+  function lockAgain() { try { localStorage.removeItem(KEYSTORE); } catch (x) {} KEY = null; LIB = null; toast('需要重新輸入密碼'); renderLibrary(); }
   var covers = {};
   function coverURL(bid) {
     if (covers[bid]) return Promise.resolve(covers[bid]);
@@ -209,10 +233,19 @@
   function openBook(bid) {
     if (BID === bid && BOOK) return Promise.resolve();
     loading('📖 打開書本中…');
+    if (bid[0] === 'a') return loadArts().then(function (arts) {
+      var meta = arts.filter(function (b) { return b.id === bid; })[0];
+      if (!meta) { loading(); go('#/'); return; }
+      return fetch('articles/' + bid + '/article.json?v=' + meta.v).then(function (r) { return r.json(); }).then(function (bk) { setBook(bk, bid); });
+    }).catch(function () { loading(); toast('打不開文章，請檢查網路'); go('#/'); });
     return loadLib().then(function (lib) {
       var meta = lib.filter(function (b) { return b.id === bid; })[0];
       if (!meta || !meta.ready) { loading(); go('#/'); return; }
-      return getJSON(bid + '/book.bin?v=' + meta.v).then(function (bk) {
+      return getJSON(bid + '/book.bin?v=' + meta.v).then(function (bk) { setBook(bk, bid); });
+    }).catch(function () { loading(); lockAgain(); });
+  }
+  function setBook(bk, bid) {
+    (function () {
         BOOK = bk; BID = bid; imgCache = {};
         document.documentElement.style.setProperty('--book', bk.color);
         document.documentElement.style.setProperty('--bookL', mix(bk.color, 0.82));
@@ -221,13 +254,15 @@
         loadSnd();
         prefetchPages();
         setTimeout(function () { if (BID === bid) ensureAudio().catch(function () {}); }, 1500);   // 先把有聲書下載好，按了就能馬上播
-      });
-    }).catch(function () { loading(); lockAgain(); });
+    })();
   }
+  var ARTS = null;
+  function loadArts() { return ARTS ? Promise.resolve(ARTS) : fetch('articles/index.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (a) { ARTS = a; return a; }); }
   function mix(hex, t) { var n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255; var f = function (c, w) { return Math.round(c + (w - c) * t); }; return 'rgb(' + f(r, 251) + ',' + f(g, 246) + ',' + f(b, 238) + ')'; }
   function pageImg(n) {
     var p = BOOK.pageData[n]; if (!p) return Promise.resolve(null);
     if (imgCache[n]) return imgCache[n];
+    if (isArt()) return (imgCache[n] = Promise.resolve('articles/' + BID + '/' + p.img));
     return (imgCache[n] = getEnc(BID + '/' + p.img).then(function (buf) { return URL.createObjectURL(new Blob([buf], { type: 'image/webp' })); }).catch(function () { delete imgCache[n]; return null; }));
   }
   function prefetchPages() {   // 背景把整本書頁下載好（之後沒網路也能讀）
@@ -238,7 +273,7 @@
     if (audio) return Promise.resolve(audio);
     if (ensureAudio._p) return ensureAudio._p;
     loading('🎧 下載有聲書中… 0%');
-    return (ensureAudio._p = getEnc(BID + '/' + BOOK.audio, function (f) { loading('🎧 下載有聲書中… ' + Math.round(f * 100) + '%'); }).then(function (buf) {
+    return (ensureAudio._p = asset(BOOK.audio, function (f) { loading('🎧 下載有聲書中… ' + Math.round(f * 100) + '%'); }).then(function (buf) {
       audioUrl = URL.createObjectURL(new Blob([buf], { type: 'audio/mpeg' }));
       audio = new Audio(audioUrl); audio.preload = 'auto';
       audio.playbackRate = rate();
@@ -277,11 +312,12 @@
   }
   function renderDay() {
     var d = day(), s = DS(BID, DAY);
-    header('Book ' + BOOK.no + ' · Day ' + (DAY + 1) + '：' + d.title, BOOK.title + ' · 第 ' + d.from + '–' + d.to + ' 頁', ['← 書架', '#/'], true);
+    if (isArt()) header('🌍 ' + BOOK.title, BOOK.zh + ' · 主題文章', ['← 書架', '#/'], true);
+    else header('Book ' + BOOK.no + ' · Day ' + (DAY + 1) + '：' + d.title, BOOK.title + ' · 第 ' + d.from + '–' + d.to + ' 頁', ['← 書架', '#/'], true);
     var done = [s.words, s.read && recN() >= NEED_REC, quizDone(), !!recOf(BID).done[DAY + 1]];
     var steps = '<div class="steps">' + STEPS.map(function (t, i) { return '<button class="step' + (s.step === i ? ' on' : '') + (done[i] ? ' dn' : '') + '" data-step="' + i + '">' + t + (done[i] && s.step !== i ? ' ✓' : '') + '</button>'; }).join('') + '</div>';
     var pct = done.filter(Boolean).length * 25;
-    app.innerHTML = tabsHTML(DAY) + steps + '<div class="bar"><i style="width:' + pct + '%"></i></div><div id="body"></div>';
+    app.innerHTML = (isArt() ? '' : tabsHTML(DAY)) + steps + '<div class="bar"><i style="width:' + pct + '%"></i></div><div id="body"></div>';
     bindTabs();
     app.querySelectorAll('[data-step]').forEach(function (b) { b.addEventListener('click', function () { setStep(+b.getAttribute('data-step')); }); });
     navbar.classList.add('hide');
@@ -310,7 +346,7 @@
       h += '<div class="wc"><div class="wh"><button class="say" data-say="' + esc(w.w) + '" aria-label="唸 ' + esc(w.w) + '">🔊</button><span class="w">' + esc(w.w) + '</span><span class="pos">' + esc(w.pos) + '</span></div>' +
         '<div class="zh">' + esc(w.zh) + '</div>' +
         '<div class="ex">' + esc(w.ex) + ' <button class="say sm" data-say="' + esc(w.ex) + '" aria-label="唸例句">🔊</button></div><div class="exzh">' + esc(w.exzh) + '</div>' +
-        (hit ? '<div class="inbook">📖 書中第 ' + hit.n + ' 頁：' + markWord(esc(hit.en), w) + '<br><button class="mini" data-hear="' + hit.n + ':' + hit.i + '">▶ 聽原版朗讀</button></div>' : '') + '</div>';
+        (hit ? '<div class="inbook">📖 ' + (isArt() ? '文章第 ' + hit.n + ' 段：' : '書中第 ' + hit.n + ' 頁：') + markWord(esc(hit.en), w) + '<br><button class="mini" data-hear="' + hit.n + ':' + hit.i + '">▶ 聽原版朗讀</button></div>' : '') + '</div>';
     });
     h += '</div>' + nextBtn('下一步：讀＋聽 →', 1);
     $('#body').innerHTML = h;
@@ -327,6 +363,7 @@
   var mode = null, stopAt = null, curSent = -1;
   function spreads() {
     var d = day(), out = [];
+    if (isArt()) { for (var k = d.from; k <= d.to; k++) out.push([k]); return out; }
     for (var n = d.from; n <= d.to; n += 2) out.push(n + 1 <= d.to ? [n, n + 1] : [n]);
     return out;
   }
@@ -335,13 +372,15 @@
     if (s.spread >= sp.length) s.spread = 0;
     SENTS = daySents();
     var pg = sp[s.spread];
-    var h = '<div class="rd"><div class="lft"><div class="spread' + (pg.length === 1 ? ' one' : '') + '" id="spr">' + pg.map(function (n) { return '<div class="ph" data-n="' + n + '"></div>'; }).join('') + '</div>' +
-      '<div class="pgno">第 ' + pg.join('–') + ' 頁　·　' + (s.spread + 1) + ' / ' + sp.length + '</div></div><div class="rgt"><div class="rechint" id="rechint">' + recHint() + '</div><div class="text" id="txt">';
+    var art = isArt();
+    var h = '<div class="rd"><div class="lft"><div class="spread' + (art ? ' photo' : (pg.length === 1 ? ' one' : '')) + '" id="spr">' + pg.map(function (n) { return '<div class="ph" data-n="' + n + '"></div>'; }).join('') + '</div>' +
+      (art ? '<div class="credit">' + esc(BOOK.pageData[pg[0]].credit) + '</div><div class="pgno">第 ' + (s.spread + 1) + ' / ' + sp.length + ' 段</div></div>'
+           : '<div class="pgno">第 ' + pg.join('–') + ' 頁　·　' + (s.spread + 1) + ' / ' + sp.length + '</div></div>') + '<div class="rgt"><div class="rechint" id="rechint">' + recHint() + '</div><div class="text" id="txt">';
     var any = false;
     pg.forEach(function (n) {
       var p = BOOK.pageData[n]; if (!p || !p.s.length) return;
       any = true;
-      h += '<span class="pl">p.' + n + '</span>';
+      h += art ? '<h4 class="ph4">' + esc(p.h) + ' <small>' + esc(p.hz) + '</small></h4>' : '<span class="pl">p.' + n + '</span>';
       var lastPi = -1, open = false;
       p.s.forEach(function (st, i) {
         if (st.pi !== lastPi) { if (open) h += '</p>'; h += '<p>'; open = true; lastPi = st.pi; }
@@ -352,7 +391,7 @@
     });
     if (!any) h += '<p class="illu">（' + (pg.length === 1 ? '這頁' : '這兩頁') + '是插圖，看看圖裡發生了什麼事 👀）</p>';
     h += '</div>';
-    if (s.spread === sp.length - 1) h += '<div class="card" style="text-align:center">🎉 今天的故事讀完了！' + nextBtn('下一步：測驗 →', 2).replace('class="next"', 'class="next" style="justify-content:center"') + '</div>';
+    if (s.spread === sp.length - 1) h += '<div class="card" style="text-align:center">' + (art ? '🎉 整篇讀完了！' : '🎉 今天的故事讀完了！') + nextBtn('下一步：測驗 →', 2).replace('class="next"', 'class="next" style="justify-content:center"') + '</div>';
     h += '</div></div>';
     $('#body').innerHTML = h;
     if (s.spread === sp.length - 1 && !s.read) { s.read = true; persist(); }
@@ -446,7 +485,7 @@
     var t = audio.currentTime;
     if (stopAt != null && t >= stopAt) {
       audio.pause(); stopAt = null;
-      if (mode === 'cont') { var s = DS(BID, DAY); s.read = true; persist(); toast('🎉 今天的故事聽完了！可以去做測驗'); mode = null; curSent = -1; renderRead(); }
+      if (mode === 'cont') { var s = DS(BID, DAY); s.read = true; persist(); toast(isArt() ? '🎉 整篇聽完了！可以去做測驗' : '🎉 今天的故事聽完了！可以去做測驗'); mode = null; curSent = -1; renderRead(); }
       else { clearHL(); }
       return;
     }
@@ -657,32 +696,56 @@
   /* ---------- ④ done ---------- */
   function renderDone() {
     var s = DS(BID, DAY), r = recOf(BID), got = !!r.done[DAY + 1], qd = quizDone();
-    var h = '<div class="card done"><div class="big">' + (got ? '🌟' : '📘') + '</div><h3>Day ' + (DAY + 1) + '：' + esc(day().zh) + '</h3><ul class="chk">' +
-      '<li>' + (s.words ? '✅' : '⬜') + ' ① 認識 5 個生字</li><li>' + (s.read ? '✅' : '⬜') + ' ② 讀完今天的故事</li><li>' + (recN() >= NEED_REC ? '✅' : '⬜') + ' 🎙️ 跟讀 ' + NEED_REC + ' 句（目前 ' + Math.min(recN(), NEED_REC) + ' / ' + NEED_REC + '）</li><li>' + (qd ? '✅' : '⬜') + ' ③ 測驗完成</li></ul>';
+    var h = '<div class="card done"><div class="big">' + (got ? '🌟' : '📘') + '</div><h3>' + (isArt() ? esc(BOOK.zh) : 'Day ' + (DAY + 1) + '：' + esc(day().zh)) + '</h3><ul class="chk">' +
+      '<li>' + (s.words ? '✅' : '⬜') + ' ① 認識 ' + day().words.length + ' 個生字</li><li>' + (s.read ? '✅' : '⬜') + (isArt() ? ' ② 讀完整篇文章' : ' ② 讀完今天的故事') + '</li><li>' + (recN() >= NEED_REC ? '✅' : '⬜') + ' 🎙️ 跟讀 ' + NEED_REC + ' 句（目前 ' + Math.min(recN(), NEED_REC) + ' / ' + NEED_REC + '）</li><li>' + (qd ? '✅' : '⬜') + ' ③ 測驗完成</li></ul>';
     if (got) h += '<p>已經領過 +' + PER + '⭐ 了，好棒！</p>';
     else if (s.read && qd && recN() >= NEED_REC) h += '<button class="btn or" id="claim">領取 +' + PER + '⭐</button>';
     else h += '<p class="muted">還有步驟沒完成，回到上面打勾還沒完成的地方喔！</p>';
     h += '</div><div class="next">';
-    if (DAY < BOOK.days.length - 1) h += '<button class="btn ghost" data-nd="' + (DAY + 2) + '">去 Day ' + (DAY + 2) + ' →</button>';
+    if (isArt()) h += '<a class="btn ghost" href="#/" style="text-decoration:none">回書架 →</a>';
+    else if (DAY < BOOK.days.length - 1) h += '<button class="btn ghost" data-nd="' + (DAY + 2) + '">去 Day ' + (DAY + 2) + ' →</button>';
     else h += '<button class="btn ghost" data-disc>去思辨題 →</button>';
     h += '</div>';
+    if (isArt() && BOOK.discuss && BOOK.discuss[0]) h += artDiscussHTML();
     $('#body').innerHTML = h;
+    if (isArt()) bindArtDiscuss();
     var c = $('#claim'); if (c) c.addEventListener('click', claimDay);
     var nd = $('[data-nd]'); if (nd) nd.addEventListener('click', function () { go('#/' + BID + '/d' + nd.getAttribute('data-nd')); });
     var dc = $('[data-disc]'); if (dc) dc.addEventListener('click', function () { go('#/' + BID + '/discuss'); });
+  }
+  function artDiscussHTML() {
+    var q = BOOK.discuss[0], b = BS(BID);
+    return '<div class="q"><div class="muted" style="font-size:15px;font-weight:800">💬 加分練習：想一想（不寫也能領星星）</div>' +
+      '<div class="qt">' + esc(q.q) + ' <button class="say sm" data-say="' + esc(q.q) + '">🔊</button></div>' +
+      '<div class="muted" style="font-size:18px;margin-bottom:6px">' + esc(q.qzh) + '</div>' +
+      '<div class="view a"><b>💛 一種看法</b>' + esc(q.book) + '</div><div class="view b"><b>🌏 另一種看法</b>' + esc(q.other) + '</div>' +
+      '<div class="view c"><b>🤔 想一想</b>' + esc(q.think) + '</div>' +
+      '<div class="chips">' + q.starters.map(function (t, k) { return '<button class="chip" data-stk="' + k + '">' + esc(t.trim()) + '…</button>'; }).join('') + '</div>' +
+      '<textarea id="artA" placeholder="Write in English…" autocapitalize="sentences">' + esc(b.disc.a[0] || '') + '</textarea><div class="wcnt" id="artW"></div></div>';
+  }
+  function bindArtDiscuss() {
+    var t = $('#artA'); if (!t) return;
+    var b = BS(BID), q = BOOK.discuss[0];
+    function upd() { var n = wc(t.value); $('#artW').textContent = n ? n + ' 個英文字 · 已自動存好 ✅' : '寫 1–2 句英文，會自動存在這台裝置'; }
+    t.addEventListener('input', function () { b.disc.a[0] = t.value; persist(); upd(); });
+    app.querySelectorAll('[data-stk]').forEach(function (c) {
+      c.addEventListener('click', function () { var add = q.starters[+c.getAttribute('data-stk')]; t.value = (t.value && !/\s$/.test(t.value) ? t.value + ' ' : t.value) + add; b.disc.a[0] = t.value; persist(); upd(); t.focus(); });
+    });
+    app.querySelectorAll('#body [data-say]').forEach(function (x) { x.addEventListener('click', function () { say(x.getAttribute('data-say'), 0.85); }); });
+    upd();
   }
   function claimDay() {
     var s = bank(); if (s === null) { toast('這個瀏覽器存不了星星（可能是無痕模式）'); return; }
     var r = rec(s, BID); if (r.done[DAY + 1]) return;
     r.done[DAY + 1] = true; s.stars = (s.stars || 0) + PER;
-    var msg = '🌟 Day ' + (DAY + 1) + ' 完成！+' + PER + '⭐';
+    var msg = isArt() ? '🌟 文章完成！+' + PER + '⭐' : '🌟 Day ' + (DAY + 1) + ' 完成！+' + PER + '⭐';
     msg += maybeBonus(s, r);
     if (!lsSet(BANK, s)) { toast('存不進去，請關掉無痕模式'); return; }
     if (window.confetti) try { confetti(); } catch (e) {}
     toast(msg); renderDay();
   }
   function maybeBonus(s, r) {
-    if (r.bonus || !BS(BID).disc.done) return '';
+    if (isArt() || r.bonus || !BS(BID).disc.done) return '';
     for (var i = 1; i <= BOOK.days.length; i++) if (!r.done[i]) return '';
     r.bonus = true; s.stars += BONUS; return '　🏆 整本完成，再加 +' + BONUS + '⭐！';
   }

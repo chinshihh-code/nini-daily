@@ -193,3 +193,19 @@ textarea:focus{outline:none;border-color:var(--mist)}
 @media(max-width:560px){.recrow .rs{display:none}.recrow .rb{font-size:14.5px;padding:8px 2px}}
 
 .recrow .rb.blink{background:var(--ok);border-color:var(--ok);color:#fff;animation:pulse 1s infinite}
+
+/* 主題文章 */
+.lockcard{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px 18px;margin:12px 0}
+.lockcard .lk-ico{font-size:40px;line-height:1}
+.lockcard .lk-body{flex:1}
+.lk-form{display:flex;gap:8px;margin-top:10px}
+.lk-form input{flex:1;min-width:0;font:800 20px "Nunito",sans-serif;padding:10px 14px;border:3px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);letter-spacing:2px}
+.lk-form input:focus{outline:none;border-color:var(--mist)}
+.lockcard .err{min-height:0;margin-top:6px}
+.bk .cv img{object-position:center}
+.spread.photo img,.spread.photo .ph{width:100%;max-width:820px;aspect-ratio:4/3;object-fit:cover;border-radius:18px;cursor:zoom-in}
+.credit{text-align:center;color:var(--sub);font-size:13px;margin-top:6px;line-height:1.4}
+.ph4{margin:2px 0 8px;font-size:22px;font-weight:900;color:var(--mistD)}
+.ph4 small{font-size:15px;color:var(--sub);font-weight:800}
+@media(min-width:1000px) and (orientation:landscape){.rd .spread.photo img,.rd .spread.photo .ph{width:100%;max-height:calc(100vh - 330px)}}
+.zoom.one img{max-width:96vw;max-height:92vh}
