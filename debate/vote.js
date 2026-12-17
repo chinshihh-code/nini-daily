@@ -3,8 +3,8 @@
    用法：每組辯論頁 </body> 前加上 <script src="../vote.js"></script> */
 (function () {
   var KEY = 'bigDebateVotes';
-  var C = { ink: '#4A4642', sub: '#78716A', line: '#DDD6CD', card: '#F7F5F1', bg2: '#F1EEE9',
-            yes: '#74866F', yesL: '#E3E7DF', no: '#B08A84', noL: '#EFE3E0', mist: '#61727F', mistL: '#E2E7EB' };
+  var C = { ink: '#554237', sub: '#8a6a58', line: '#ddd7cd', card: '#fbf2ed', bg2: '#f8e9e2',
+            yes: '#957360', yesL: '#f5e0d6', no: '#a87e78', noL: '#f6e3d9', mist: '#92604e', mistL: '#f6e1d7' };
 
   function load() { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } }
   function save(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); return true; } catch (e) { return false; } }
@@ -23,7 +23,7 @@
     '#bd-box .bd-pick button{flex:1;border:2px solid ' + C.line + ';background:' + C.card + ';color:' + C.ink + ';border-radius:1rem;padding:.6rem;font-weight:800;font-size:.85rem;cursor:pointer}' +
     '#bd-box .bd-pick button.on.y{background:' + C.yes + ';border-color:' + C.yes + ';color:#fff}#bd-box .bd-pick button.on.n{background:' + C.no + ';border-color:' + C.no + ';color:#fff}' +
     '#bd-box .bd-starts{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.4rem}' +
-    '#bd-box .bd-starts button{border:1px solid #CBD4DB;background:' + C.mistL + ';color:' + C.mist + ';border-radius:99px;padding:.2rem .6rem;font-size:.72rem;font-weight:700;cursor:pointer}' +
+    '#bd-box .bd-starts button{border:1px solid #e0cdc6;background:' + C.mistL + ';color:' + C.mist + ';border-radius:99px;padding:.2rem .6rem;font-size:.72rem;font-weight:700;cursor:pointer}' +
     '#bd-box textarea{width:100%;min-height:4.2rem;border:2px solid ' + C.line + ';border-radius:.9rem;padding:.55rem .7rem;font:inherit;font-size:.85rem;background:#fff;color:' + C.ink + ';resize:vertical}' +
     '#bd-box .bd-act{display:flex;gap:.5rem;align-items:center;margin-top:.5rem;flex-wrap:wrap}' +
     '#bd-box .bd-act button{border:0;border-radius:.8rem;padding:.5rem .9rem;font-weight:800;font-size:.8rem;cursor:pointer}' +

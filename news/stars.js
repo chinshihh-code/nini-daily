@@ -25,14 +25,14 @@
   }
   function count(r) { var c = 0; for (var i = 1; i <= N; i++) if (r.done[i]) c++; return c; }
 
-  var css = '#kwn-fab{position:fixed;left:18px;bottom:18px;z-index:99999;background:#FFC857;color:#1F2A44;border:0;border-radius:999px;padding:14px 20px;font:800 18px/1 "Nunito","Noto Sans TC",system-ui,sans-serif;box-shadow:0 6px 18px rgba(31,42,68,.25);cursor:pointer}' +
-    '#kwn-panel{position:fixed;left:18px;bottom:82px;z-index:99999;width:min(360px,calc(100vw - 36px));background:#FFF8EC;color:#1F2A44;border:3px solid #FFC857;border-radius:22px;padding:18px;font:16px/1.5 "Nunito","Noto Sans TC",system-ui,sans-serif;box-shadow:0 10px 30px rgba(31,42,68,.25);display:none}' +
-    '#kwn-panel h4{margin:0 0 4px;font-size:20px;font-weight:800}#kwn-panel .kwn-sub{color:#4A5568;font-size:14px;margin-bottom:12px}' +
-    '#kwn-panel .kwn-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:2px solid #F0E3CC;border-radius:14px;padding:10px 12px;margin-bottom:8px}' +
-    '#kwn-panel .kwn-t{font-weight:700;font-size:15px}#kwn-panel button.kwn-b{border:0;border-radius:12px;padding:8px 12px;font:800 15px "Nunito","Noto Sans TC",sans-serif;cursor:pointer;background:#CFE0FF;color:#1B4A9C;white-space:nowrap}' +
-    '#kwn-panel button.kwn-b.on{background:#C6EBD1;color:#1E5B34}#kwn-panel .kwn-bonus{border-radius:14px;padding:10px 12px;margin-top:4px;font-weight:800;background:#EEE;color:#4A5568}#kwn-panel .kwn-bonus.on{background:#FFD36E;color:#1F2A44}' +
-    '#kwn-panel .kwn-bank{margin-top:12px;display:flex;justify-content:space-between;align-items:center;font-weight:800}#kwn-panel a{color:#2563C9;font-weight:800;text-decoration:none}' +
-    '#kwn-toast{position:fixed;left:50%;top:24px;transform:translateX(-50%);z-index:100000;background:#1F2A44;color:#FFF8EC;border-radius:16px;padding:12px 20px;font:800 18px "Nunito","Noto Sans TC",sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25);display:none;text-align:center}';
+  var css = '#kwn-fab{position:fixed;left:18px;bottom:18px;z-index:99999;background:#dbb066;color:#44291f;border:0;border-radius:999px;padding:14px 20px;font:800 18px/1 "Nunito","Noto Sans TC",system-ui,sans-serif;box-shadow:0 6px 18px rgba(68,41,31,.25);cursor:pointer}' +
+    '#kwn-panel{position:fixed;left:18px;bottom:82px;z-index:99999;width:min(360px,calc(100vw - 36px));background:#fbf4f0;color:#44291f;border:3px solid #dbb066;border-radius:22px;padding:18px;font:16px/1.5 "Nunito","Noto Sans TC",system-ui,sans-serif;box-shadow:0 10px 30px rgba(68,41,31,.25);display:none}' +
+    '#kwn-panel h4{margin:0 0 4px;font-size:20px;font-weight:800}#kwn-panel .kwn-sub{color:#744d3e;font-size:14px;margin-bottom:12px}' +
+    '#kwn-panel .kwn-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:2px solid #f5e0d6;border-radius:14px;padding:10px 12px;margin-bottom:8px}' +
+    '#kwn-panel .kwn-t{font-weight:700;font-size:15px}#kwn-panel button.kwn-b{border:0;border-radius:12px;padding:8px 12px;font:800 15px "Nunito","Noto Sans TC",sans-serif;cursor:pointer;background:#f6e2d8;color:#89462e;white-space:nowrap}' +
+    '#kwn-panel button.kwn-b.on{background:#cce5d4;color:#295036}#kwn-panel .kwn-bonus{border-radius:14px;padding:10px 12px;margin-top:4px;font-weight:800;background:#EEE;color:#744d3e}#kwn-panel .kwn-bonus.on{background:#e0ba79;color:#44291f}' +
+    '#kwn-panel .kwn-bank{margin-top:12px;display:flex;justify-content:space-between;align-items:center;font-weight:800}#kwn-panel a{color:#a35336;font-weight:800;text-decoration:none}' +
+    '#kwn-toast{position:fixed;left:50%;top:24px;transform:translateX(-50%);z-index:100000;background:#44291f;color:#fbf4f0;border-radius:16px;padding:12px 20px;font:800 18px "Nunito","Noto Sans TC",sans-serif;box-shadow:0 8px 24px rgba(58,42,36,.25);display:none;text-align:center}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   var fab = document.createElement('button'); fab.id = 'kwn-fab'; fab.type = 'button';

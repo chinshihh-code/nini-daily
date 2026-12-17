@@ -55,15 +55,15 @@
     render();
   }
 
-  var css = '#krs-fab{position:fixed;right:18px;bottom:18px;z-index:45;display:none;background:#2563C9;color:#fff;border:0;border-radius:999px;padding:14px 20px;font:800 18px/1 "Nunito","Noto Sans TC",system-ui,sans-serif;box-shadow:0 6px 18px rgba(31,42,68,.25);cursor:pointer}' +
-    '#krs-panel{position:fixed;right:18px;bottom:82px;z-index:45;width:min(360px,calc(100vw - 36px));max-height:60vh;overflow:auto;background:#F3F7FF;color:#1F2A44;border:3px solid #2563C9;border-radius:22px;padding:16px;font:16px/1.5 "Nunito","Noto Sans TC",system-ui,sans-serif;box-shadow:0 10px 30px rgba(31,42,68,.25);display:none}' +
-    '#krs-panel h4{margin:0 0 4px;font-size:19px;font-weight:800}#krs-panel .krs-sub{color:#4A5568;font-size:13px;margin-bottom:10px}' +
-    '#krs-panel .krs-row{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid #DCE6FA;border-radius:14px;padding:8px 10px;margin-bottom:8px}' +
-    '#krs-panel .krs-t{flex:1;font-weight:700;font-size:15px}#krs-panel .krs-t small{display:block;color:#4A5568;font-weight:600;font-size:12px}' +
+  var css = '#krs-fab{position:fixed;right:18px;bottom:18px;z-index:45;display:none;background:#a35336;color:#fff;border:0;border-radius:999px;padding:14px 20px;font:800 18px/1 "Nunito","Noto Sans TC",system-ui,sans-serif;box-shadow:0 6px 18px rgba(68,41,31,.25);cursor:pointer}' +
+    '#krs-panel{position:fixed;right:18px;bottom:82px;z-index:45;width:min(360px,calc(100vw - 36px));max-height:60vh;overflow:auto;background:#fef7f4;color:#44291f;border:3px solid #a35336;border-radius:22px;padding:16px;font:16px/1.5 "Nunito","Noto Sans TC",system-ui,sans-serif;box-shadow:0 10px 30px rgba(68,41,31,.25);display:none}' +
+    '#krs-panel h4{margin:0 0 4px;font-size:19px;font-weight:800}#krs-panel .krs-sub{color:#744d3e;font-size:13px;margin-bottom:10px}' +
+    '#krs-panel .krs-row{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid #f7e7df;border-radius:14px;padding:8px 10px;margin-bottom:8px}' +
+    '#krs-panel .krs-t{flex:1;font-weight:700;font-size:15px}#krs-panel .krs-t small{display:block;color:#744d3e;font-weight:600;font-size:12px}' +
     '#krs-panel button{border:0;border-radius:10px;padding:8px 10px;font:800 14px "Nunito","Noto Sans TC",sans-serif;cursor:pointer;white-space:nowrap}' +
-    '#krs-panel .krs-p{background:#C6EBD1;color:#1E5B34}#krs-panel .krs-d{background:#2563C9;color:#fff}' +
-    '#krs-panel .krs-x{background:#FDE2E2;color:#B42318}#krs-panel .krs-x.krs-confirm{background:#D92D20;color:#fff}' +
-    '#krs-panel .krs-empty{color:#4A5568;text-align:center;padding:10px 0}';
+    '#krs-panel .krs-p{background:#cce5d4;color:#295036}#krs-panel .krs-d{background:#a35336;color:#fff}' +
+    '#krs-panel .krs-x{background:#f9ece6;color:#9e3d2e}#krs-panel .krs-x.krs-confirm{background:#b14433;color:#fff}' +
+    '#krs-panel .krs-empty{color:#744d3e;text-align:center;padding:10px 0}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   var fab = document.createElement('button'); fab.id = 'krs-fab'; fab.type = 'button'; fab.textContent = '💾 我的錄音';
   var panel = document.createElement('div'); panel.id = 'krs-panel';

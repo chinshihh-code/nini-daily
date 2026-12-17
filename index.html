@@ -3,28 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#FFF5F7">
+    <meta name="theme-color" content="#fef9f6">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="魔法城堡">
     <title>✨ 曼妮的魔法時間城堡 ✨</title>
     <script src="https://cdn.tailwindcss.com"></script>
+<script src="peach-tw.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
     <style>
         body {
             font-family: 'Noto Sans TC', sans-serif;
-            background-color: #FFF5F7;
-            background-image: radial-gradient(#FFD1DC 1px, transparent 1px), radial-gradient(#FFE4E1 1px, #FFF5F7 1px);
+            background-color: #fef9f6;
+            background-image: radial-gradient(#f6e3da 1px, transparent 1px), radial-gradient(#f9ede7 1px, #fef9f6 1px);
             background-size: 40px 40px;
             background-position: 0 0, 20px 20px;
         }
         .tab-active {
-            background: linear-gradient(135deg, #FF6B8B 0%, #FF8E53 100%);
+            background: linear-gradient(135deg, #d9897c 0%, #cf886f 100%);
             color: white;
             transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(255, 107, 139, 0.4);
+            box-shadow: 0 4px 12px rgba(217,137,124,0.4);
         }
         .task-card {
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -39,11 +40,11 @@
 
         /* ===== 手機 / iPad 版面優化 ===== */
         /* 底部導覽列 (手機) */
-        .bnav-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 7px 0 6px; font-size: 11px; font-weight: 800; color: #9CA3AF; position: relative; }
+        .bnav-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 7px 0 6px; font-size: 11px; font-weight: 800; color: #b9a092; position: relative; }
         .bnav-btn .bnav-ico { font-size: 22px; line-height: 1; transition: transform 0.2s; filter: grayscale(0.4); }
-        .bnav-btn.active { color: #EC4899; }
+        .bnav-btn.active { color: #c77658; }
         .bnav-btn.active .bnav-ico { transform: translateY(-2px) scale(1.12); filter: none; }
-        .bnav-btn.active::before { content: ''; position: absolute; top: 0; left: 30%; right: 30%; height: 3px; border-radius: 0 0 4px 4px; background: linear-gradient(90deg, #FF6B8B, #FF8E53); }
+        .bnav-btn.active::before { content: ''; position: absolute; top: 0; left: 30%; right: 30%; height: 3px; border-radius: 0 0 4px 4px; background: linear-gradient(90deg, #d9897c, #cf886f); }
 
         /* 給爸媽的指南：預設收起，點一下展開 */
         #coach-message:not(.coach-flip) { display: none; }
@@ -78,13 +79,13 @@
             #current-day-badge { display: none; }
         }
         .task-done {
-            background-color: #F3F4F6 !important;
-            border-color: #E5E7EB !important;
+            background-color: #fbf2ee !important;
+            border-color: #f6e3da !important;
             opacity: 0.75;
         }
         .task-done .task-title {
             text-decoration: line-through;
-            color: #9CA3AF;
+            color: #b9a092;
         }
         .bounce-anim {
             animation: bounce 0.5s ease;
@@ -103,12 +104,12 @@
             pointer-events: none;
             z-index: 9999;
             animation: coinFloat 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-            filter: drop-shadow(0 4px 8px rgba(245, 158, 11, 0.45));
+            filter: drop-shadow(0 4px 8px rgba(191,137,45,0.45));
         }
         /* ===== 跳繩計時器 ===== */
         #rope-timer {
             position: fixed; inset: 0; z-index: 60;
-            background: #FDF0E1;
+            background: #f9ece5;
             display: flex; flex-direction: column; align-items: center; justify-content: space-between;
             padding: max(20px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
             overflow-y: auto;
@@ -120,20 +121,20 @@
         .rt-ring-wrap > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
         .rt-ring-progress { transition: stroke 0.4s; }
         .rt-jumper { position: absolute; left: 22%; top: 18%; width: 56%; height: 64%; }
-        .rt-time { font-size: clamp(64px, 18vw, 112px); font-weight: 900; line-height: 1; color: #2B2220; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
-        .rt-countdown { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: clamp(90px, 28vw, 150px); font-weight: 900; color: #FF6B3D; background: rgba(253,240,225,0.85); border-radius: 50%; }
+        .rt-time { font-size: clamp(64px, 18vw, 112px); font-weight: 900; line-height: 1; color: #2b2120; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+        .rt-countdown { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: clamp(90px, 28vw, 150px); font-weight: 900; color: #c97b5e; background: rgba(249,236,229,0.85); border-radius: 50%; }
         .rt-countdown.pop { animation: rtPop 0.9s ease-out; }
         @keyframes rtPop { 0% { transform: scale(1.4); opacity: 0; } 25% { transform: scale(1); opacity: 1; } 100% { transform: scale(0.9); opacity: 0.9; } }
         .rt-btn { border-radius: 9999px; font-weight: 900; padding: 14px 22px; font-size: 17px; transition: transform 0.1s, opacity 0.2s; }
         .rt-btn:active { transform: scale(0.96); }
-        .rt-btn-main { background: linear-gradient(135deg, #FF6B8B 0%, #FF8E53 100%); color: #fff; box-shadow: 0 6px 16px rgba(255,107,61,0.35); }
-        .rt-btn-done { background: #4F46E5; color: #fff; box-shadow: 0 6px 16px rgba(79,70,229,0.3); }
-        .rt-btn-ghost { background: #fff; color: #6B5B55; border: 2px solid #EADBC8; }
-        .rt-btn-lap { background: linear-gradient(135deg, #FF4F9A 0%, #FF7AB6 100%); color: #fff; box-shadow: 0 6px 18px rgba(255,79,154,0.4); font-size: 22px; padding: 20px 22px; }
-        .rt-seg { width: 34px; height: 10px; border-radius: 9999px; background: #EADBC8; transition: background 0.3s; }
-        .rt-seg.on { background: #FF4F9A; }
-        #rt-celebrate { position: fixed; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; background: rgba(255, 228, 240, 0.72); backdrop-filter: blur(3px); padding: 24px; }
-        .rt-cele-card { background: #fff; border-radius: 32px; padding: 26px 22px 22px; width: min(92vw, 380px); text-align: center; border: 4px solid #FFC1DA; box-shadow: 0 20px 50px rgba(255, 79, 154, 0.25); animation: rtCelePop 0.55s cubic-bezier(0.18, 1.4, 0.4, 1); }
+        .rt-btn-main { background: linear-gradient(135deg, #d9897c 0%, #cf886f 100%); color: #fff; box-shadow: 0 6px 16px rgba(201,123,94,0.35); }
+        .rt-btn-done { background: #c57051; color: #fff; box-shadow: 0 6px 16px rgba(197,112,81,0.3); }
+        .rt-btn-ghost { background: #fff; color: #755a4b; border: 2px solid #eadec8; }
+        .rt-btn-lap { background: linear-gradient(135deg, #ce866c 0%, #d9a08c 100%); color: #fff; box-shadow: 0 6px 18px rgba(206,134,108,0.4); font-size: 22px; padding: 20px 22px; }
+        .rt-seg { width: 34px; height: 10px; border-radius: 9999px; background: #eadec8; transition: background 0.3s; }
+        .rt-seg.on { background: #ce866c; }
+        #rt-celebrate { position: fixed; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; background: rgba(250,239,233,0.72); backdrop-filter: blur(3px); padding: 24px; }
+        .rt-cele-card { background: #fff; border-radius: 32px; padding: 26px 22px 22px; width: min(92vw, 380px); text-align: center; border: 4px solid #f5e0d6; box-shadow: 0 20px 50px rgba(206,134,108,0.25); animation: rtCelePop 0.55s cubic-bezier(0.18, 1.4, 0.4, 1); }
         @keyframes rtCelePop { 0% { transform: scale(0.4) rotate(-6deg); opacity: 0; } 100% { transform: scale(1) rotate(0); opacity: 1; } }
         .rt-cele-emoji { font-size: 64px; line-height: 1; margin-bottom: 6px; animation: rtWiggle 0.9s ease-in-out infinite; display: inline-block; }
         @keyframes rtWiggle { 0%, 100% { transform: rotate(-8deg) scale(1); } 50% { transform: rotate(8deg) scale(1.12); } }
@@ -142,14 +143,14 @@
         .rt-cele-stars span.on { filter: none; }
         .rt-cele-stars span.new { animation: rtStarIn 0.8s cubic-bezier(0.18, 1.6, 0.4, 1) 0.25s both; filter: none; }
         @keyframes rtStarIn { 0% { transform: scale(0) rotate(-180deg); } 100% { transform: scale(1) rotate(0); } }
-        .rt-tip { background: #fff; border: 2px dashed #FFC1DA; border-radius: 18px; padding: 10px 14px; font-size: 13px; font-weight: 700; color: #6B5B55; text-align: left; line-height: 1.6; }
-        .rt-btn-warn { background: #FFE4E6; color: #E11D48; border: 2px solid #FECDD3; }
+        .rt-tip { background: #fff; border: 2px dashed #f5e0d6; border-radius: 18px; padding: 10px 14px; font-size: 13px; font-weight: 700; color: #755a4b; text-align: left; line-height: 1.6; }
+        .rt-btn-warn { background: #faefe9; color: #b54635; border: 2px solid #f5e0d6; }
 
         /* Custom Scrollbar */
         ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #FFF5F7; }
-        ::-webkit-scrollbar-thumb { background: #FFB6C1; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #FF6B8B; }
+        ::-webkit-scrollbar-track { background: #fef9f6; }
+        ::-webkit-scrollbar-thumb { background: #efccc6; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #d9897c; }
     </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -852,57 +853,57 @@
     <div id="rope-timer" class="hidden" role="dialog" aria-modal="true" aria-label="跳繩計時器">
         <div class="w-full max-w-md flex items-center justify-between">
             <button onclick="ropeTimerClose()" id="rt-close-btn" class="rt-btn rt-btn-ghost !px-4 !py-2 !text-sm">✕ 關閉</button>
-            <div id="rt-date" class="text-sm font-bold text-[#8A7468]"></div>
+            <div id="rt-date" class="text-sm font-bold text-[#905f4e]"></div>
         </div>
 
         <div class="text-center mt-2">
-            <h2 id="rt-title" class="text-3xl md:text-4xl font-black text-[#2B2220]">跳繩第 1 組</h2>
-            <p id="rt-sub" class="text-sm font-bold text-[#8A7468] mt-1">目標 200 下</p>
+            <h2 id="rt-title" class="text-3xl md:text-4xl font-black text-[#2b2120]">跳繩第 1 組</h2>
+            <p id="rt-sub" class="text-sm font-bold text-[#905f4e] mt-1">目標 200 下</p>
         </div>
 
         <div class="rt-ring-wrap my-3">
             <svg viewBox="0 0 260 260">
-                <circle cx="130" cy="130" r="122" fill="none" stroke="#A39587" stroke-width="3" />
-                <circle cx="130" cy="130" r="112" fill="none" stroke="#A39587" stroke-width="3" />
-                <circle id="rt-ring" class="rt-ring-progress" cx="130" cy="130" r="117" fill="none" stroke="#FF4F9A" stroke-width="10"
+                <circle cx="130" cy="130" r="122" fill="none" stroke="#9a8f7b" stroke-width="3" />
+                <circle cx="130" cy="130" r="112" fill="none" stroke="#9a8f7b" stroke-width="3" />
+                <circle id="rt-ring" class="rt-ring-progress" cx="130" cy="130" r="117" fill="none" stroke="#ce866c" stroke-width="10"
                     stroke-dasharray="735.13" stroke-dashoffset="735.13" transform="rotate(-90 130 130)" stroke-linecap="butt" />
             </svg>
                 <svg class="rt-jumper" viewBox="0 -40 200 270" aria-hidden="true">
                     <defs>
-                        <radialGradient id="rtCheek"><stop offset="0" stop-color="#FF8FA8" stop-opacity="0.85"/><stop offset="1" stop-color="#FF8FA8" stop-opacity="0"/></radialGradient>
+                        <radialGradient id="rtCheek"><stop offset="0" stop-color="#e6b0a8" stop-opacity="0.85"/><stop offset="1" stop-color="#e6b0a8" stop-opacity="0"/></radialGradient>
                         <pattern id="rtTweed" width="7" height="7" patternUnits="userSpaceOnUse">
-                            <rect width="7" height="7" fill="#1F1B1E"/>
-                            <path d="M 0 3.5 H 7 M 3.5 0 V 7" stroke="#5A5258" stroke-width="0.9"/>
-                            <path d="M 0 0.5 H 7" stroke="#8D8389" stroke-width="0.4"/>
-                            <circle cx="1.5" cy="5.5" r="0.45" fill="#E8D9A8"/>
+                            <rect width="7" height="7" fill="#231b17"/>
+                            <path d="M 0 3.5 H 7 M 3.5 0 V 7" stroke="#695143" stroke-width="0.9"/>
+                            <path d="M 0 0.5 H 7" stroke="#a2816e" stroke-width="0.4"/>
+                            <circle cx="1.5" cy="5.5" r="0.45" fill="#e8d1a8"/>
                         </pattern>
                     </defs>
                     <!-- 閃亮亮小星星與愛心 -->
                     <g id="rt-sparkles">
-                        <path d="M 20 30 l 4 10 l 10 4 l -10 4 l -4 10 l -4 -10 l -10 -4 l 10 -4 z" fill="#F7C873"><animate attributeName="opacity" values="0;1;0" dur="1.2s" repeatCount="indefinite"/></path>
-                        <path d="M 176 66 c -4 -6 -12 -2 -8 4 l 8 8 l 8 -8 c 4 -6 -4 -10 -8 -4 z" fill="#FF8FA8"><animate attributeName="opacity" values="1;0.2;1" dur="0.9s" repeatCount="indefinite"/></path>
-                        <path d="M 170 -4 l 3 8 l 8 3 l -8 3 l -3 8 l -3 -8 l -8 -3 l 8 -3 z" fill="#F7C873"><animate attributeName="opacity" values="0;1;0" dur="1.5s" begin="0.4s" repeatCount="indefinite"/></path>
-                        <path d="M 24 140 c -3 -5 -10 -2 -7 3 l 7 7 l 7 -7 c 3 -5 -4 -8 -7 -3 z" fill="#FFB3C4"><animate attributeName="opacity" values="0;1;0" dur="1.1s" begin="0.2s" repeatCount="indefinite"/></path>
+                        <path d="M 20 30 l 4 10 l 10 4 l -10 4 l -4 10 l -4 -10 l -10 -4 l 10 -4 z" fill="#dfb977"><animate attributeName="opacity" values="0;1;0" dur="1.2s" repeatCount="indefinite"/></path>
+                        <path d="M 176 66 c -4 -6 -12 -2 -8 4 l 8 8 l 8 -8 c 4 -6 -4 -10 -8 -4 z" fill="#e6b0a8"><animate attributeName="opacity" values="1;0.2;1" dur="0.9s" repeatCount="indefinite"/></path>
+                        <path d="M 170 -4 l 3 8 l 8 3 l -8 3 l -3 8 l -3 -8 l -8 -3 l 8 -3 z" fill="#dfb977"><animate attributeName="opacity" values="0;1;0" dur="1.5s" begin="0.4s" repeatCount="indefinite"/></path>
+                        <path d="M 24 140 c -3 -5 -10 -2 -7 3 l 7 7 l 7 -7 c 3 -5 -4 -8 -7 -3 z" fill="#eecac4"><animate attributeName="opacity" values="0;1;0" dur="1.1s" begin="0.2s" repeatCount="indefinite"/></path>
                     </g>
                     <!-- 草地與小花 -->
-                    <ellipse cx="100" cy="190" rx="92" ry="13" fill="#D5E8B0" />
+                    <ellipse cx="100" cy="190" rx="92" ry="13" fill="#bcdcc7" />
                     <g>
-                        <path d="M 30 190 v -8" stroke="#8DBF6A" stroke-width="2" /><circle cx="30" cy="180" r="4" fill="#FFB3A7" /><circle cx="30" cy="180" r="1.6" fill="#FFE08A" />
-                        <path d="M 170 191 v -8" stroke="#8DBF6A" stroke-width="2" /><circle cx="170" cy="181" r="4" fill="#fff" /><circle cx="170" cy="181" r="1.6" fill="#FFD166" />
-                        <path d="M 48 195 l 3 -6 M 152 196 l -3 -6 M 140 194 l 2 -5" stroke="#8DBF6A" stroke-width="1.8" />
+                        <path d="M 30 190 v -8" stroke="#65b07e" stroke-width="2" /><circle cx="30" cy="180" r="4" fill="#ebc1bb" /><circle cx="30" cy="180" r="1.6" fill="#e9cea0" />
+                        <path d="M 170 191 v -8" stroke="#65b07e" stroke-width="2" /><circle cx="170" cy="181" r="4" fill="#fff" /><circle cx="170" cy="181" r="1.6" fill="#deb773" />
+                        <path d="M 48 195 l 3 -6 M 152 196 l -3 -6 M 140 194 l 2 -5" stroke="#65b07e" stroke-width="1.8" />
                     </g>
                     <!-- 影子：跳高時變小 -->
                     <ellipse cx="100" cy="183" rx="24" ry="4.5" fill="#000" opacity="0.13">
                         <animate attributeName="rx" dur="0.6s" repeatCount="indefinite" values="24; 21; 13; 21; 24" keyTimes="0; 0.3; 0.5; 0.7; 1" />
                     </ellipse>
                     <!-- 落地小灰塵 -->
-                    <g fill="#EFE3D3" stroke="#D9C9B4" stroke-width="1">
+                    <g fill="#f5e0d6" stroke="#d9cbb4" stroke-width="1">
                         <path d="M 72 183 q -6 -2 -4 -7 q 1 -5 7 -3 q 4 -4 8 1 q 4 4 -1 8 z" />
                         <path d="M 128 183 q 6 -2 4 -7 q -1 -5 -7 -3 q -4 -4 -8 1 q -4 4 1 8 z" />
                         <animate attributeName="opacity" dur="0.6s" repeatCount="indefinite" values="0.9; 0; 0; 0; 0.9" keyTimes="0; 0.2; 0.5; 0.85; 1" />
                     </g>
                     <!-- 動態線條：跳到最高點時出現 -->
-                    <g stroke="#B9A89A" stroke-width="2" fill="none" opacity="0">
+                    <g stroke="#bc9283" stroke-width="2" fill="none" opacity="0">
                         <path d="M 44 120 q -6 10 -2 22 M 52 132 q -4 8 -1 16" />
                         <path d="M 156 120 q 6 10 2 22 M 148 132 q 4 8 1 16" />
                         <animate attributeName="opacity" dur="0.6s" repeatCount="indefinite" values="0; 0; 0.9; 0; 0" keyTimes="0; 0.35; 0.5; 0.65; 1" />
@@ -911,7 +912,7 @@
                         <animateTransform attributeName="transform" type="translate" dur="0.6s" repeatCount="indefinite"
                             values="0 0; 0 -4; 0 -18; 0 -4; 0 0" keyTimes="0; 0.3; 0.5; 0.7; 1" />
                         <!-- 跳繩 -->
-                        <path stroke="#E0464E" stroke-width="5" fill="none" d="M 62 118 Q 100 -160 138 118">
+                        <path stroke="#ca5948" stroke-width="5" fill="none" d="M 62 118 Q 100 -160 138 118">
                             <animate attributeName="d" dur="0.6s" repeatCount="indefinite"
                                 values="M 62 118 Q 100 -160 138 118; M 62 118 Q 100 118 138 118; M 62 118 Q 100 286 138 118; M 62 118 Q 100 118 138 118; M 62 118 Q 100 -160 138 118"
                                 keyTimes="0; 0.25; 0.5; 0.75; 1" />
@@ -922,90 +923,90 @@
                                 keyTimes="0; 0.25; 0.5; 0.75; 1" />
                         </path>
                         <!-- 長長的捲髮雙馬尾（跳的時候會甩動） -->
-                        <g fill="#1F1A1C">
+                        <g fill="#231b16">
                             <g>
                                 <animateTransform attributeName="transform" type="rotate" dur="0.6s" repeatCount="indefinite" values="0 62 22; -9 62 22; 7 62 22; 0 62 22" keyTimes="0; 0.4; 0.7; 1"/>
                                 <path d="M 66 14 C 35 10 27 44 36 66 C 43 84 29 96 35 114 C 38 124 33 130 38 134 C 46 124 52 112 50 98 C 48 84 56 72 57 58 C 58 44 64 34 72 28 Z" />
-                                <path d="M 50 36 C 42 52 44 66 43 82" stroke="#4A4046" stroke-width="2.5" fill="none" />
+                                <path d="M 50 36 C 42 52 44 66 43 82" stroke="#544136" stroke-width="2.5" fill="none" />
                             </g>
                             <g>
                                 <animateTransform attributeName="transform" type="rotate" dur="0.6s" repeatCount="indefinite" values="0 138 22; 9 138 22; -7 138 22; 0 138 22" keyTimes="0; 0.4; 0.7; 1"/>
                                 <path d="M 134 14 C 165 10 173 44 164 66 C 157 84 171 96 165 114 C 162 124 167 130 162 134 C 154 124 148 112 150 98 C 152 84 144 72 143 58 C 142 44 136 34 128 28 Z" />
-                                <path d="M 150 36 C 158 52 156 66 157 82" stroke="#4A4046" stroke-width="2.5" fill="none" />
+                                <path d="M 150 36 C 158 52 156 66 157 82" stroke="#544136" stroke-width="2.5" fill="none" />
                             </g>
                             <!-- 綁髮處 -->
                             <circle cx="64" cy="20" r="8" />
                             <circle cx="136" cy="20" r="8" />
                         </g>
                         <!-- 腿 & 瑪莉珍鞋 -->
-                        <path d="M 92 150 L 91 176" stroke="#FFE1CF" stroke-width="9" />
-                        <path d="M 108 150 L 109 176" stroke="#FFE1CF" stroke-width="9" />
-                        <path d="M 80 181 Q 80 174 90 174 Q 98 174 98 181 Z" fill="#1F1A1C" />
-                        <path d="M 102 181 Q 102 174 110 174 Q 120 174 120 181 Z" fill="#1F1A1C" />
+                        <path d="M 92 150 L 91 176" stroke="#f6e2d8" stroke-width="9" />
+                        <path d="M 108 150 L 109 176" stroke="#f6e2d8" stroke-width="9" />
+                        <path d="M 80 181 Q 80 174 90 174 Q 98 174 98 181 Z" fill="#231b16" />
+                        <path d="M 102 181 Q 102 174 110 174 Q 120 174 120 181 Z" fill="#231b16" />
                         <!-- 手臂（白色袖口） -->
-                        <path d="M 88 104 L 74 113 L 62 118" stroke="#FFE1CF" stroke-width="8" fill="none" />
-                        <path d="M 112 104 L 126 113 L 138 118" stroke="#FFE1CF" stroke-width="8" fill="none" />
+                        <path d="M 88 104 L 74 113 L 62 118" stroke="#f6e2d8" stroke-width="8" fill="none" />
+                        <path d="M 112 104 L 126 113 L 138 118" stroke="#f6e2d8" stroke-width="8" fill="none" />
                         <!-- 格紋洋裝 -->
-                        <path d="M 86 96 Q 100 92 114 96 L 118 118 L 128 152 L 72 152 L 82 118 Z" fill="url(#rtTweed)" stroke="#1F1A1C" stroke-width="2" />
+                        <path d="M 86 96 Q 100 92 114 96 L 118 118 L 128 152 L 72 152 L 82 118 Z" fill="url(#rtTweed)" stroke="#231b16" stroke-width="2" />
                         <path d="M 74 150 L 126 150" stroke="#fff" stroke-width="2.5" />
                         <!-- 格紋短袖＋白袖口 -->
-                        <path d="M 88 95 L 78 103 L 83 110 L 92 103 Z" fill="url(#rtTweed)" stroke="#1F1A1C" stroke-width="1.5" />
-                        <path d="M 112 95 L 122 103 L 117 110 L 108 103 Z" fill="url(#rtTweed)" stroke="#1F1A1C" stroke-width="1.5" />
+                        <path d="M 88 95 L 78 103 L 83 110 L 92 103 Z" fill="url(#rtTweed)" stroke="#231b16" stroke-width="1.5" />
+                        <path d="M 112 95 L 122 103 L 117 110 L 108 103 Z" fill="url(#rtTweed)" stroke="#231b16" stroke-width="1.5" />
                         <path d="M 77.5 103.5 L 82.5 110" stroke="#fff" stroke-width="3.5" />
                         <path d="M 122.5 103.5 L 117.5 110" stroke="#fff" stroke-width="3.5" />
                         <!-- 口袋 & 小白花 -->
                         <rect x="80" y="130" width="13" height="5" rx="1.5" fill="#fff" />
                         <rect x="107" y="130" width="13" height="5" rx="1.5" fill="#fff" />
-                        <circle cx="86.5" cy="132.5" r="2" fill="#F4ECEF" stroke="#C9BFC4" stroke-width="0.6" />
-                        <circle cx="113.5" cy="132.5" r="2" fill="#F4ECEF" stroke="#C9BFC4" stroke-width="0.6" />
+                        <circle cx="86.5" cy="132.5" r="2" fill="#f9ede7" stroke="#d1c1b7" stroke-width="0.6" />
+                        <circle cx="113.5" cy="132.5" r="2" fill="#f9ede7" stroke="#d1c1b7" stroke-width="0.6" />
                         <!-- 白色小翻領 -->
-                        <path d="M 89 95 L 100 102 L 97 108 L 86 101 Z" fill="#fff" stroke="#D8D0D4" stroke-width="1" />
-                        <path d="M 111 95 L 100 102 L 103 108 L 114 101 Z" fill="#fff" stroke="#D8D0D4" stroke-width="1" />
+                        <path d="M 89 95 L 100 102 L 97 108 L 86 101 Z" fill="#fff" stroke="#ddd1cb" stroke-width="1" />
+                        <path d="M 111 95 L 100 102 L 103 108 L 114 101 Z" fill="#fff" stroke="#ddd1cb" stroke-width="1" />
                         <!-- 珍珠項鍊 -->
-                        <g fill="#FFFDF7" stroke="#D9CFC2" stroke-width="0.5">
+                        <g fill="#fefaf8" stroke="#d9d1c2" stroke-width="0.5">
                             <circle cx="92" cy="106" r="1.6"/><circle cx="94" cy="110" r="1.6"/><circle cx="97" cy="113" r="1.6"/><circle cx="100" cy="114" r="1.6"/><circle cx="103" cy="113" r="1.6"/><circle cx="106" cy="110" r="1.6"/><circle cx="108" cy="106" r="1.6"/>
                             <circle cx="91" cy="110" r="1.3"/><circle cx="93" cy="115" r="1.3"/><circle cx="96.5" cy="118" r="1.3"/><circle cx="100" cy="119" r="1.3"/><circle cx="103.5" cy="118" r="1.3"/><circle cx="107" cy="115" r="1.3"/><circle cx="109" cy="110" r="1.3"/>
                         </g>
-                        <circle cx="100" cy="122" r="2.4" fill="#F2C94C" stroke="#C9A43A" stroke-width="0.6" />
+                        <circle cx="100" cy="122" r="2.4" fill="#d7a653" stroke="#bb8933" stroke-width="0.6" />
                         <!-- 握把 -->
-                        <rect x="56" y="111" width="10" height="14" rx="4" fill="#D93A43" stroke="#9E2A31" stroke-width="1" />
-                        <rect x="134" y="111" width="10" height="14" rx="4" fill="#D93A43" stroke="#9E2A31" stroke-width="1" />
+                        <rect x="56" y="111" width="10" height="14" rx="4" fill="#c54c39" stroke="#9b3c2d" stroke-width="1" />
+                        <rect x="134" y="111" width="10" height="14" rx="4" fill="#c54c39" stroke="#9b3c2d" stroke-width="1" />
                         <!-- 頭 -->
-                        <ellipse cx="100" cy="56" rx="40" ry="38" fill="#FFE6D6" />
+                        <ellipse cx="100" cy="56" rx="40" ry="38" fill="#f7e6de" />
                         <!-- 頭髮與齊瀏海 -->
                         <path d="M 59 62 C 52 4 148 4 141 62 C 139 52 136 46 131 43
                                  Q 129 48 123 48 Q 121 42 114 42 Q 111 48 105 48 Q 102 42 100 42
-                                 Q 98 42 95 48 Q 89 48 86 42 Q 79 42 77 48 Q 71 48 69 44 Q 66 47 66 44 C 62 48 60 54 59 62 Z" fill="#1F1A1C" />
-                        <path d="M 82 31 Q 93 25 106 26" stroke="#55494F" stroke-width="3.5" fill="none" />
+                                 Q 98 42 95 48 Q 89 48 86 42 Q 79 42 77 48 Q 71 48 69 44 Q 66 47 66 44 C 62 48 60 54 59 62 Z" fill="#231b16" />
+                        <path d="M 82 31 Q 93 25 106 26" stroke="#604a3e" stroke-width="3.5" fill="none" />
                         <!-- 臉側的髮絲 -->
-                        <path d="M 61 58 C 58 72 62 84 66 90 C 66 78 66 68 66 58 Z" fill="#1F1A1C" />
-                        <path d="M 139 58 C 142 72 138 84 134 90 C 134 78 134 68 134 58 Z" fill="#1F1A1C" />
+                        <path d="M 61 58 C 58 72 62 84 66 90 C 66 78 66 68 66 58 Z" fill="#231b16" />
+                        <path d="M 139 58 C 142 72 138 84 134 90 C 134 78 134 68 134 58 Z" fill="#231b16" />
                         <!-- 大眼睛（會眨眼） -->
                         <g>
-                            <ellipse cx="84" cy="64" rx="7" ry="8.5" fill="#2A2226"><animate attributeName="ry" values="8.5;8.5;1;8.5;8.5" keyTimes="0;0.9;0.94;0.98;1" dur="3.2s" repeatCount="indefinite"/></ellipse>
-                            <ellipse cx="116" cy="64" rx="7" ry="8.5" fill="#2A2226"><animate attributeName="ry" values="8.5;8.5;1;8.5;8.5" keyTimes="0;0.9;0.94;0.98;1" dur="3.2s" repeatCount="indefinite"/></ellipse>
+                            <ellipse cx="84" cy="64" rx="7" ry="8.5" fill="#2e241e"><animate attributeName="ry" values="8.5;8.5;1;8.5;8.5" keyTimes="0;0.9;0.94;0.98;1" dur="3.2s" repeatCount="indefinite"/></ellipse>
+                            <ellipse cx="116" cy="64" rx="7" ry="8.5" fill="#2e241e"><animate attributeName="ry" values="8.5;8.5;1;8.5;8.5" keyTimes="0;0.9;0.94;0.98;1" dur="3.2s" repeatCount="indefinite"/></ellipse>
                             <circle cx="86.5" cy="60.5" r="2.8" fill="#fff" />
                             <circle cx="118.5" cy="60.5" r="2.8" fill="#fff" />
                             <circle cx="82" cy="67.5" r="1.3" fill="#fff" />
                             <circle cx="114" cy="67.5" r="1.3" fill="#fff" />
                         </g>
                         <!-- 睫毛（左右對稱） -->
-                        <g stroke="#2A2226" stroke-width="2" fill="none">
+                        <g stroke="#2e241e" stroke-width="2" fill="none">
                             <path d="M 76.5 60 Q 84 53.5 91.5 58.5" />
                             <path d="M 77.5 59.5 L 73 56.5 M 79 57.5 L 75.5 53.5 M 81.5 56 L 79.5 52" />
                             <path d="M 123.5 60 Q 116 53.5 108.5 58.5" />
                             <path d="M 122.5 59.5 L 127 56.5 M 121 57.5 L 124.5 53.5 M 118.5 56 L 120.5 52" />
                         </g>
                         <!-- 眉毛（左右對稱） -->
-                        <g stroke="#4A3434" stroke-width="2.2" fill="none">
+                        <g stroke="#4a3734" stroke-width="2.2" fill="none">
                             <path d="M 78 51.5 Q 84 48.5 90 50.5" />
                             <path d="M 122 51.5 Q 116 48.5 110 50.5" />
                         </g>
                         <!-- 腮紅 & 吐舌頭的笑臉 -->
                         <circle cx="74" cy="76" r="8" fill="url(#rtCheek)" />
                         <circle cx="126" cy="76" r="8" fill="url(#rtCheek)" />
-                        <path d="M 93 76 Q 100 77.5 107 76 Q 106 86 100 87 Q 94 86 93 76 Z" fill="#B23A4F" stroke="#7A2E3A" stroke-width="1.2" />
-                        <path d="M 95.5 83.5 Q 100 80.5 104.5 83.5 Q 102 86.5 100 86.6 Q 98 86.5 95.5 83.5 Z" fill="#FF8FA3" />
+                        <path d="M 93 76 Q 100 77.5 107 76 Q 106 86 100 87 Q 94 86 93 76 Z" fill="#a34435" stroke="#7a382e" stroke-width="1.2" />
+                        <path d="M 95.5 83.5 Q 100 80.5 104.5 83.5 Q 102 86.5 100 86.6 Q 98 86.5 95.5 83.5 Z" fill="#e6b0a8" />
                         <path d="M 94.5 77 Q 100 78.4 105.5 77 L 105 78.6 Q 100 80 95 78.6 Z" fill="#fff" />
                     </g>
                 </svg>
@@ -1014,23 +1015,23 @@
 
         <div class="text-center">
             <div id="rt-time" class="rt-time">0:00</div>
-            <div id="rt-count" class="mt-3 inline-flex items-center gap-2 bg-white px-4 py-1.5 rounded-full border-2 border-[#F5DCC3] font-black text-[#2B2220]"></div>
-            <p id="rt-hint" class="text-sm font-bold text-[#8A7468] mt-2 min-h-[1.25rem]"></p>
+            <div id="rt-count" class="mt-3 inline-flex items-center gap-2 bg-white px-4 py-1.5 rounded-full border-2 border-[#f5e0d6] font-black text-[#2b2120]"></div>
+            <p id="rt-hint" class="text-sm font-bold text-[#905f4e] mt-2 min-h-[1.25rem]"></p>
         </div>
 
         <!-- 每完成一組的慶祝畫面 -->
         <div id="rt-celebrate" class="hidden" onclick="rtHideCelebrate()">
             <div class="rt-cele-card">
                 <div id="rt-cele-emoji" class="rt-cele-emoji">🎉</div>
-                <div id="rt-cele-title" class="text-2xl font-black text-[#2B2220]"></div>
+                <div id="rt-cele-title" class="text-2xl font-black text-[#2b2120]"></div>
                 <div id="rt-cele-stars" class="rt-cele-stars"></div>
-                <div id="rt-cele-progress" class="text-sm font-black text-[#FF4F9A]"></div>
-                <div id="rt-cele-msg" class="text-base font-bold text-[#6B5B55] mt-1"></div>
+                <div id="rt-cele-progress" class="text-sm font-black text-[#ce866c]"></div>
+                <div id="rt-cele-msg" class="text-base font-bold text-[#755a4b] mt-1"></div>
                 <div id="rt-cele-extra" class="text-sm font-black text-amber-600 mt-1"></div>
             </div>
         </div>
 
-        <div id="rt-result" class="hidden w-full max-w-md bg-white rounded-3xl p-4 text-center shadow-sm border-2 border-[#F5DCC3] my-2"></div>
+        <div id="rt-result" class="hidden w-full max-w-md bg-white rounded-3xl p-4 text-center shadow-sm border-2 border-[#f5e0d6] my-2"></div>
 
         <div id="rt-controls" class="w-full max-w-md flex flex-wrap gap-3 justify-center mt-3"></div>
     </div>
@@ -1052,7 +1053,7 @@
 
     <!-- 底部狀態提示彈出框 (Toast) -->
     <!-- 手機底部導覽列 (iPhone) -->
-    <nav id="bottom-nav" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-pink-100 shadow-[0_-4px_16px_rgba(255,107,139,0.12)]" style="padding-bottom: env(safe-area-inset-bottom);">
+    <nav id="bottom-nav" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-pink-100 shadow-[0_-4px_16px_rgba(217,137,124,0.12)]" style="padding-bottom: env(safe-area-inset-bottom);">
         <div class="grid grid-cols-7 max-w-md mx-auto">
             <button onclick="switchMainView('schedule')" data-view="schedule" class="bnav-btn active"><span class="bnav-ico">📅</span><span>任務</span></button>
             <button onclick="switchMainView('shop')" data-view="shop" class="bnav-btn"><span class="bnav-ico">🎁</span><span>許願池</span></button>
@@ -3190,7 +3191,7 @@
             const ratio = Math.min(setElapsed / rtTarget(), 1);
             const ring = document.getElementById('rt-ring');
             ring.setAttribute('stroke-dashoffset', String(RT_RING_LEN * (1 - ratio)));
-            ring.setAttribute('stroke', setElapsed > rtTarget() ? '#C4B5A5' : '#FF4F9A');
+            ring.setAttribute('stroke', setElapsed > rtTarget() ? '#bcaf99' : '#ce866c');
         }
 
         function rtLoop() {
@@ -3309,7 +3310,7 @@
         }
 
         function rtConfettiBurst(big) {
-            const colors = ['#FF4F9A', '#FFC1DA', '#2B2220', '#FFD166', '#ffffff'];
+            const colors = ['#ce866c', '#f5e0d6', '#2b2120', '#deb773', '#fffaf6'];
             const fire = (opts) => { try { confetti(Object.assign({ zIndex: 9999, colors }, opts)); } catch (e) {} };
             fire({ particleCount: big ? 120 : 70, spread: 75, startVelocity: 45, origin: { x: 0.15, y: 0.75 }, angle: 60 });
             fire({ particleCount: big ? 120 : 70, spread: 75, startVelocity: 45, origin: { x: 0.85, y: 0.75 }, angle: 120 });
@@ -3447,13 +3448,13 @@
                 hint.textContent = '';
                 const record = rtTodayRecord();
                 const rows = rt.sessionSets.map(x =>
-                    `<div class="flex justify-between text-sm font-bold text-[#6B5B55] py-0.5"><span>第 ${x.idx + 1} 組</span><span>${formatRopeTime(x.sec)}</span></div>`).join('');
-                const half = typeof record.ropeHalfSec === 'number' ? `<div class="text-xs font-bold text-[#FF4F9A] mt-2">多跳的 100 下已保留，下次這組只要再跳 100 下！</div>` : '';
-                result.className = 'w-full max-w-md bg-white rounded-3xl p-4 text-center shadow-sm border-2 border-[#FFC1DA] my-2';
+                    `<div class="flex justify-between text-sm font-bold text-[#755a4b] py-0.5"><span>第 ${x.idx + 1} 組</span><span>${formatRopeTime(x.sec)}</span></div>`).join('');
+                const half = typeof record.ropeHalfSec === 'number' ? `<div class="text-xs font-bold text-[#ce866c] mt-2">多跳的 100 下已保留，下次這組只要再跳 100 下！</div>` : '';
+                result.className = 'w-full max-w-md bg-white rounded-3xl p-4 text-center shadow-sm border-2 border-[#f5e0d6] my-2';
                 result.innerHTML = rt.sessionSets.length
-                    ? `<div class="text-base font-black text-[#2B2220] mb-1">這次完成 ${rt.sessionSets.length} 組・今日 ${done}/5</div>${rows}${half}
+                    ? `<div class="text-base font-black text-[#2b2120] mb-1">這次完成 ${rt.sessionSets.length} 組・今日 ${done}/5</div>${rows}${half}
                        ${appState.ropeBestSec ? `<div class="text-xs font-bold text-amber-600 mt-2">🏆 最快紀錄 ${formatRopeTime(appState.ropeBestSec)}</div>` : ''}`
-                    : `<div class="text-sm font-bold text-[#6B5B55]">這次還沒完成一整組，休息一下再來挑戰吧！</div>${half}`;
+                    : `<div class="text-sm font-bold text-[#755a4b]">這次還沒完成一整組，休息一下再來挑戰吧！</div>${half}`;
                 c.innerHTML = `<button onclick="ropeTimerClose()" class="rt-btn rt-btn-main w-full">${done >= 5 ? '🏆 今天全部完成！' : '好，先休息'}</button>`;
             }
             rtRenderCount();

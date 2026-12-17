@@ -123,6 +123,32 @@ main{width:100%;max-width:860px;margin:0 auto;padding:4px 16px calc(48px + env(s
 .rd .stars.sm{font-size:22px;letter-spacing:2px;font-style:normal}
 .rd u{position:absolute;left:0;bottom:0;height:5px;background:var(--mint);border-radius:0 4px 4px 0}
 .rd.done{background:var(--mint-soft)}
+/* 錯題列印 */
+.pp{margin:12px 0}
+.pplist{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px}
+.ppi{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:14px;border:1.5px solid var(--edge);background:#fffaf0;font-size:16px;cursor:pointer}
+.ppi input{width:22px;height:22px;accent-color:var(--blue)}.ppi span{flex:1}.ppi b{color:var(--bad-ink);font-size:15px}
+.ppi.dis{opacity:.45}
+#printArea{display:none}
+@media print{
+  @page{size:A4;margin:14mm 13mm}
+  body{background:#fff!important;font-size:12pt}
+  body>*:not(#printArea){display:none!important}
+  #printArea{display:block;color:#222;font-family:var(--kai)}
+  #printArea h1{font-size:18pt;text-align:center;margin:0 0 2mm}
+  #printArea .psub{text-align:center;font-size:11pt;margin-bottom:4mm}
+  #printArea h2{font-size:14pt;margin:5mm 0 2mm;padding:1mm 3mm;background:#eee;border-left:5px solid #555;break-after:avoid}
+  #printArea .pgrid{columns:2;column-gap:8mm}
+  #printArea .pgrid>div{break-inside:avoid;line-height:2;font-size:13pt}
+  #printArea .pgrid i{font-style:normal;color:#777;font-size:10pt;display:inline-block;min-width:2em}
+  #printArea .pz{font-size:8pt;vertical-align:2pt;padding:0 1px}
+  #printArea .pa{display:inline-block;min-width:2em;text-align:center}
+  #printArea .pa b{color:#d00}
+  #printArea .pq{break-inside:avoid;margin:0 0 4mm;line-height:1.8}
+  #printArea .pops{padding-left:3em}
+  #printArea .po{font-size:11pt}
+  #printArea .pn{color:#c00;font-size:10.5pt;padding-left:2em;line-height:1.5}
+}
 /* 步驟 */
 .steps{display:grid;gap:10px;margin-bottom:14px}
 .stp{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;text-align:left;background:var(--card);border:1.5px solid var(--edge);border-radius:20px;padding:12px 16px;box-shadow:var(--soft);width:100%}
@@ -723,6 +749,7 @@ function renderWrong(U) {
   let h = crumb([['首頁', {v: 'home'}], ['單元' + U.no, {v: 'unit', u: U.id}], ['錯題本']]);
   h += '<p class="muted">練習或測驗答錯的題目都會來這裡；重做答對一次就算訂正完成（但「曾經錯過」的紀錄會留著）。</p>';
   h += '<div class="row"><button class="chip' + (!all ? ' on' : '') + '" onclick=\'go({v:"wrong",u:"' + U.id + '"})\'>待訂正（' + Object.keys(S.wrong).filter(k => Q[k] && Q[k].unit === U.id).length + '）</button><button class="chip' + (all ? ' on' : '') + '" onclick=\'go({v:"wrong",u:"' + U.id + '",all:true})\'>曾經錯過（' + Object.keys(S.hist).filter(k => Q[k] && Q[k].unit === U.id).length + '）</button></div>';
+  h += printPanel(U);
   if (!ids.length) { $('#app').innerHTML = h + '<div class="card" style="text-align:center;margin-top:12px">🎉 沒有錯題！</div>'; return; }
   const groups = {};
   ids.forEach(id => { const q = Q[id]; const g = typeof q.st === 'number' ? ST_NAMES[q.st] + '・字表測驗' : q.st === 'pre' ? '學前檢測單' : '會考題'; (groups[g] = groups[g] || []).push(id); });
@@ -734,6 +761,54 @@ function renderWrong(U) {
   });
   $('#app').innerHTML = h;
 }
+/* ---------- 錯題列印 ---------- */
+function topicsOf(U) {
+  return U.stations.map(st => ({k: 's' + st.no, name: '第' + st.no + '站 ' + st.name, test: q => q.st === st.no}))
+    .concat([{k: 'pre', name: '學前檢測單', test: q => q.st === 'pre'}, {k: 'exam', name: '會考題型看板＋會考實力養成＋模力挑戰擂臺', test: q => q.st === 'exam'}]);
+}
+function wrongIds(U, scope, t) { return Object.keys(scope === 'all' ? S.hist : S.wrong).filter(k => Q[k] && Q[k].unit === U.id && t.test(Q[k])); }
+function printPanel(U) {
+  const pp = V.pp || (V.pp = {scope: 'now', sel: {}});
+  const tps = topicsOf(U);
+  let h = '<div class="card pp"><b style="font-size:19px">🖨️ 列印錯題</b><div class="muted" style="margin:2px 0 8px">勾選想印的主題，題目卷可以直接印出來寫；解析可以存成 PDF 對答案。</div>';
+  h += '<div class="row" style="margin-bottom:8px">' + [['now', '待訂正的錯題'], ['all', '曾經錯過的全部題目']].map(([k, t]) => '<button class="chip' + (pp.scope === k ? ' on' : '') + '" onclick="V.pp.scope=\'' + k + '\';render()">' + t + '</button>').join('') + '</div>';
+  h += '<div class="pplist">' + tps.map(t => { const n = wrongIds(U, pp.scope, t).length; const on = n && pp.sel[t.k] !== false;
+    return '<label class="ppi' + (n ? '' : ' dis') + '"><input type="checkbox" ' + (on ? 'checked ' : '') + (n ? '' : 'disabled ') + 'onchange="V.pp.sel[\'' + t.k + '\']=this.checked;render()"><span>' + esc(t.name) + '</span><b>' + n + ' 題</b></label>'; }).join('') + '</div>';
+  const total = tps.reduce((a, t) => a + (pp.sel[t.k] !== false ? wrongIds(U, pp.scope, t).length : 0), 0);
+  h += '<div class="row" style="margin-top:10px"><button class="btn pri" ' + (total ? '' : 'disabled ') + 'onclick="doPrint(false)">🖨️ 列印題目卷（' + total + ' 題）</button><button class="btn sun" ' + (total ? '' : 'disabled ') + 'onclick="doPrint(true)">📄 解析（存成 PDF）</button></div>';
+  h += '<div class="muted" style="font-size:13px;margin-top:6px">按下後會跳出列印畫面；要存成 PDF，請在列印畫面點「分享」或「儲存到檔案」。</div></div>';
+  return h;
+}
+function pzy(z) { return '<span class="pz">' + esc(z) + '</span>'; }
+function pWord(q) {
+  if (q.kind === 'drill') return esc(q.pre) + pzy(q.zy) + esc(q.post);
+  let out = ''; const a = q.a;
+  for (let i = 0; i < q.w.length; i++) { if (i === q.s) { out += pzy(q.zy); i += q.l - 1; continue; } if (q.all && q.w[i] === a) { out += pzy(q.zy); continue; } out += esc(q.w[i]); }
+  return out;
+}
+function pAns(t, show) { return '（<span class="pa">' + (show ? '<b>' + t + '</b>' : '　　') + '</span>）'; }
+function doPrint(show) {
+  const U = unitOf(V.u), pp = V.pp, d = new Date();
+  let h = '<h1>單元' + U.no + '　' + esc(U.title) + '・錯題' + (show ? '解析' : '卷') + '</h1><div class="psub">' + (pp.scope === 'all' ? '曾經錯過的全部題目' : '待訂正的錯題') + '・' + (d.getMonth() + 1) + '/' + d.getDate() + (show ? '' : '　　姓名：＿＿＿＿＿＿　錯 ＿＿ 題') + '</div>';
+  topicsOf(U).forEach(t => {
+    if (pp.sel[t.k] === false) return;
+    const ids = wrongIds(U, pp.scope, t); if (!ids.length) return;
+    h += '<h2>' + esc(t.name) + '（' + ids.length + ' 題）</h2>';
+    const blanks = ids.filter(i => Q[i].kind === 'blank' || (Q[i].kind === 'drill' && !Q[i].abc));
+    const others = ids.filter(i => !blanks.includes(i));
+    if (blanks.length) h += '<div class="pgrid">' + blanks.map((i, n) => { const q = Q[i]; return '<div><i>' + (n + 1) + '.</i> ' + pWord(q) + pAns(esc(q.a), show) + (q.star ? '✦' : '') + (show && q.note ? '<div class="pn">' + esc(q.note) + '</div>' : '') + '</div>'; }).join('') + '</div>';
+    others.forEach((i, n) => {
+      const q = Q[i], no = blanks.length + n + 1;
+      if (q.kind === 'tf') h += '<div class="pq">' + pAns(q.a, show) + ' ' + no + '. ' + esc(q.t) + (show && q.fix ? '<div class="pn">正確寫法：' + esc(q.fix) + '</div>' : '') + '</div>';
+      else if (q.kind === 'drill') h += '<div class="pq">' + no + '. ' + pWord(q) + pAns(show ? '(' + 'ABC'[q.o.indexOf(q.a)] + ')' + esc(q.a) : '', show) + '　<span class="po">' + q.o.map((o, j) => '(' + 'ABC'[j] + ')' + esc(o)).join('　') + '</span></div>';
+      else if (q.kind === 'mcq') h += '<div class="pq">' + pAns(show ? '(' + 'ABCD'[q.ai] + ')' : '', show) + ' ' + no + '. ' + esc(q.t).replace(/\n/g, '<br>') + '<div class="pops">' + q.o.map((o, j) => '<div>(' + 'ABCD'[j] + ')' + esc(o) + '</div>').join('') + '</div>' + (show ? '<div class="pn">解析：' + esc(q.e).replace(/\n/g, '<br>') + '</div>' : '') + '</div>';
+    });
+  });
+  let pa = $('#printArea'); if (!pa) { document.body.insertAdjacentHTML('beforeend', '<div id="printArea"></div>'); pa = $('#printArea'); }
+  pa.innerHTML = h; document.title = '單元' + U.no + '錯題' + (show ? '解析' : '卷');
+  setTimeout(() => { window.print(); }, 300);
+}
+window.addEventListener('afterprint', () => { document.title = '國文講義練習・大滿貫主題探索'; });
 function redo(ids, name) { go({v: 'set', u: V.u, custom: {name: '錯題重做：' + name, ids}, back: {v: 'wrong', u: V.u}}); }
 
 /* ---------- 列印 ---------- */
