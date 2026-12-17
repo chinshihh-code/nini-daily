@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>國文講義練習・大滿貫主題探索</title>
+<link rel="preload" href="../guoyu/fonts/edukai-5.1.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:"TW-MOE-Std-Kai";src:url("../guoyu/fonts/edukai-5.1.ttf") format("truetype");font-display:swap;}
+:root{
+  --ink:#4b4a6b; --ink2:#8583a3; --bg:#f8f4fc; --card:#ffffff; --line:#ebe5f5; --edge:#e7e0f4;
+  --blue:#6f82ee; --blue-soft:#e8ebff; --coral:#ffa6b6; --coral-soft:#ffecef;
+  --sun:#ffdc85; --sun-soft:#fff7e0; --mint:#56c8a7; --mint-soft:#e2f7ef; --bad:#f07a8a;
+  --mint-ink:#1c8f72; --bad-ink:#d04a60; --star:#e2a400;
+  --soft:0 6px 18px rgba(123,110,170,.13); --press:0 3px 0 rgba(123,110,170,.16),0 6px 16px rgba(123,110,170,.12);
+  --kai:"TW-MOE-Std-Kai","BiauKai","DFKai-SB","標楷體","TW-Kai","Kaiti TC","PingFang TC",serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--kai);font-size:17px;line-height:1.6;-webkit-text-size-adjust:100%;
+  background-image:radial-gradient(circle at 8% 4%,#ffeef2 0,transparent 32%),radial-gradient(circle at 96% 12%,#e6f7f1 0,transparent 30%),radial-gradient(circle at 60% 100%,#fff5d9 0,transparent 36%);background-attachment:fixed}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+em{font-style:normal;color:var(--bad-ink);font-weight:700}
+h2{font-size:21px;margin:20px 0 10px;line-height:1.3}
+h3{font-size:18px;margin:14px 0 6px}
+header.top{display:flex;align-items:center;gap:10px;padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top,0px));flex-wrap:wrap;max-width:860px;margin:0 auto}
+.back{display:inline-flex;align-items:center;min-height:40px;padding:4px 14px;border-radius:999px;background:var(--card);border:1.5px solid var(--edge);font-weight:700;text-decoration:none;color:var(--ink);box-shadow:0 2px 0 rgba(123,110,170,.1);font-size:15px}
+.brand{font-weight:700;font-size:20px;letter-spacing:.04em;display:flex;align-items:center;gap:8px}
+.brand i{font-style:normal;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:12px;background:var(--coral);color:#fff;font-size:20px;box-shadow:var(--soft)}
+.pills{margin-left:auto;display:flex;gap:8px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:5px;background:var(--card);border:1.5px solid var(--edge);border-radius:999px;padding:3px 12px;font-weight:700;font-size:15px;min-height:36px}
+main{width:100%;max-width:860px;margin:0 auto;padding:4px 16px calc(48px + env(safe-area-inset-bottom,0px))}
+.card{background:var(--card);border:1.5px solid var(--edge);border-radius:24px;box-shadow:var(--soft);padding:16px}
+.muted{color:var(--ink2);font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:8px 20px;border-radius:18px;border:1.5px solid var(--edge);background:var(--card);font-weight:700;font-size:18px;box-shadow:var(--press);transition:transform .08s;text-decoration:none;color:var(--ink)}
+.btn:active{transform:translateY(2px) scale(.98)}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.sun{background:var(--sun);border-color:var(--sun)}
+.btn.sm{min-height:42px;font-size:16px;padding:6px 14px;border-radius:14px}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chip{min-height:42px;padding:5px 14px;border-radius:999px;border:1.5px solid var(--edge);background:var(--card);font-weight:700;font-size:16px;color:var(--ink2);box-shadow:0 2px 0 rgba(123,110,170,.1)}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.crumb{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:15px;color:var(--ink2);margin:4px 0 8px}
+.crumb a{color:var(--blue);font-weight:700;text-decoration:none;cursor:pointer}
+/* 首頁 */
+.unit{display:grid;gap:6px;text-align:left;width:100%;border:0;cursor:pointer}
+.unit b{font-size:23px}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.mi{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center;text-align:left;border:0;border-radius:22px;padding:14px;box-shadow:var(--soft);min-height:92px}
+.mi i{font-style:normal;grid-row:span 2;width:54px;height:54px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:28px;box-shadow:0 2px 0 rgba(123,110,170,.1)}
+.mi b{font-size:20px;line-height:1.3}.mi span{font-size:14px;color:var(--ink2);line-height:1.35}
+.c1{background:var(--coral-soft)}.c2{background:var(--sun-soft)}.c3{background:var(--mint-soft)}.c4{background:var(--blue-soft)}.c5{background:#f3ecff}.c6{background:#eef6ff}
+.meter{height:10px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:6px}
+.meter u{display:block;height:100%;background:var(--mint);border-radius:999px}
+.stat{font-variant-numeric:tabular-nums;font-weight:700}
+/* 學習 */
+.grp{display:grid;grid-template-columns:auto 1fr;gap:0 12px;padding:10px 12px;border-radius:18px;background:var(--card);border:1.5px solid var(--edge);margin-bottom:10px}
+.grp .no{width:34px;height:34px;border-radius:50%;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;font-weight:700;font-size:15px;font-family:system-ui,sans-serif}
+.hl{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding:4px 0;border-top:1.5px dashed var(--line)}
+.hl:first-child{border-top:0}
+.hl .hd{font-size:30px;font-weight:700;line-height:1.2;min-width:1.1em;color:var(--bad-ink)}
+.wd{font-size:21px;white-space:nowrap}
+.wd em{font-style:normal;color:var(--bad-ink);font-weight:700}
+.wd small{font-size:12px;color:var(--blue);font-weight:700;margin:0 3px 0 1px;font-family:system-ui,sans-serif;vertical-align:super}
+.wd .st{color:var(--star);font-size:15px}
+.nt{flex:0 0 100%;font-size:14px;color:var(--mint-ink);line-height:1.45;padding:2px 0 0}
+.search{width:100%;min-height:46px;border-radius:14px;border:1.5px solid var(--edge);background:var(--card);padding:4px 14px;font-size:18px}
+.stickybar{position:sticky;top:0;z-index:3;padding:8px 0;background:linear-gradient(var(--bg) 80%,transparent)}
+/* 題目 */
+.qtop{display:flex;align-items:center;gap:10px;margin:2px 0 6px;flex-wrap:wrap}
+.qbar{flex:1 1 160px;height:12px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--edge);overflow:hidden}
+.qbar u{display:block;height:100%;background:var(--sun);border-radius:999px;transition:width .25s}
+.qcount{font-weight:700;font-variant-numeric:tabular-nums;font-size:15px}
+.ql{display:grid;gap:12px}
+.q{background:var(--card);border:1.5px solid var(--edge);border-radius:20px;padding:12px 14px;display:grid;gap:10px;box-shadow:0 3px 10px rgba(123,110,170,.08)}
+.q.done-ok{border-color:#b9e8d9}.q.done-no{border-color:#f7c4cc}
+.qh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--ink2);font-weight:700}
+.qh .n{background:var(--blue-soft);color:var(--blue);border-radius:999px;padding:0 10px;font-family:system-ui,sans-serif}
+.qh .st{color:var(--star)}
+.qh .tg{background:var(--sun-soft);border-radius:8px;padding:0 8px}
+.qh .src{margin-left:auto;font-weight:400}
+.qw{font-size:34px;line-height:1.5;font-weight:700;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:0}
+.bk{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:1.3em;height:1.4em;padding:0 3px;border:3px dashed var(--coral);border-radius:12px;margin:0 3px;vertical-align:middle;color:var(--mint-ink);line-height:1}
+.bk small{font-size:14px;color:var(--blue);font-family:system-ui,sans-serif;font-weight:700;letter-spacing:.02em}
+.bk.ok{border-style:solid;border-color:var(--mint);background:var(--mint-soft)}
+.bk.no{border-style:solid;border-color:var(--bad);background:var(--coral-soft)}
+.bk b{font-size:1em}
+.qt{font-size:19px;line-height:1.75;white-space:pre-wrap}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:8px}
+.opts.long{grid-template-columns:1fr}
+.opt{min-height:56px;border:1.5px solid var(--edge);border-radius:16px;background:var(--card);font-size:28px;font-weight:700;padding:6px;box-shadow:var(--press);line-height:1.25}
+.opts.long .opt{font-size:18px;text-align:left;padding:10px 14px;font-weight:400}
+.opt .lt{font-family:system-ui,sans-serif;font-weight:700;margin-right:6px;color:var(--blue)}
+.opt.sel{background:var(--blue-soft);border-color:var(--blue)}
+.opt.ok{background:var(--mint);border-color:var(--mint);color:#fff}.opt.ok .lt{color:#fff}
+.opt.no{background:var(--bad);border-color:var(--bad);color:#fff}.opt.no .lt{color:#fff}
+.opt[disabled]{pointer-events:none;box-shadow:none}
+.opt[disabled]:not(.ok):not(.no){opacity:.55}
+.fb{border-radius:14px;padding:8px 12px;font-size:16px;line-height:1.6;white-space:pre-wrap}
+.fb.ok{background:var(--mint-soft)}.fb.no{background:var(--coral-soft)}
+.fb b.h{color:var(--mint-ink)}.fb.no b.h{color:var(--bad-ink)}
+.fb em{font-style:normal;color:var(--bad-ink);font-weight:700}
+.bar2{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.score{text-align:center;padding:20px 16px;display:grid;gap:6px;justify-items:center}
+.score .big{font-size:46px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.hist{font-size:15px;color:var(--ink2);display:grid;gap:2px}
+.box{background:var(--sun-soft);border:1.5px solid #f3e3ad;border-radius:18px;padding:10px 14px;font-size:15px}
+/* 觀念 */
+.cc table{width:100%;border-collapse:collapse;margin:6px 0 12px;font-size:16px}
+.cc td,.cc th{border:1.5px solid var(--edge);padding:6px 8px;vertical-align:top;text-align:left}
+.cc th{background:var(--blue-soft);font-size:18px}
+.cc .ok{color:var(--mint-ink);font-weight:700}.cc .no{color:var(--bad-ink);font-weight:700}
+#toast{position:fixed;left:50%;top:16%;transform:translate(-50%,-20px);z-index:10;background:var(--sun);border-radius:999px;padding:10px 24px;font-weight:700;font-size:22px;box-shadow:0 10px 30px rgba(0,0,0,.15);opacity:0;pointer-events:none;white-space:nowrap}
+#toast.show{animation:toast 1.8s both}
+@keyframes toast{0%{opacity:0;transform:translate(-50%,-20px) scale(.6)}15%{opacity:1;transform:translate(-50%,0) scale(1.12)}25%{transform:translate(-50%,0) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-10px)}}
+.top-btn{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:5;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--edge);background:var(--card);box-shadow:var(--soft);font-size:20px;display:none}
+@media (max-width:560px){.menu{grid-template-columns:1fr}.qw{font-size:30px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:.01s!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../">← 回城堡</a>
+  <div class="brand"><i>國</i>國文講義練習</div>
+  <div class="pills">
+    <button class="pill" id="snd" title="音效">🔔</button>
+  </div>
+</header>
+<main id="app"></main>
+<div id="toast"></div>
+<button class="top-btn" id="topbtn" onclick="scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script src="data/u1.js"></script>
+<script>
+'use strict';
+const UNITS = window.GW_DATA || [];
+const LS = 'gw:' + location.pathname.replace(/index\.html$/, '');
+const ST_NAMES = {1: '第1站', 2: '第2站', 3: '第3站', 4: '第4站'};
+let S = {ans: {}, wrong: {}, hist: {}, tests: [], snd: 1};
+try { const o = JSON.parse(localStorage.getItem(LS) || 'null'); if (o) S = Object.assign(S, o); } catch (e) {}
+const save = () => { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} };
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+
+/* ---------- 亂數（固定種子，選項順序每次一樣） ---------- */
+function seed(str) { let h = 1779033703 ^ str.length; for (let i = 0; i < str.length; i++) { h = Math.imul(h ^ str.charCodeAt(i), 3432918353); h = h << 13 | h >>> 19; } return () => { h = Math.imul(h ^ h >>> 16, 2246822507); h = Math.imul(h ^ h >>> 13, 3266489909); return ((h ^= h >>> 16) >>> 0) / 4294967296; }; }
+function shuffle(a, key) { const r = seed(key), b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
+
+/* ---------- 題目 ---------- */
+const Q = {};          // id → 題目
+const SETS = {};       // 練習組 key → [id]
+function keyOf(it) { return it.w.substr(it.s, it.l); }
+function addQ(q) { Q[q.id] = q; return q.id; }
+function buildUnit(U) {
+  U.sets = [];
+  U.stations.forEach(st => {
+    const ids = [];
+    if (st.groups) {
+      st.groups.forEach((g, gi) => {
+        const keys = [];
+        g.items.forEach(it => { const k = keyOf(it); if (!keys.includes(k)) keys.push(k); });
+        g.items.forEach((it, ii) => {
+          const id = U.id + '-s' + st.no + '-' + gi + '-' + ii, a = keyOf(it);
+          let pool = keys.filter(k => k !== a);
+          if (pool.length > 3) pool = shuffle(pool, id + 'p').slice(0, 3);
+          ids.push(addQ({id, unit: U.id, st: st.no, kind: 'blank', w: it.w, s: it.s, l: it.l, all: it.all, zy: it.zy, a, o: shuffle([a].concat(pool), id), star: it.star, note: it.note, gno: g.n, grp: g, set: '字表'}));
+        });
+      });
+    } else {
+      st.items.forEach((it, ii) => {
+        const id = U.id + '-s' + st.no + '-' + ii, a = keyOf(it);
+        ids.push(addQ({id, unit: U.id, st: st.no, kind: 'blank', w: it.w, s: it.s, l: it.l, zy: it.zy, a, o: shuffle([a].concat(it.bad), id), star: it.star, note: it.note, gno: it.n, set: '字表'}));
+      });
+    }
+    U.sets.push({key: U.id + '-s' + st.no, st: st.no, name: st.name + '・字表', ids});
+    if (st.syn) {
+      const alts = st.syn.map(x => x.alt);
+      const sids = st.syn.map((x, i) => {
+        const id = U.id + '-syn-' + i, a = x.alt;
+        const pool = shuffle(alts.filter(t => t !== a && t.length === a.length).concat(alts.filter(t => t !== a && t.length !== a.length)), id).slice(0, 2);
+        return addQ({id, unit: U.id, st: st.no, kind: 'syn', w: x.w, s: x.s, l: x.l, a, o: shuffle([a].concat(pool), id + 'o'), set: '可以相通的字詞'});
+      });
+      U.sets.push({key: U.id + '-syn', st: st.no, name: '可以相通的字詞（兩種寫法都對）', ids: sids});
+    }
+    if (st.drill) {
+      const dids = st.drill.map((d, i) => {
+        const id = U.id + '-d' + st.no + '-' + i, m = d.t.match(/^(.*)\{(.+)\}(.*)$/);
+        return addQ({id, unit: U.id, st: st.no, kind: 'drill', pre: m[1], zy: m[2], post: m[3], a: d.a, o: shuffle(d.o, id), star: d.star, set: '即時操練'});
+      });
+      U.sets.push({key: U.id + '-d' + st.no, st: st.no, name: st.name + '・即時操練', ids: dids, drill: 1});
+    }
+  });
+  // 學前檢測
+  const pre = [];
+  U.pre.tf.forEach((x, i) => pre.push(addQ({id: U.id + '-ptf-' + i, unit: U.id, st: 'pre', kind: 'tf', t: x.t, a: x.ok ? '○' : '×', o: ['○', '×'], fix: x.fix, part: '❶ 用字正確打○，錯誤打×'})));
+  [['form', '❷ 形近字：選出正確字形'], ['sound', '❸ 音近字：選出正確字形']].forEach(([k, label]) => U.pre[k].forEach((grp, gi) => grp.q.forEach((x, i) => {
+    const m = x.t.match(/^(.*)\{(.+)\}(.*)$/);
+    pre.push(addQ({id: U.id + '-p' + k + '-' + gi + '-' + i, unit: U.id, st: 'pre', kind: 'drill', pre: m[1], zy: m[2], post: m[3], a: grp.o[x.a], o: grp.o, abc: 1, part: label}));
+  })));
+  const ex = U.exam.map(x => addQ({id: U.id + '-' + x.id, unit: U.id, st: 'exam', est: x.st, kind: 'mcq', t: x.q, o: x.o, a: x.o[x.a], ai: x.a, e: x.e, src: x.src, tag: x.tag, sec: x.sec}));
+  U.tests = [
+    {key: U.id + '-tpre', name: '學前檢測單', ids: pre, desc: '講義 p.8，○× 12 題＋形近字 20 題＋音近字 20 題'},
+    {key: U.id + '-texam', name: '會考題', ids: ex, desc: '會考題型看板 5 題＋會考實力養成 8 題＋模力挑戰擂臺 5 題'},
+    {key: U.id + '-tall', name: '單元總測驗', ids: pre.concat(ex), desc: '學前檢測＋會考題，全部 70 題'},
+  ];
+  U.sets.forEach(s => SETS[s.key] = s);
+}
+UNITS.forEach(buildUnit);
+
+/* ---------- 音效與彩帶 ---------- */
+let AC = null;
+function beep(notes) {
+  if (!S.snd) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    let t = AC.currentTime;
+    notes.forEach(([f, d, type]) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = type || 'sine'; o.frequency.value = f; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.22, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + d + .02); t += d * .8; });
+  } catch (e) {}
+}
+const sOk = () => beep([[880, .12], [1320, .18]]);
+const sNo = () => beep([[220, .22, 'triangle']]);
+const sWin = () => beep([[523, .14], [659, .14], [784, .14], [1047, .35]]);
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.remove('show'); void el.offsetWidth; el.classList.add('show'); }
+function party() { sWin(); if (window.confetti) { confetti({particleCount: 140, spread: 80, origin: {y: .6}}); setTimeout(() => confetti({particleCount: 90, spread: 120, origin: {y: .4}}), 350); } }
+function sndBtn() { $('#snd').textContent = S.snd ? '🔔' : '🔕'; }
+$('#snd').onclick = () => { S.snd = S.snd ? 0 : 1; save(); sndBtn(); };
+sndBtn();
+
+/* ---------- 紀錄 ---------- */
+function record(id, ok) {
+  S.ans[id] = ok ? 1 : 0;
+  if (ok) delete S.wrong[id];
+  else { S.wrong[id] = (S.wrong[id] || 0) + 1; S.hist[id] = (S.hist[id] || 0) + 1; }
+  save();
+}
+function statOf(ids) { let d = 0, c = 0; ids.forEach(i => { if (i in S.ans) { d++; if (S.ans[i]) c++; } }); return {d, c, n: ids.length}; }
+function statText(ids) { const s = statOf(ids); return '已做 ' + s.d + ' / ' + s.n + ' 題・答對 ' + s.c + ' 題（' + (s.d ? Math.round(s.c * 100 / s.d) : 0) + '%）'; }
+
+/* ---------- 題目畫面 ---------- */
+function wordHTML(q, fill, cls) {
+  if (q.kind === 'drill') {
+    const inner = fill ? '<b>' + esc(fill) + '</b>' : '<small>' + esc(q.zy) + '</small>';
+    return esc(q.pre) + '<span class="bk ' + (cls || '') + '">' + inner + '</span>' + esc(q.post);
+  }
+  const w = q.w, a = q.a;
+  const box = fill ? '<span class="bk ' + (cls || '') + '"><b>' + esc(fill) + '</b></span>' : '<span class="bk"><small>' + esc(q.zy) + '</small></span>';
+  let out = '';
+  for (let i = 0; i < w.length; i++) {
+    if (i === q.s) { out += box; i += q.l - 1; continue; }
+    if (q.all && w[i] === a) { out += fill ? '<span class="bk ' + (cls || '') + '"><b>' + esc(fill) + '</b></span>' : '<span class="bk"><small>' + esc(q.zy) + '</small></span>'; continue; }
+    out += esc(w[i]);
+  }
+  return out;
+}
+function hiWord(w, s, l) { return esc(w.slice(0, s)) + '<em>' + esc(w.substr(s, l)) + '</em>' + esc(w.slice(s + l)); }
+function fullWord(q) {
+  if (q.kind === 'drill') return esc(q.pre) + '<em>' + esc(q.a) + '</em>' + esc(q.post);
+  if (q.all) return esc(q.w).split(esc(q.a)).join('<em>' + esc(q.a) + '</em>');
+  return hiWord(q.w, q.s, q.l);
+}
+function explain(q, chosen) {
+  const ok = chosen === q.a;
+  let h = '<b class="h">' + (ok ? '✔ 答對了！' : '✘ 正確答案：' + esc(q.a)) + '</b>';
+  if (q.kind === 'blank' || q.kind === 'drill') h += '　' + fullWord(q) + (q.zy ? '（' + esc(q.zy) + '）' : '');
+  if (q.kind === 'syn') h += '　「' + esc(q.w) + '」也可以寫成「' + esc(q.w.slice(0, q.s) + q.a + q.w.slice(q.s + q.l)) + '」，兩種都對。';
+  if (q.kind === 'tf') h += q.fix ? '　正確寫法：' + esc(q.fix) : '　這個寫法是正確的。';
+  if (q.kind === 'mcq') h += '\n' + esc(q.e);
+  if (q.note) h += '\n📘 ' + esc(q.note);
+  if (q.grp && !ok) {
+    const lines = {};
+    q.grp.items.forEach(it => { const k = keyOf(it); (lines[k] = lines[k] || []).push(hiWord(it.w, it.s, it.l)); });
+    h += '\n🔍 同組比較：' + Object.keys(lines).map(k => '<b>' + esc(k) + '</b>－' + lines[k].join('、')).join('；');
+  }
+  return '<div class="fb ' + (ok ? 'ok' : 'no') + '">' + h + '</div>';
+}
+function qHead(q, n) {
+  let h = '<div class="qh"><span class="n">' + n + '</span>';
+  if (q.star) h += '<span class="st">✦ 會考重點</span>';
+  if (q.tag) h += '<span class="tg">' + esc(q.tag) + '</span>';
+  if (q.sec) h += '<span>' + esc(q.sec) + '・' + ST_NAMES[q.est] + '</span>';
+  if (q.src) h += '<span class="src">' + esc(q.src) + '</span>';
+  if (S.hist[q.id]) h += '<span style="color:var(--bad-ink)">錯過 ' + S.hist[q.id] + ' 次</span>';
+  return h + '</div>';
+}
+function qBody(q) {
+  if (q.kind === 'mcq') return '<div class="qt">' + esc(q.t) + '</div>';
+  if (q.kind === 'tf') return '<div class="qw">' + esc(q.t) + '</div>';
+  if (q.kind === 'syn') return '<div class="qw" style="font-size:28px">' + hiWord(q.w, q.s, q.l) + '</div><div class="muted" style="text-align:center">「' + esc(q.w.substr(q.s, q.l)) + '」也可以寫成哪一個？</div>';
+  return '<div class="qw">' + wordHTML(q) + '</div>';
+}
+function optsHTML(q, mode) {
+  const long = q.kind === 'mcq';
+  const letters = 'ABCD';
+  return '<div class="opts' + (long ? ' long' : '') + '">' + q.o.map((o, i) => {
+    const lab = long || q.abc ? '<span class="lt">(' + letters[i] + ')</span>' : '';
+    return '<button class="opt" data-q="' + q.id + '" data-v="' + esc(o) + '" data-m="' + mode + '">' + lab + esc(o) + '</button>';
+  }).join('') + '</div>';
+}
+function qCard(q, n, mode) {
+  return '<div class="q" id="q-' + q.id + '">' + qHead(q, n) + qBody(q) + optsHTML(q, mode) + '<div class="fbx"></div></div>';
+}
+function showResult(q, chosen) {
+  const el = document.getElementById('q-' + q.id); if (!el) return;
+  const ok = chosen === q.a;
+  el.classList.add(ok ? 'done-ok' : 'done-no');
+  el.querySelectorAll('.opt').forEach(b => { b.disabled = true; if (b.dataset.v === q.a) b.classList.add('ok'); else if (b.dataset.v === chosen) b.classList.add('no'); });
+  if (q.kind === 'blank' || q.kind === 'drill') el.querySelector('.qw').innerHTML = wordHTML(q, q.a, ok ? 'ok' : 'no');
+  el.querySelector('.fbx').innerHTML = explain(q, chosen);
+}
+
+/* ---------- 路由 ---------- */
+let V = {v: 'home'};
+function go(v) { V = v; render(); scrollTo(0, 0); }
+function unitOf(id) { return UNITS.find(u => u.id === id); }
+function crumb(parts) { return '<div class="crumb">' + parts.map((p, i) => i < parts.length - 1 ? '<a onclick=\'go(' + JSON.stringify(p[1]) + ')\'>' + esc(p[0]) + '</a> ›' : '<span>' + esc(p[0]) + '</span>').join(' ') + '</div>'; }
+
+function render() {
+  const app = $('#app');
+  const U = V.u ? unitOf(V.u) : null;
+  if (V.v === 'home') {
+    app.innerHTML = '<h2>📚 國中國文大滿貫主題探索</h2><p class="muted">講義每個單元都有：學習字表、依站練習、單元測驗、錯題本和列印卷。</p>' +
+      UNITS.map(u => { const all = [].concat(...u.sets.map(s => s.ids)); const s = statOf(all); const w = Object.keys(S.wrong).filter(k => Q[k] && Q[k].unit === u.id).length;
+        return '<button class="card unit" style="margin-top:12px" onclick=\'go({v:"unit",u:"' + u.id + '"})\'><span class="muted">單元' + u.no + '・' + u.pages + '</span><b>' + esc(u.title) + '</b><span class="muted stat">' + statText(all) + (w ? '・錯題本 ' + w + ' 題' : '') + '</span><div class="meter"><u style="width:' + (s.d * 100 / s.n) + '%"></u></div></button>'; }).join('') +
+      '<p class="muted" style="margin-top:16px">其他單元陸續加入中。</p>';
+    return;
+  }
+  if (V.v === 'unit') {
+    const all = [].concat(...U.sets.map(s => s.ids));
+    const wn = Object.keys(S.wrong).filter(k => Q[k] && Q[k].unit === U.id).length;
+    const last = S.tests.filter(t => t.u === U.id).slice(-1)[0];
+    app.innerHTML = crumb([['首頁', {v: 'home'}], ['單元' + U.no + ' ' + U.title]]) +
+      '<div class="card"><b style="font-size:22px">單元' + U.no + '　' + esc(U.title) + '</b><div class="muted">' + U.pages + '・字表 ' + U.sets.filter(s => /-s\d$/.test(s.key)).reduce((a, s) => a + s.ids.length, 0) + ' 個詞語</div><div class="muted stat" style="margin-top:4px">練習：' + statText(all) + '</div><div class="meter"><u style="width:' + (statOf(all).d * 100 / all.length) + '%"></u></div></div>' +
+      '<div class="menu">' +
+      mi('c4', '🧭', '圖解語文密碼', '先看解題方法：部首偏旁、前後文', {v: 'concept', u: U.id}) +
+      mi('c1', '📖', '學習模式', '字表卡片，可以只看 ✦ 會考重點', {v: 'learn', u: U.id, st: 1}) +
+      mi('c2', '✏️', '依站練習', '每一站的題目全部列出來，點了馬上對答案', {v: 'sets', u: U.id}) +
+      mi('c3', '📝', '單元測驗', last ? '上次：錯 ' + last.w + ' 題 / 共 ' + last.n + ' 題' : '學前檢測＋會考題，交卷後看成績', {v: 'tests', u: U.id}) +
+      mi('c5', '❌', '錯題本', wn ? '目前 ' + wn + ' 題待訂正' : '目前沒有錯題 👍', {v: 'wrong', u: U.id}) +
+      mi('c6', '🖨️', '列印卷', 'A4 題目卷＋另一份解析', {v: 'print', u: U.id}) +
+      '</div>';
+    return;
+  }
+  if (V.v === 'concept') { app.innerHTML = crumb([['首頁', {v: 'home'}], ['單元' + U.no, {v: 'unit', u: U.id}], ['圖解語文密碼']]) + '<div class="card cc">' + CONCEPT[U.id] + '</div>'; return; }
+  if (V.v === 'learn') return renderLearn(U);
+  if (V.v === 'sets') return renderSets(U);
+  if (V.v === 'set') return renderSet(U);
+  if (V.v === 'tests') return renderTests(U);
+  if (V.v === 'test') return renderTest(U);
+  if (V.v === 'wrong') return renderWrong(U);
+  if (V.v === 'print') return renderPrint(U);
+}
+function mi(c, ic, t, d, to) { return '<button class="mi ' + c + '" onclick=\'go(' + JSON.stringify(to) + ')\'><i>' + ic + '</i><b>' + t + '</b><span>' + esc(d) + '</span></button>'; }
+
+/* ---------- 學習模式 ---------- */
+function renderLearn(U) {
+  const st = U.stations.find(s => s.no === V.st);
+  const star = !!V.star, kw = V.kw || '';
+  let h = crumb([['首頁', {v: 'home'}], ['單元' + U.no, {v: 'unit', u: U.id}], ['學習模式']]);
+  h += '<div class="stickybar"><div class="row">' + U.stations.map(s => '<button class="chip' + (s.no === V.st ? ' on' : '') + '" onclick=\'go(Object.assign({},V,{st:' + s.no + '}))\'>' + ST_NAMES[s.no] + '</button>').join('') +
+    '<button class="chip' + (star ? ' on' : '') + '" onclick=\'go(Object.assign({},V,{star:' + (!star) + '}))\'>✦ 只看會考重點</button></div>' +
+    '<input class="search" style="margin-top:8px" placeholder="🔍 找一個字或詞（例如：辨）" value="' + esc(kw) + '" oninput="V.kw=this.value;learnList()"></div>';
+  h += '<h2>' + ST_NAMES[st.no] + '　' + esc(st.name) + '</h2><div id="ll"></div>';
+  $('#app').innerHTML = h; learnList();
+}
+function wordSpan(it) { const w = it.w; return '<span class="wd">' + esc(w.slice(0, it.s)) + '<em>' + esc(w.substr(it.s, it.l)) + '</em><small>' + esc(it.zy) + '</small>' + esc(w.slice(it.s + it.l)) + (it.star ? '<span class="st">✦</span>' : '') + '</span>'; }
+function learnList() {
+  const U = unitOf(V.u), st = U.stations.find(s => s.no === V.st), kw = (V.kw || '').trim();
+  const keep = it => (!V.star || it.star) && (!kw || it.w.includes(kw));
+  let h = '', cnt = 0;
+  if (st.groups) {
+    st.groups.forEach(g => {
+      const its = g.items.filter(keep); if (!its.length) return;
+      cnt += its.length;
+      const byKey = []; its.forEach(it => { const k = keyOf(it); let r = byKey.find(x => x.k === k); if (!r) byKey.push(r = {k, its: []}); r.its.push(it); });
+      const notes = its.filter(it => it.note).map(it => '📘 ' + esc(it.w) + '：' + esc(it.note));
+      h += '<div class="grp"><span class="no">' + g.n + '</span><div>' + byKey.map(r => '<div class="hl">' + (st.kind === 'head' ? '<span class="hd">' + esc(r.k) + '</span>' : '') + r.its.map(wordSpan).join('') + '</div>').join('') + (notes.length ? '<div class="nt">' + notes.join('<br>') + '</div>' : '') + '</div></div>';
+    });
+  } else {
+    const its = st.items.filter(keep); cnt = its.length;
+    h += '<div class="grp" style="grid-template-columns:1fr"><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px 12px">' + its.map(it => '<div><span class="muted" style="font-family:system-ui;font-size:13px">' + it.n + '</span> ' + wordSpan(it) + '<div class="muted" style="font-size:13px">✘ 不是：' + it.bad.map(esc).join('、') + (it.note ? '<br><span style="color:var(--mint-ink)">📘 ' + esc(it.note) + '</span>' : '') + '</div></div>').join('') + '</div></div>';
+    const syn = st.syn.filter(x => !kw || x.w.includes(kw) || x.alt.includes(kw));
+    if (syn.length && !V.star) h += '<h3>💡 迷思澄清：可以相通的字詞（兩種寫法都對）</h3><div class="grp" style="grid-template-columns:1fr"><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:4px 12px">' + syn.map(x => '<span class="wd">' + hiWord(x.w, x.s, x.l) + '（' + esc(x.alt) + '）</span>').join('') + '</div></div>';
+  }
+  $('#ll').innerHTML = (cnt ? '<p class="muted">共 ' + cnt + ' 個詞語。紅字是要分辨的字，旁邊是注音。</p>' : '<p class="muted">找不到符合的詞語。</p>') + h;
+}
+
+/* ---------- 依站練習 ---------- */
+function renderSets(U) {
+  let h = crumb([['首頁', {v: 'home'}], ['單元' + U.no, {v: 'unit', u: U.id}], ['依站練習']]);
+  h += '<p class="muted">每一組的題目會全部列出來，一題一題點選，馬上對答案。紀錄會自動存在這臺裝置。</p>';
+  U.stations.forEach(st => {
+    h += '<h2>' + ST_NAMES[st.no] + '　' + esc(st.name) + '</h2><div class="ql">';
+    U.sets.filter(s => s.st === st.no).forEach(s => {
+      const t = statOf(s.ids);
+      h += '<button class="card unit" onclick=\'go({v:"set",u:"' + U.id + '",k:"' + s.key + '"})\'><b style="font-size:19px">' + esc(s.name.replace(st.name + '・', '')) + '　<span class="muted">' + s.ids.length + ' 題</span></b><span class="muted stat">' + statText(s.ids) + '</span><div class="meter"><u style="width:' + (t.d * 100 / t.n) + '%"></u></div></button>';
+    });
+    h += '</div>';
+  });
+  $('#app').innerHTML = h;
+}
+let streak = 0;
+function renderSet(U) {
+  const set = SETS[V.k] || V.custom;
+  const f = V.f || 'all';
+  let ids = set.ids;
+  if (f === 'star') ids = ids.filter(i => Q[i].star);
+  if (f === 'todo') ids = ids.filter(i => !(i in S.ans));
+  if (f === 'bad') ids = ids.filter(i => S.hist[i]);
+  const back = V.back || {v: 'sets', u: U.id};
+  let h = crumb([['首頁', {v: 'home'}], ['單元' + U.no, {v: 'unit', u: U.id}], [V.back ? '錯題本' : '依站練習', back], [set.name]]);
+  h += '<div class="stickybar"><div class="qtop"><div class="qbar"><u id="pbar"></u></div><span class="qcount" id="pcount"></span></div>';
+  if (!V.custom) h += '<div class="row">' + [['all', '全部'], ['star', '✦ 會考重點'], ['todo', '還沒做的'], ['bad', '曾經做錯的']].map(([k, t]) => '<button class="chip' + (f === k ? ' on' : '') + '" onclick=\'go(Object.assign({},V,{f:"' + k + '"}))\'>' + t + '</button>').join('') + '<button class="chip" onclick="resetSet()">↺ 清除紀錄重做</button></div>';
+  h += '</div>';
+  if (!ids.length) h += '<div class="card" style="text-align:center">這裡沒有題目 🎉</div>';
+  h += '<div class="ql">' + ids.map((id, i) => qCard(Q[id], i + 1, 'p')).join('') + '</div>';
+  $('#app').innerHTML = h;
+  V.ids = ids; streak = 0;
+  // 已做過的題目直接顯示結果？只在「全部」時保留答過的狀態：顯示上次答案
+  ids.forEach(id => { if (V.done && V.done[id] !== undefined) showResult(Q[id], V.done[id]); });
+  V.done = V.done || {};
+  progress();
+}
+function progress() {
+  const ids = V.ids || []; const done = Object.keys(V.done || {}).filter(i => ids.includes(i)).length;
+  const okN = ids.filter(i => V.done[i] === Q[i].a).length;
+  const pb = $('#pbar'), pc = $('#pcount');
+  if (pb) pb.style.width = (ids.length ? done * 100 / ids.length : 0) + '%';
+  if (pc) pc.textContent = '這次 ' + done + ' / ' + ids.length + '・對 ' + okN;
+}
+function resetSet() {
+  const set = SETS[V.k]; if (!set || !confirm('清除「' + set.name + '」的作答紀錄，重新開始？（錯題本不會刪除）')) return;
+  set.ids.forEach(i => delete S.ans[i]); save(); V.done = {}; render();
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('.opt'); if (!b) return;
+  const q = Q[b.dataset.q], v = b.dataset.v, mode = b.dataset.m;
+  if (mode === 't') {   // 測驗：先選，交卷再改
+    b.parentNode.querySelectorAll('.opt').forEach(x => x.classList.remove('sel'));
+    b.classList.add('sel'); V.sel[q.id] = v; tProgress(); return;
+  }
+  V.done = V.done || {}; V.done[q.id] = v;
+  const ok = v === q.a; record(q.id, ok); showResult(q, v); progress();
+  if (ok) { sOk(); streak++; if (streak === 5) toast('🔥 連對 5 題！好厲害'); else if (streak === 10) toast('🌟 連對 10 題！太強了'); else if (streak > 10 && streak % 10 === 0) toast('🏆 連對 ' + streak + ' 題！'); }
+  else { sNo(); streak = 0; }
+  const ids = V.ids || [];
+  if (ids.length && ids.every(i => V.done[i] !== undefined)) {
+    const okN = ids.filter(i => V.done[i] === Q[i].a).length;
+    if (okN === ids.length) setTimeout(() => { party(); toast('🎉 全部答對！'); }, 400);
+    else setTimeout(() => toast('完成！對 ' + okN + ' / ' + ids.length + ' 題'), 400);
+  }
+});
+
+/* ---------- 單元測驗 ---------- */
+function renderTests(U) {
+  let h = crumb([['首頁', {v: 'home'}], ['單元' + U.no, {v: 'unit', u: U.id}], ['單元測驗']]);
+  h += '<p class="muted">測驗時不會馬上對答案；全部寫完按「交卷」，成績用「錯幾題 / 共幾題」表示，錯的題目會放進錯題本。</p><div class="ql">';
+  U.tests.forEach(t => {
+    const hs = S.tests.filter(x => x.k === t.key);
+    const best = hs.length ? hs.reduce((a, b) => (a.w <= b.w ? a : b)) : null;
+    h += '<button class="card unit" onclick=\'go({v:"test",u:"' + U.id + '",k:"' + t.key + '"})\'><b style="font-size:20px">' + t.name + '　<span class="muted">' + t.ids.length + ' 題</span></b><span class="muted">' + t.desc + '</span>' +
+      (hs.length ? '<span class="hist">最近：' + hs.slice(-3).reverse().map(x => x.d + ' 錯 ' + x.w + ' 題 / 共 ' + x.n + ' 題').join('；') + (best ? '<br>最好成績：錯 ' + best.w + ' 題' : '') + '</span>' : '<span class="hist">還沒有測驗紀錄</span>') + '</button>';
+  });
+  $('#app').innerHTML = h + '</div>';
+}
+function renderTest(U) {
+  const t = U.tests.find(x => x.key === V.k);
+  V.sel = V.sel || {};
+  let h = crumb([['首頁', {v: 'home'}], ['單元' + U.no, {v: 'unit', u: U.id}], ['單元測驗', {v: 'tests', u: U.id}], [t.name]]);
+  h += '<div class="stickybar"><div class="qtop"><div class="qbar"><u id="pbar"></u></div><span class="qcount" id="pcount"></span><button class="btn sm pri" id="hand" onclick="handIn()">交卷</button></div></div><div class="ql">';
+  let part = '';
+  t.ids.forEach((id, i) => { const q = Q[id]; const p = q.part || q.sec || ''; if (p !== part) { part = p; h += '<h3>' + esc(p) + '</h3>'; } h += qCard(q, i + 1, 't'); });
+  h += '</div>';
+  $('#app').innerHTML = h; V.ids = t.ids; tProgress();
+}
+function tProgress() { const n = V.ids.length, d = V.ids.filter(i => V.sel[i] !== undefined).length; const pb = $('#pbar'); if (pb) pb.style.width = d * 100 / n + '%'; const pc = $('#pcount'); if (pc) pc.textContent = '已作答 ' + d + ' / ' + n; }
+function handIn() {
+  const U = unitOf(V.u), t = U.tests.find(x => x.key === V.k);
+  const left = V.ids.filter(i => V.sel[i] === undefined).length;
+  if (left && !confirm('還有 ' + left + ' 題沒寫，確定要交卷嗎？（沒寫的算錯）')) return;
+  let w = 0;
+  V.ids.forEach(id => { const q = Q[id], v = V.sel[id]; const ok = v === q.a; if (!ok) w++; record(id, ok); showResult(q, v === undefined ? '（沒寫）' : v); });
+  const d = new Date(); const ds = (d.getMonth() + 1) + '/' + d.getDate();
+  S.tests.push({k: t.key, u: U.id, d: ds, w, n: V.ids.length}); save();
+  $('#hand').disabled = true;
+  const sc = '<div class="card score"><div class="muted">' + esc(t.name) + '・成績</div><div class="big">錯 ' + w + ' 題 / 共 ' + V.ids.length + ' 題</div><div>' + (w === 0 ? '🎉 全部答對，太棒了！' : w <= 3 ? '👍 很接近滿分了！錯的題目已經放進錯題本。' : '加油！錯的題目已經放進錯題本，記得去訂正。') + '</div><div class="row"><button class="btn sm" onclick=\'go({v:"wrong",u:"' + U.id + '"})\'>去錯題本</button><button class="btn sm" onclick="V.sel={};render()">再測一次</button></div></div>';
+  const top = document.querySelector('.stickybar'); top.insertAdjacentHTML('afterend', sc);
+  if (w === 0) party(); else sNo();
+  scrollTo({top: 0, behavior: 'smooth'});
+}
+
+/* ---------- 錯題本 ---------- */
+function renderWrong(U) {
+  const all = !!V.all;
+  const ids = Object.keys(all ? S.hist : S.wrong).filter(k => Q[k] && Q[k].unit === U.id);
+  const order = id => { const q = Q[id]; return (typeof q.st === 'number' ? q.st : q.st === 'pre' ? 5 : 6); };
+  ids.sort((a, b) => order(a) - order(b));
+  let h = crumb([['首頁', {v: 'home'}], ['單元' + U.no, {v: 'unit', u: U.id}], ['錯題本']]);
+  h += '<p class="muted">練習或測驗答錯的題目都會來這裡；重做答對一次就算訂正完成（但「曾經錯過」的紀錄會留著）。</p>';
+  h += '<div class="row"><button class="chip' + (!all ? ' on' : '') + '" onclick=\'go({v:"wrong",u:"' + U.id + '"})\'>待訂正（' + Object.keys(S.wrong).filter(k => Q[k] && Q[k].unit === U.id).length + '）</button><button class="chip' + (all ? ' on' : '') + '" onclick=\'go({v:"wrong",u:"' + U.id + '",all:true})\'>曾經錯過（' + Object.keys(S.hist).filter(k => Q[k] && Q[k].unit === U.id).length + '）</button></div>';
+  if (!ids.length) { $('#app').innerHTML = h + '<div class="card" style="text-align:center;margin-top:12px">🎉 沒有錯題！</div>'; return; }
+  const groups = {};
+  ids.forEach(id => { const q = Q[id]; const g = typeof q.st === 'number' ? ST_NAMES[q.st] + '・' + q.set : q.st === 'pre' ? '學前檢測' : '會考題'; (groups[g] = groups[g] || []).push(id); });
+  h += '<div class="bar2"><button class="btn pri" onclick=\'redo(' + JSON.stringify(ids) + ',"全部錯題")\'>✏️ 重做全部 ' + ids.length + ' 題</button></div>';
+  Object.keys(groups).forEach(g => {
+    h += '<h3>' + esc(g) + '（' + groups[g].length + '）<button class="btn sm" style="margin-left:8px" onclick=\'redo(' + JSON.stringify(groups[g]) + ',' + JSON.stringify(g) + ')\'>重做這組</button></h3><div class="card" style="padding:10px 14px">' +
+      groups[g].map(id => { const q = Q[id]; const t = q.kind === 'mcq' ? esc(q.t.slice(0, 40)) + (q.t.length > 40 ? '…' : '') + '　答案：' + esc('ABCD'[q.ai]) : q.kind === 'tf' ? esc(q.t) + '（' + q.a + '）' : q.kind === 'syn' ? hiWord(q.w, q.s, q.l) + ' → ' + esc(q.a) : fullWord(q) + (q.zy ? '<span class="muted">（' + esc(q.zy) + '）</span>' : '');
+        return '<div style="padding:4px 0;border-top:1px dashed var(--line);font-size:18px">' + t + '　<span class="muted" style="font-size:13px">錯 ' + (S.hist[id] || 1) + ' 次' + (S.wrong[id] ? '' : '・已訂正') + '</span></div>'; }).join('') + '</div>';
+  });
+  $('#app').innerHTML = h;
+}
+function redo(ids, name) { go({v: 'set', u: V.u, custom: {name: '錯題重做：' + name, ids}, back: {v: 'wrong', u: V.u}}); }
+
+/* ---------- 列印 ---------- */
+function renderPrint(U) {
+  let h = crumb([['首頁', {v: 'home'}], ['單元' + U.no, {v: 'unit', u: U.id}], ['列印卷']]);
+  h += '<div class="card"><b style="font-size:20px">🖨️ 單元' + U.no + ' ' + esc(U.title) + '：A4 列印卷</b><p class="muted" style="margin:6px 0 12px">題目卷和解析分開，兩份一起印。題目卷包含：學前檢測單、四站字表默寫、即時操練、會考題。</p>' +
+    '<div class="row"><a class="btn pri" href="print/' + U.id + '-questions.pdf" target="_blank">📄 題目卷</a><a class="btn sun" href="print/' + U.id + '-answers.pdf" target="_blank">✅ 解析</a></div></div>';
+  $('#app').innerHTML = h;
+}
+
+/* ---------- 觀念 ---------- */
+const CONCEPT = {u1: `
+<h2 style="margin-top:0">🧭 圖解語文密碼：認識字形</h2>
+<div class="box"><b>漢字特性：一字一義</b><br>・表形：透過部首、偏旁記憶單字<br>・表義：從前後文用詞，類推字義</div>
+<h3>❶ 透過部首、偏旁記憶單字</h3>
+<table><tr><th colspan="3">實戰一　「言」部和「說話、談論」相關</th></tr>
+<tr><td>為人<b>詬</b>病<br><span class="ok">○詬</span>　<span class="no">×垢</span></td><td><b>辯</b>才無礙<br><span class="ok">○辯</span>　<span class="no">×辨</span></td><td><b>訣</b>別<br><span class="ok">○訣</span>　<span class="no">×決</span></td></tr>
+<tr><td>形容招人譏罵、指摘</td><td>形容人能言善道</td><td>形容與人辭別、話別</td></tr></table>
+<table><tr><th colspan="3">實戰二　「目」部和「眼睛、視線」相關</th></tr>
+<tr><td>不理不<b>睬</b><br><span class="ok">○睬</span>　<span class="no">×綵</span></td><td>青<b>睞</b><br><span class="ok">○睞</span>　<span class="no">×徠</span></td><td>高瞻遠<b>矚</b><br><span class="ok">○矚</span>　<span class="no">×囑</span></td></tr>
+<tr><td>形容不會理會他人，代表目光焦點不在他人身上</td><td>形容受人重視，目光焦點在你身上</td><td>形容人目光遠大</td></tr></table>
+<h3>❷ 從前後文用詞，類推字義</h3>
+<table><tr><th colspan="2">實戰一　聲符「朱」</th></tr>
+<tr><td><b>蛛</b>網塵埃</td><td>要用「蜘蛛」的「蛛」，才能與「蜘蛛結網」的「網」配合</td></tr>
+<tr><td><b>珠</b>聯璧合</td><td>比喻美好的事物相匹配，常用於祝賀新婚。要用「珍珠」的「珠」，才能與「璧玉」配合</td></tr>
+<tr><td><b>株</b>連九族</td><td>要用「木」部的「株」，才能與「連根剷除」的意思配合</td></tr>
+<tr><td>口<b>誅</b>筆伐</td><td>用言語和文字來揭發、譴責他人的罪狀。要用「言」部的「誅」，才能與「口」配合</td></tr></table>
+<table><tr><th colspan="2">實戰二　故、固</th></tr>
+<tr><td><b>故</b>步自封</td><td>形容守舊不知變通，「故」有「舊有」之意，與前後文意呼應</td></tr>
+<tr><td><b>固</b>有道德</td><td>形容傳統不變的道德，「固」有「固定不變」之意，與前後文意呼應</td></tr></table>
+<div class="box">📌 會考趨勢：字形、字音每年約各 1 題；題目大多取材日常用語、成語，要熟記實際用法。</div>`};
+
+window.addEventListener('scroll', () => { $('#topbtn').style.display = scrollY > 600 ? 'block' : 'none'; }, {passive: true});
+render();
+</script>
+<script src="../offline.js"></script>
+</body>
+</html>
