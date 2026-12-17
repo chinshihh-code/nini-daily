@@ -7,14 +7,14 @@
 <link rel="preload" href="fonts/edukai-5.1.ttf" as="font" type="font/ttf" crossorigin>
 <style>
 @font-face{font-family:"TW-MOE-Std-Kai";src:url("fonts/edukai-5.1.ttf") format("truetype");font-display:swap;}
-.credit{text-align:center;font-size:12px;color:#8583a3;margin:0;padding:0 20px calc(110px + env(safe-area-inset-bottom,0px))}
+.credit{text-align:center;font-size:12px;color:#9a7b6c;margin:0;padding:0 20px calc(110px + env(safe-area-inset-bottom,0px))}
 :root{
   /* 版面想法：柔和的粉彩文具感——圓角白卡、淡淡陰影、粉圓字體 */
-  --ink:#4b4a6b; --ink2:#8583a3; --bg:#f8f4fc; --card:#ffffff; --line:#ebe5f5; --edge:#e7e0f4;
-  --blue:#6f82ee; --blue-soft:#e8ebff; --coral:#ffa6b6; --coral-soft:#ffecef;
-  --sun:#ffdc85; --sun-soft:#fff7e0; --mint:#56c8a7; --mint-soft:#e2f7ef; --bad:#f07a8a;
-  --mint-ink:#1c8f72; --bad-ink:#d04a60;
-  --soft:0 6px 18px rgba(123,110,170,.13); --press:0 3px 0 rgba(123,110,170,.16),0 6px 16px rgba(123,110,170,.12);
+  --ink:#5a4036; --ink2:#9a7b6c; --bg:#fbefe7; --card:#fffaf6; --line:#f3e1d6; --edge:#efd8cb;
+  --blue:#c97b63; --blue-soft:#fbe3d9; --coral:#e9a39a; --coral-soft:#fde8e3;
+  --sun:#f3cf8f; --sun-soft:#fdf1dc; --mint:#8cbfa0; --mint-soft:#e6f3ea; --bad:#e08a7f;
+  --mint-ink:#3f7d5a; --bad-ink:#b5503f;
+  --soft:0 6px 18px rgba(150,105,85,.13); --press:0 3px 0 rgba(150,105,85,.16),0 6px 16px rgba(150,105,85,.12);
   --display:"TW-MOE-Std-Kai","BiauKai","DFKai-SB","標楷體","TW-Kai","Kaiti TC","PingFang TC",serif;
   --body:"TW-MOE-Std-Kai","BiauKai","DFKai-SB","標楷體","TW-Kai","Kaiti TC","PingFang TC",serif;
   --kai:"TW-MOE-Std-Kai","BiauKai","DFKai-SB","標楷體","TW-Kai","Kaiti TC","PingFang TC",serif;
@@ -23,7 +23,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-text-size-adjust:100%;
-  background-image:radial-gradient(circle at 8% 4%,#ffeef2 0,transparent 32%),radial-gradient(circle at 96% 12%,#e6f7f1 0,transparent 30%),radial-gradient(circle at 60% 100%,#fff5d9 0,transparent 36%);background-attachment:fixed}
+  background-image:radial-gradient(circle at 8% 4%,#fde4da 0,transparent 32%),radial-gradient(circle at 96% 12%,#fdf1e6 0,transparent 30%),radial-gradient(circle at 60% 100%,#fbe9d8 0,transparent 36%);background-attachment:fixed}
 button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 #shell{position:relative;z-index:1;min-height:100%;display:flex;flex-direction:column}
@@ -106,7 +106,7 @@ p{margin:0}
 .opt.han{font-family:var(--kai);font-size:38px} .opt.wd{font-family:var(--kai);font-size:26px}
 .opt.on{background:var(--blue);color:#fff;border-color:var(--blue);transform:scale(.98)}
 .qnav{display:flex;justify-content:space-between;gap:12px;margin-top:16px;flex-wrap:wrap}
-.pad{align-self:center;position:relative;width:min(300px,70vw);aspect-ratio:1;border:2px solid #d9cfee;border-radius:18px;background:#fff;
+.pad{align-self:center;position:relative;width:min(300px,70vw);aspect-ratio:1;border:2px solid #efd8cb;border-radius:18px;background:#fff;
   background-image:linear-gradient(90deg,transparent calc(50% - 1px),#f1b8b3 calc(50% - 1px),#f1b8b3 calc(50% + 1px),transparent calc(50% + 1px)),linear-gradient(transparent calc(50% - 1px),#f1b8b3 calc(50% - 1px),#f1b8b3 calc(50% + 1px),transparent calc(50% + 1px))}
 .pad canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;border-radius:9px}
 .pad,.pad canvas{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -174,29 +174,29 @@ p{margin:0}
 .btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
 .btn.hot{background:var(--coral);border-color:var(--coral);color:var(--ink)}
 .btn.sun{background:var(--sun);border-color:var(--sun)}
-.chip{box-shadow:0 2px 0 rgba(123,110,170,.1)}
+.chip{box-shadow:0 2px 0 rgba(150,105,85,.1)}
 .chip.on{background:var(--blue);border-color:var(--blue);box-shadow:var(--soft)}
 .seg{border-radius:18px}.seg button.on{background:var(--sun)}
 .brand i{border:0;border-radius:14px;background:var(--coral);color:#fff;box-shadow:var(--soft)}
-.pill{border-color:var(--edge);box-shadow:0 2px 0 rgba(123,110,170,.08)}
-.pill b{color:var(--bad-ink)}.pill.star b{color:#e2a400}
-nav.tabs{border-top:0;box-shadow:0 -6px 20px rgba(123,110,170,.12);border-radius:26px 26px 0 0}
+.pill{border-color:var(--edge);box-shadow:0 2px 0 rgba(150,105,85,.08)}
+.pill b{color:var(--bad-ink)}.pill.star b{color:#c4851c}
+nav.tabs{border-top:0;box-shadow:0 -6px 20px rgba(150,105,85,.12);border-radius:26px 26px 0 0}
 nav.tabs button i{border-radius:50%}
 nav.tabs button.on i{background:var(--sun);border-color:transparent;box-shadow:var(--soft)}
-.hero .rank{background:linear-gradient(135deg,#8a9af5,#a99bf0);border:0}
+.hero .rank{background:linear-gradient(135deg,#d99a82,#e8b4a0);border:0}
 .lvbar{border:0;background:rgba(255,255,255,.35)}
 .t1{background:var(--coral-soft);color:var(--ink)}.t2{background:var(--sun-soft)}.t3{background:var(--mint-soft)}.t4{background:var(--blue-soft)}
-.tile{border:0}.tile i{width:58px;height:58px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:30px;margin-bottom:6px;box-shadow:0 2px 0 rgba(123,110,170,.1)}
-.lesson{border-radius:20px;box-shadow:0 2px 0 rgba(123,110,170,.1)}
+.tile{border:0}.tile i{width:58px;height:58px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:30px;margin-bottom:6px;box-shadow:0 2px 0 rgba(150,105,85,.1)}
+.lesson{border-radius:20px;box-shadow:0 2px 0 rgba(150,105,85,.1)}
 .meter{height:12px}
-.badge i{border-color:#ddd5ee;color:#cfc6e4}
+.badge i{border-color:#efd8cb;color:#e3c9bb}
 .badge.got i{border-color:var(--bad);color:var(--bad-ink);background:var(--coral-soft)}
 .qtype{background:var(--blue-soft);color:var(--blue);border-radius:999px}
 .qbar{border:0;background:#fff;box-shadow:inset 0 0 0 1.5px var(--edge)}.qbar i{border-radius:999px}
 .qword em{color:var(--bad-ink);border-bottom-color:var(--coral)}
 .qword .bk{border-color:var(--coral)}
 .qhint{border-radius:16px}
-.confirm,.note{border-color:#f3e3ad;border-radius:18px}
+.confirm,.note{border-color:#f2dcb7;border-radius:18px}
 .chk .mine,.chk .right{border-color:var(--edge);border-radius:16px}
 .btn.ok.on{background:var(--mint);border-color:var(--mint);color:#fff}.btn.no.on{background:var(--bad);border-color:var(--bad);color:#fff}
 .ring,.ring div{border:0}.ring{box-shadow:var(--soft)}
@@ -209,7 +209,7 @@ nav.tabs button.on i{background:var(--sun);border-color:transparent;box-shadow:v
 .chip:not(.on){color:var(--ink2)}
 
 /* 生字關卡 */
-.t5{background:#efe9ff}
+.t5{background:#fbe3d9}
 .radq{border-top:1.5px dashed var(--edge);padding-top:14px}
 .radopts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
 .opt.rad{font-family:var(--kai);font-size:32px;min-height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;gap:2px}
@@ -231,7 +231,7 @@ nav.tabs button.on i{background:var(--sun);border-color:transparent;box-shadow:v
 .ghost{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--kai);font-size:min(230px,54vw);line-height:1;color:rgba(111,130,238,.18);pointer-events:none}
 @media (max-width:760px){.cardrow{grid-template-columns:1fr}}
 
-.back{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:4px 14px;border-radius:999px;background:var(--card);border:1.5px solid var(--edge);color:var(--ink);font-weight:700;text-decoration:none;box-shadow:0 2px 0 rgba(123,110,170,.1);font-size:15px}
+.back{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:4px 14px;border-radius:999px;background:var(--card);border:1.5px solid var(--edge);color:var(--ink);font-weight:700;text-decoration:none;box-shadow:0 2px 0 rgba(150,105,85,.1);font-size:15px}
 
 </style>
 <link rel="manifest" href="../manifest.webmanifest">
@@ -527,7 +527,7 @@ function inkMove(x,e,pos){const evs=e.getCoalescedEvents?e.getCoalescedEvents():
 function initCardPad(){
   const cv=$('#cpad');if(!cv)return;const rect=cv.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);
   cv.width=Math.round(rect.width*dpr);cv.height=Math.round(rect.height*dpr);
-  const x=cv.getContext('2d');x.lineCap='round';x.lineJoin='round';x.strokeStyle='#4b4a6b';x.lineWidth=cv.width/34;let down=false;
+  const x=cv.getContext('2d');x.lineCap='round';x.lineJoin='round';x.strokeStyle='#5a4036';x.lineWidth=cv.width/34;let down=false;
   if(ui.cardInk){const im=new Image();im.onload=()=>x.drawImage(im,0,0,cv.width,cv.height);im.src=ui.cardInk;}
   const pos=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)/r.width*cv.width,(e.clientY-r.top)/r.height*cv.height];};
   cv.addEventListener('pointerdown',e=>{e.preventDefault();down=true;try{cv.setPointerCapture(e.pointerId);}catch(_){ }const p=pos(e);x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(p[0]+0.1,p[1]+0.1);x.stroke();});

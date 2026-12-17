@@ -7,36 +7,36 @@
 <link rel="preload" href="../fonts/edukai-5.1.ttf" as="font" type="font/ttf" crossorigin>
 <style>
 @font-face{font-family:"TW-MOE-Std-Kai";src:url("../fonts/edukai-5.1.ttf") format("truetype");font-display:swap;}
-.credit{text-align:center;font-size:12px;color:#8583a3;margin:0;padding:0 16px calc(24px + env(safe-area-inset-bottom,0px))}
+.credit{text-align:center;font-size:12px;color:#9a7b6c;margin:0;padding:0 16px calc(24px + env(safe-area-inset-bottom,0px))}
 :root{
-  --ink:#4b4a6b; --ink2:#8583a3; --bg:#f8f4fc; --card:#ffffff; --line:#ebe5f5; --edge:#e7e0f4;
-  --blue:#6f82ee; --blue-soft:#e8ebff; --coral:#ffa6b6; --coral-soft:#ffecef;
-  --sun:#ffdc85; --sun-soft:#fff7e0; --mint:#56c8a7; --mint-soft:#e2f7ef; --bad:#f07a8a;
-  --mint-ink:#1c8f72; --bad-ink:#d04a60; --star:#e2a400;
-  --soft:0 6px 18px rgba(123,110,170,.13); --press:0 3px 0 rgba(123,110,170,.16),0 6px 16px rgba(123,110,170,.12);
+  --ink:#5a4036; --ink2:#9a7b6c; --bg:#fbefe7; --card:#fffaf6; --line:#f3e1d6; --edge:#efd8cb;
+  --blue:#c97b63; --blue-soft:#fbe3d9; --coral:#e9a39a; --coral-soft:#fde8e3;
+  --sun:#f3cf8f; --sun-soft:#fdf1dc; --mint:#8cbfa0; --mint-soft:#e6f3ea; --bad:#e08a7f;
+  --mint-ink:#3f7d5a; --bad-ink:#b5503f; --star:#c4851c;
+  --soft:0 6px 18px rgba(150,105,85,.13); --press:0 3px 0 rgba(150,105,85,.16),0 6px 16px rgba(150,105,85,.12);
   --kai:"TW-MOE-Std-Kai","BiauKai","DFKai-SB","標楷體","TW-Kai","Kaiti TC","PingFang TC",serif;
   color-scheme:light;
 }
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
 body{background:var(--bg);color:var(--ink);font-family:var(--kai);font-size:17px;line-height:1.6;-webkit-text-size-adjust:100%;
-  background-image:radial-gradient(circle at 8% 4%,#ffeef2 0,transparent 32%),radial-gradient(circle at 96% 12%,#e6f7f1 0,transparent 30%),radial-gradient(circle at 60% 100%,#fff5d9 0,transparent 36%);background-attachment:fixed}
+  background-image:radial-gradient(circle at 8% 4%,#fde4da 0,transparent 32%),radial-gradient(circle at 96% 12%,#fdf1e6 0,transparent 30%),radial-gradient(circle at 60% 100%,#fbe9d8 0,transparent 36%);background-attachment:fixed}
 button,select{font:inherit;color:inherit}
 button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 h1,h2,h3,p{margin:0}
 h2{font-size:20px;margin:22px 0 10px;line-height:1.3}
 header.top{display:flex;align-items:center;gap:10px;padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top,0px));flex-wrap:wrap}
-.back{display:inline-flex;align-items:center;min-height:40px;padding:4px 14px;border-radius:999px;background:var(--card);border:1.5px solid var(--edge);font-weight:700;text-decoration:none;color:var(--ink);box-shadow:0 2px 0 rgba(123,110,170,.1);font-size:15px}
+.back{display:inline-flex;align-items:center;min-height:40px;padding:4px 14px;border-radius:999px;background:var(--card);border:1.5px solid var(--edge);font-weight:700;text-decoration:none;color:var(--ink);box-shadow:0 2px 0 rgba(150,105,85,.1);font-size:15px}
 .brand{font-weight:700;font-size:20px;letter-spacing:.04em;display:flex;align-items:center;gap:8px}
 .brand i{font-style:normal;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:12px;background:var(--coral);color:#fff;font-size:21px;box-shadow:var(--soft)}
 .pills{margin-left:auto;display:flex;gap:8px;align-items:center}
 .pill{display:inline-flex;align-items:center;gap:5px;background:var(--card);border:1.5px solid var(--edge);border-radius:999px;padding:3px 12px;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums;min-height:36px}
 .pill b{color:var(--star)}
-button.pill{box-shadow:0 2px 0 rgba(123,110,170,.08)}
-.pill.snd{--sb:#8a9af5;padding:2px 8px;background:var(--sun-soft);border-color:#f3e3ad;transition:transform .12s}
+button.pill{box-shadow:0 2px 0 rgba(150,105,85,.08)}
+.pill.snd{--sb:#d99a82;padding:2px 8px;background:var(--sun-soft);border-color:#f2dcb7;transition:transform .12s}
 .pill.snd:active{transform:scale(.9)}
-.pill.snd.off{--sb:#cfc6e4;background:var(--card);border-color:var(--edge)}
+.pill.snd.off{--sb:#e3c9bb;background:var(--card);border-color:var(--edge)}
 .pill.snd svg{display:block}
 .pill.snd .nt{animation:bop 1.6s ease-in-out infinite;transform-origin:27px 6px}
 @keyframes bop{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-1.5px) rotate(8deg)}}
@@ -51,12 +51,12 @@ a.btn{text-decoration:none;color:var(--ink)}
 .btn.sm{min-height:42px;font-size:16px;padding:6px 14px;border-radius:14px}
 .btn[disabled]{opacity:.45;pointer-events:none}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.chip{min-height:42px;padding:5px 14px;border-radius:999px;border:1.5px solid var(--edge);background:var(--card);font-weight:700;font-size:16px;color:var(--ink2);box-shadow:0 2px 0 rgba(123,110,170,.1)}
+.chip{min-height:42px;padding:5px 14px;border-radius:999px;border:1.5px solid var(--edge);background:var(--card);font-weight:700;font-size:16px;color:var(--ink2);box-shadow:0 2px 0 rgba(150,105,85,.1)}
 .chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
 /* 首頁 */
 .topics{display:grid;gap:12px}
 .topic{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;text-align:left;width:100%;border:0;border-radius:24px;padding:16px;box-shadow:var(--soft)}
-.topic i{font-style:normal;width:60px;height:60px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:32px;box-shadow:0 2px 0 rgba(123,110,170,.1)}
+.topic i{font-style:normal;width:60px;height:60px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:32px;box-shadow:0 2px 0 rgba(150,105,85,.1)}
 .topic b{font-size:21px;display:block;line-height:1.3}
 .topic span{font-size:14px;color:var(--ink2)}
 .topic em{font-style:normal;font-weight:700;color:var(--star);font-size:15px;text-align:right;white-space:nowrap}
@@ -65,11 +65,11 @@ a.btn{text-decoration:none;color:var(--ink)}
 .meter u{display:block;height:100%;background:var(--mint);border-radius:999px}
 /* 回數 */
 .rounds{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.rd{border:1.5px solid var(--edge);background:var(--card);border-radius:16px;padding:6px 2px 4px;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;box-shadow:0 2px 0 rgba(123,110,170,.1)}
+.rd{border:1.5px solid var(--edge);background:var(--card);border-radius:16px;padding:6px 2px 4px;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;box-shadow:0 2px 0 rgba(150,105,85,.1)}
 .rd b{font-size:18px}
-.rd small{font-size:13px;letter-spacing:1px;color:#d9d2ea}
+.rd small{font-size:13px;letter-spacing:1px;color:#e8d5ca}
 .rd small s{text-decoration:none;color:var(--star)}
-.rd.done{background:var(--sun-soft);border-color:#f3e3ad}
+.rd.done{background:var(--sun-soft);border-color:#f2dcb7}
 .range{display:grid;gap:12px}
 .range select{min-height:46px;border-radius:14px;border:1.5px solid var(--edge);background:var(--card);padding:4px 10px;font-weight:700;font-size:17px}
 .lab{font-size:14px;font-weight:700;color:var(--ink2);flex:0 0 100%}
@@ -115,7 +115,7 @@ a.btn{text-decoration:none;color:var(--ink)}
 /* 成績 */
 .result{text-align:center;display:grid;gap:8px;justify-items:center;padding:22px 16px}
 .result .big{font-size:54px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
-.result .stars{font-size:44px;letter-spacing:6px;color:#e3dcf1;line-height:1}
+.result .stars{font-size:44px;letter-spacing:6px;color:#efe0d6;line-height:1}
 .result .stars s{text-decoration:none;color:var(--star);display:inline-block;animation:pop .5s both}
 .result .stars s:nth-child(2){animation-delay:.18s}.result .stars s:nth-child(3){animation-delay:.36s}
 @keyframes pop{0%{transform:scale(0) rotate(-40deg)}70%{transform:scale(1.35) rotate(8deg)}100%{transform:scale(1)}}
@@ -125,13 +125,13 @@ a.btn{text-decoration:none;color:var(--ink)}
 .rv s{color:var(--bad-ink)}.rv b{color:var(--mint-ink)}
 .tag{display:inline-block;font-size:13px;font-weight:700;border-radius:8px;padding:0 8px;background:var(--blue-soft);margin-right:6px}
 /* 提示 */
-#toast{position:fixed;left:50%;top:18%;transform:translate(-50%,-20px) scale(.8);z-index:10;background:var(--sun);border-radius:999px;padding:10px 24px;font-weight:700;font-size:22px;box-shadow:0 10px 30px rgba(123,110,170,.3);opacity:0;pointer-events:none;white-space:nowrap}
+#toast{position:fixed;left:50%;top:18%;transform:translate(-50%,-20px) scale(.8);z-index:10;background:var(--sun);border-radius:999px;padding:10px 24px;font-weight:700;font-size:22px;box-shadow:0 10px 30px rgba(150,105,85,.3);opacity:0;pointer-events:none;white-space:nowrap}
 #toast.show{animation:toast 1.7s both}
 @keyframes toast{0%{opacity:0;transform:translate(-50%,-20px) scale(.6)}15%{opacity:1;transform:translate(-50%,0) scale(1.12)}25%{transform:translate(-50%,0) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-10px) scale(1)}}
 /* 練習卷 */
 .pages{display:grid;gap:14px;justify-items:center;margin-top:14px}
 .pages img{width:100%;border:1.5px solid var(--edge);border-radius:8px;box-shadow:var(--soft);background:#fff}
-.note{background:var(--sun-soft);border:1.5px solid #f3e3ad;border-radius:18px;padding:10px 14px;font-size:15px}
+.note{background:var(--sun-soft);border:1.5px solid #f2dcb7;border-radius:18px;padding:10px 14px;font-size:15px}
 .seg2{display:flex;gap:8px;flex-wrap:wrap}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:9;width:100%;height:100%}
 .brand i{display:none}
@@ -166,14 +166,14 @@ const T={I:{name:'成語形音義',icon:'成',desc:'看例句，選出正確的�
 const TK=['I','P','X'];
 /* 音效按鈕：開著是會唱歌的小喇叭，關掉是睡著的小喇叭 */
 const SND_BODY='<path d="M7 12.5h4.2l6.3-5.2c.9-.7 2.2-.1 2.2 1v15.4c0 1.1-1.3 1.7-2.2 1L11.2 19.5H7c-1.4 0-2.5-1.1-2.5-2.5v-2c0-1.4 1.1-2.5 2.5-2.5z" fill="var(--sb)"/>'+
-  '<circle cx="9.2" cy="15.9" r="1.5" fill="#ffb3c1" opacity=".9"/>';
+  '<circle cx="9.2" cy="15.9" r="1.5" fill="#f0b8ab" opacity=".9"/>';
 const SND_ON='<svg viewBox="0 0 34 32" width="36" height="34" aria-hidden="true">'+SND_BODY+
-  '<circle cx="12.6" cy="14.3" r="1.15" fill="#4b4a6b"/><circle cx="16.2" cy="14.3" r="1.15" fill="#4b4a6b"/><path d="M12.9 17.2q1.5 1.5 3 0" stroke="#4b4a6b" stroke-width="1.1" fill="none" stroke-linecap="round"/>'+
-  '<path d="M23 12.2q2.4 3.8 0 7.6" stroke="#ff8fa3" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M26.3 9.4q4.4 6.6 0 13.2" stroke="#ffc94d" stroke-width="2" fill="none" stroke-linecap="round"/>'+
-  '<g class="nt"><path d="M27.5 3.2v4.4" stroke="#56c8a7" stroke-width="1.4" stroke-linecap="round"/><path d="M27.5 3.2l3 -.9v1.6l-3 .9" fill="#56c8a7"/><ellipse cx="26.5" cy="7.8" rx="1.5" ry="1.15" fill="#56c8a7"/></g></svg>';
+  '<circle cx="12.6" cy="14.3" r="1.15" fill="#5a4036"/><circle cx="16.2" cy="14.3" r="1.15" fill="#5a4036"/><path d="M12.9 17.2q1.5 1.5 3 0" stroke="#5a4036" stroke-width="1.1" fill="none" stroke-linecap="round"/>'+
+  '<path d="M23 12.2q2.4 3.8 0 7.6" stroke="#e59a8d" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M26.3 9.4q4.4 6.6 0 13.2" stroke="#ffc94d" stroke-width="2" fill="none" stroke-linecap="round"/>'+
+  '<g class="nt"><path d="M27.5 3.2v4.4" stroke="#8cbfa0" stroke-width="1.4" stroke-linecap="round"/><path d="M27.5 3.2l3 -.9v1.6l-3 .9" fill="#8cbfa0"/><ellipse cx="26.5" cy="7.8" rx="1.5" ry="1.15" fill="#8cbfa0"/></g></svg>';
 const SND_OFF='<svg viewBox="0 0 34 32" width="36" height="34" aria-hidden="true">'+SND_BODY+
-  '<path d="M11.6 14.6q1 .9 2 0M15.2 14.6q1 .9 2 0" stroke="#4b4a6b" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M13.6 17.6h1.8" stroke="#4b4a6b" stroke-width="1.1" stroke-linecap="round"/>'+
-  '<text x="22" y="17" font-size="7" font-weight="700" fill="#8583a3" font-family="sans-serif">z</text><text x="26" y="11.5" font-size="9" font-weight="700" fill="#8583a3" font-family="sans-serif">Z</text></svg>';
+  '<path d="M11.6 14.6q1 .9 2 0M15.2 14.6q1 .9 2 0" stroke="#5a4036" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M13.6 17.6h1.8" stroke="#5a4036" stroke-width="1.1" stroke-linecap="round"/>'+
+  '<text x="22" y="17" font-size="7" font-weight="700" fill="#9a7b6c" font-family="sans-serif">z</text><text x="26" y="11.5" font-size="9" font-weight="700" fill="#9a7b6c" font-family="sans-serif">Z</text></svg>';
 
 /* ---------- 紀錄 ---------- */
 let S={best:{},mist:{},mute:false};
@@ -247,7 +247,7 @@ function stopFx(){fxId++;const c=$('#fx');c.getContext('2d').clearRect(0,0,c.wid
 function confetti(){
   const me=++fxId;
   const c=$('#fx'),x=c.getContext('2d'),W=c.width=innerWidth,H=c.height=innerHeight;
-  const cols=['#6f82ee','#ffa6b6','#ffdc85','#56c8a7','#f07a8a','#b79df2'],ps=[];
+  const cols=['#c97b63','#e9a39a','#f3cf8f','#8cbfa0','#e08a7f','#e8b4a0'],ps=[];
   for(let i=0;i<170;i++){const side=i%3;ps.push({x:side===0?Math.random()*W:(side===1?0:W),y:side===0?-20-Math.random()*H*.5:H*.7,
     vx:side===0?(Math.random()-.5)*3:(side===1?1:-1)*(3+Math.random()*7),vy:side===0?2+Math.random()*4:-(9+Math.random()*8),
     s:7+Math.random()*8,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[i%cols.length],k:i%4===0});}
