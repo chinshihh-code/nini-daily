@@ -137,6 +137,9 @@ main{width:100%;max-width:860px;margin:0 auto;padding:4px 16px calc(48px + env(s
 .brow .qw.cq{flex-direction:column;align-items:flex-start}
 .brow .opts:has(.co){grid-template-columns:repeat(auto-fit,minmax(78px,1fr))}
 .brow .opt.co{font-size:20px}
+.opts:has(.lo),.brow .opts:has(.lo){grid-template-columns:repeat(2,1fr)}
+.opt.co.lo,.brow .opt.co.lo{font-size:16px;line-height:1.4}
+.tg{color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:4px}
 .cc .lx{display:flex;flex-wrap:wrap;gap:4px 18px}
 .cc .lx b{font-size:22px;color:var(--bad-ink,#c33)}
 .cc table.books img{width:110px;border-radius:8px}
@@ -270,6 +273,7 @@ main{width:100%;max-width:860px;margin:0 auto;padding:4px 16px calc(48px + env(s
 <script src="data/u1.js"></script>
 <script src="data/u2.js"></script>
 <script src="data/u3.js"></script>
+<script src="data/u4.js"></script>
 <script>
 'use strict';
 const UNITS = window.GW_DATA || [];
@@ -466,7 +470,8 @@ function statOf(ids) { let d = 0, c = 0; ids.forEach(i => { if (i in S.ans) { d+
 function statText(ids) { const s = statOf(ids); return '已練 ' + s.d + ' / ' + s.n + ' 個詞・答對 ' + s.c + ' 個（' + (s.d ? Math.round(s.c * 100 / s.d) : 0) + '%）'; }
 
 /* ---------- 題目畫面 ---------- */
-function clsHTML(q) { return (q.img ? '<img class="qimg" src="' + q.img + '" alt="">' : '') + (q.t ? '<span class="' + (q.t.length <= 2 ? 'cc1' : 'cct') + '">' + esc(q.t) + '</span>' : '') + (q.sub ? '<span class="csub">' + esc(q.sub) + '</span>' : ''); }
+function hlT(t) { return esc(t).replace(/【(.+?)】/g, '<u class="tg">$1</u>'); }   // 單元肆：【X】＝要判別的字
+function clsHTML(q) { return (q.img ? '<img class="qimg" src="' + q.img + '" alt="">' : '') + (q.t ? '<span class="' + (q.t.replace(/[【】]/g, '').length <= 2 ? 'cc1' : 'cct') + '">' + hlT(q.t) + '</span>' : '') + (q.sub ? '<span class="csub">' + esc(q.sub) + '</span>' : ''); }
 function wordHTML(q, fill, cls) {
   if (q.kind === 'cls') return clsHTML(q);
   if (q.ask === 'zy') {   // 看字選注音：字放框裡，答完在上面顯示注音
@@ -495,7 +500,7 @@ function wordHTML(q, fill, cls) {
 }
 function hiWord(w, s, l) { return esc(w.slice(0, s)) + '<em>' + esc(w.substr(s, l)) + '</em>' + esc(w.slice(s + l)); }
 function fullWord(q) {
-  if (q.kind === 'cls') return q.t && q.t.length <= 3 ? '<em>' + esc(q.t) + '</em>' : '';
+  if (q.kind === 'cls') return q.t && q.t.length <= 3 ? '<em>' + esc(q.t) + '</em>' : '';   // 短字才在回饋中重述
   if (q.kind === 'drill') return esc(q.pre) + '<em>' + esc(q.a) + '</em>' + esc(q.post);
   if (q.all) return esc(q.w).split(esc(q.k || q.a)).join('<em>' + esc(q.k || q.a) + '</em>');
   return hiWord(q.w, q.s, q.l);
@@ -536,7 +541,7 @@ function optsHTML(q, mode) {
   const letters = 'ABCD';
   return '<div class="opts' + (long ? ' long' : '') + '">' + q.o.map((o, i) => {
     const lab = long || q.abc ? '<span class="lt">(' + letters[i] + ')</span>' : '';
-    return '<button class="opt' + (q.ask === 'zy' ? ' zo' : q.kind === 'cls' ? ' co' : '') + '" data-q="' + q.id + '" data-v="' + esc(o) + '" data-m="' + mode + '">' + lab + esc(o) + '</button>';
+    return '<button class="opt' + (q.ask === 'zy' ? ' zo' : q.kind === 'cls' ? ' co' + (q.o.some(x => x.length > 3) ? ' lo' : '') : '') + '" data-q="' + q.id + '" data-v="' + esc(o) + '" data-m="' + mode + '">' + lab + esc(o) + '</button>';
   }).join('') + '</div>';
 }
 function qCard(q, n, mode) {
@@ -823,7 +828,7 @@ function renderWrong(U) {
   h += '<div class="bar2"><button class="btn pri" onclick=\'redo(' + JSON.stringify(ids) + ',"全部錯題")\'>✏️ 重做全部 ' + ids.length + ' 題</button></div>';
   Object.keys(groups).forEach(g => {
     h += '<h3>' + esc(g) + '（' + groups[g].length + '）<button class="btn sm" style="margin-left:8px" onclick=\'redo(' + JSON.stringify(groups[g]) + ',' + JSON.stringify(g) + ')\'>重做這組</button></h3><div class="card" style="padding:10px 14px">' +
-      groups[g].map(id => { const q = Q[id]; const t = q.kind === 'cls' ? (q.img ? '［圖］' : '') + esc((q.t || '').slice(0, 40)) + (q.sub ? '<span class="muted">（' + esc(q.sub) + '）</span>' : '') + ' → <b>' + esc(q.a) + '</b>' : q.kind === 'mcq' ? esc(q.t.slice(0, 40)) + (q.t.length > 40 ? '…' : '') + '　答案：' + esc('ABCD'[q.ai]) : q.kind === 'tf' ? esc(q.t) + '（' + q.a + '）' : q.kind === 'syn' ? hiWord(q.w, q.s, q.l) + ' → ' + esc(q.a) : fullWord(q) + (q.zy ? '<span class="muted">（' + esc(q.zy) + '）</span>' : '');
+      groups[g].map(id => { const q = Q[id]; const t = q.kind === 'cls' ? (q.img ? '［圖］' : '') + hlT((q.t || '').slice(0, 40)) + (q.sub ? '<span class="muted">（' + esc(q.sub) + '）</span>' : '') + ' → <b>' + esc(q.a) + '</b>' : q.kind === 'mcq' ? esc(q.t.slice(0, 40)) + (q.t.length > 40 ? '…' : '') + '　答案：' + esc('ABCD'[q.ai]) : q.kind === 'tf' ? esc(q.t) + '（' + q.a + '）' : q.kind === 'syn' ? hiWord(q.w, q.s, q.l) + ' → ' + esc(q.a) : fullWord(q) + (q.zy ? '<span class="muted">（' + esc(q.zy) + '）</span>' : '');
         return '<div style="padding:4px 0;border-top:1px dashed var(--line);font-size:18px">' + t + '　<span class="muted" style="font-size:13px">錯 ' + (S.hist[id] || 1) + ' 次' + (S.wrong[id] ? '' : '・已訂正') + '</span></div>'; }).join('') + '</div>';
   });
   $('#app').innerHTML = h;
@@ -869,7 +874,7 @@ function doPrint(show, multi) {
       const q = Q[i], no = blanks.length + n + 1;
       if (q.kind === 'tf') h += '<div class="pq">' + pAns(q.a, show) + ' ' + no + '. ' + esc(q.t) + (show && q.fix ? '<div class="pn">' + (q.why ? '讀音：' : '正確寫法：') + esc(q.fix) + '</div>' : '') + '</div>';
       else if (q.kind === 'drill') h += '<div class="pq">' + no + '. ' + pWord(q) + pAns(show ? '(' + 'ABC'[q.o.indexOf(q.a)] + ')' + esc(q.a) : '', show) + '　<span class="po">' + q.o.map((o, j) => '(' + 'ABC'[j] + ')' + esc(o)).join('　') + '</span></div>';
-      else if (q.kind === 'cls') h += '<div class="pq">' + pAns(show ? esc(q.a) : '', show) + ' ' + no + '. ' + esc(q.t || '這是哪一種書體？') + (q.sub ? '（' + esc(q.sub) + '）' : '') + (q.img ? '<img class="pimg" src="' + q.img + '">' : '') + '<div class="pops po">' + q.o.map(esc).join('／') + '</div>' + (show && q.note ? '<div class="pn">' + esc(q.note) + '</div>' : '') + '</div>';
+      else if (q.kind === 'cls') h += '<div class="pq">' + pAns(show ? esc(q.a) : '', show) + ' ' + no + '. ' + (q.t ? hlT(q.t) : '這是哪一種書體？') + (q.sub ? '（' + esc(q.sub) + '）' : '') + (q.img ? '<img class="pimg" src="' + q.img + '">' : '') + '<div class="pops po">' + q.o.map(esc).join('／') + '</div>' + (show && q.note ? '<div class="pn">' + esc(q.note) + '</div>' : '') + '</div>';
       else if (q.kind === 'mcq') h += '<div class="pq">' + pAns(show ? '(' + 'ABCD'[q.ai] + ')' : '', show) + ' ' + no + '. ' + esc(q.t).replace(/\n/g, '<br>') + (q.img ? '<img class="pimg" src="' + q.img + '">' : '') + '<div class="pops">' + q.o.map((o, j) => '<div>(' + 'ABCD'[j] + ')' + esc(o) + '</div>').join('') + '</div>' + (show ? '<div class="pn">解析：' + esc(q.e).replace(/\n/g, '<br>') + '</div>' : '') + '</div>';
     });
   }));
@@ -896,7 +901,7 @@ function redo(ids, name) { go({v: 'set', u: V.u, custom: {name: '錯題重做：
 /* ---------- 列印 ---------- */
 function renderPrint(U) {
   let h = crumb([['首頁', {v: 'home'}], ['單元' + U.no, {v: 'unit', u: U.id}], ['列印卷']]);
-  h += '<div class="card"><b style="font-size:20px">🖨️ 單元' + U.no + ' ' + esc(U.title) + '：A4 列印卷</b><p class="muted" style="margin:6px 0 12px">題目卷和解析分開，兩份一起印。題目卷包含：學前檢測單、' + (U.ask === 'cls' ? '兩站練習題' : U.ask === 'zy' ? '三站字表（寫注音）' : '四站字表默寫') + '、即時操練、會考題。</p>' +
+  h += '<div class="card"><b style="font-size:20px">🖨️ 單元' + U.no + ' ' + esc(U.title) + '：A4 列印卷</b><p class="muted" style="margin:6px 0 12px">題目卷和解析分開，兩份一起印。題目卷包含：學前檢測單、' + (U.ask === 'cls' ? '一二三四'[U.stations.length - 1].replace('二', '兩') + '站練習題' : U.ask === 'zy' ? '三站字表（寫注音）' : '四站字表默寫') + '、即時操練、會考題。</p>' +
     '<div class="row"><a class="btn pri" href="print/' + U.id + '-questions.pdf" target="_blank">📄 題目卷</a><a class="btn sun" href="print/' + U.id + '-answers.pdf" target="_blank">✅ 解析</a></div></div>';
   $('#app').innerHTML = h;
 }
@@ -947,7 +952,31 @@ const CONCEPT = {u1: `
 <tr><td><b>要領 1</b>　看到一個字，先看看它的字體能不能拆開。</td><td>拆開後的形體可各自代表一個獨立的意義，否則就不能拆。</td></tr>
 <tr><td><b>要領 2</b>　如果<b>字形不能拆開</b>，那一定是<b>象形</b>或<b>指事</b>字。</td><td>Q：到底是象形字還是指事字呢？<br>A：如果是代表看得到、摸得到的具體事物，便是象形字；反之，則是指事字。<br>例 1.「瓜」字不能拆，而「瓜」是可以看得到、摸得到的東西，所以是象形字。<br>例 2.「上」字不能拆，而「上」是看不到、摸不到的抽象概念，所以是指事字。</td></tr>
 <tr><td><b>要領 3</b>　如果<b>字形能拆開</b>，那一定是<b>會意</b>或<b>形聲</b>字。</td><td>Q：到底是會意字還是形聲字呢？<br>A：如果有<b>聲符</b>，則是形聲字；反之，則是會意字。<br>例 1.「江」可分成「水」及「工」兩個字。「工」字的臺語讀音是「ㄍㄤ」；「江」字的臺語讀音也是「ㄍㄤ」。因此，「工」是「江」字的聲符，「江」字是形聲字。<br>例 2.「臭」可以分成「自」及「犬」，沒有聲符，因此「臭」是會意字（本義指狗靈敏的鼻子辨識氣味）。</td></tr></table>
-<div class="box">📌 會考趨勢：造字法則（命題率 100%）常給字形說明，要你判斷是象形、指事、會意或形聲；漢字形體的演變（命題率 70%）常考看字樣或特色選書體。</div>`};
+<div class="box">📌 會考趨勢：造字法則（命題率 100%）常給字形說明，要你判斷是象形、指事、會意或形聲；漢字形體的演變（命題率 70%）常考看字樣或特色選書體。</div>`,
+u4: `
+<h2 style="margin-top:0">🧭 圖解語文密碼：判別字義</h2>
+<p class="muted">命題排行榜第 15 名。學習小站：1. 量詞　2. 實數、虛數　3. 重要字義、一字多義　4. 其他特殊字義</p>
+<h3>第 1 站　量詞（命題率 70%）</h3>
+<table><tr><th style="width:9em">量詞判別</th><td>① 了解量詞本身的字義　② 從上下詞義，選擇正確的量詞使用</td></tr></table>
+<table><tr><th>實戰</th><th>量詞</th><th>說明</th><th>例子</th></tr>
+<tr><td rowspan="2">實戰一</td><td><b>棵</b></td><td>從木字旁，計算植物的量詞</td><td>一棵樹</td></tr>
+<tr><td><b>顆、粒</b></td><td>計算粒狀或圓形物體的單位</td><td>一顆珍珠、五粒米</td></tr>
+<tr><td rowspan="2">實戰二</td><td><b>輪</b></td><td>圓形物件</td><td>一輪明月</td></tr>
+<tr><td><b>彎</b></td><td>曲折不直</td><td>一彎新月</td></tr>
+<tr><td>實戰三</td><td><b>綹、縷</b></td><td>從糸字旁，表絲線，也是計算纖細條狀物的單位</td><td>一綹絲線、一縷頭髮</td></tr></table>
+<h3>第 2 站　實數、虛數（命題率 60%）</h3>
+<table><tr><th style="width:6em">實數</th><td>數字指實際的數量。例：滄海一粟（一粒米）、文房四寶（筆、墨、紙、硯）</td></tr>
+<tr><th>虛數</th><td>數字不是確實的數目，只表示「多」、「少」或程度。例：五光十色（多）、三言兩語（少）</td></tr>
+<tr><th>析數</th><td>將數字作「加減乘除」變化的修辭法。例：三五明月夜（農曆十五）、二八年華（女子十六歲）</td></tr></table>
+<h3>第 3 站　重要字義、一字多義（命題率 100%）</h3>
+<table><tr><th style="width:9em">字義特性</th><td>① 掌握<b>本義</b>，並由此延伸相關概念　② 透過<b>聯想</b>，將相關字義群組記憶</td></tr>
+<tr><th>實戰一　履</th><td>本義為「鞋子」：草履。延伸義：如履薄冰（穿鞋踩踏）、履行（踏出腳步實踐）</td></tr>
+<tr><th>實戰二　平</th><td>形容詞：平坦（不高不低的）、平均（均衡）、太平（安定）；動詞：平亂（使安定）、填平（使不高不低）</td></tr>
+<tr><th>特別叮嚀</th><td>詞性的分析，應該以「詞」為基本單位。例：「向暮的天空」，只要分析「向暮」的詞性是形容詞，不必再分析「向」字的詞性。</td></tr></table>
+<h3>第 4 站　其他特殊字義（命題率 30%）</h3>
+<p>形容顏色的字（皓、黔、緋、黛……）、方位的尊卑（東主西賓、北尊南卑、右尊左卑）、人稱代名詞（余、汝、伊、孰……）、通同字（暴＝曝、說＝悅……）。</p>
+<div class="box">📌 解題要領：題目中<u class="tg">畫底線的字</u>就是要判別的字。先讀懂整句話，再從上下文推出字義；一字多義題要把選項的字義代回句子檢查。</div>
+`};
 
 window.addEventListener('scroll', () => { $('#topbtn').style.display = scrollY > 600 ? 'block' : 'none'; }, {passive: true});
 render();
