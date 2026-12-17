@@ -289,25 +289,27 @@ $('#snd').onclick = () => { S.snd = S.snd ? 0 : 1; save(); sndBtn(); };
 sndBtn();
 
 /* ---------- 原創吉祥物：書包小白貓 ---------- */
-function cat(mood) {
+function cat(mood) {   // 原創吉祥物：書包小白兔（一耳垂下、戴書包）
   const o = '#5b4a3c';
-  const eyes = mood === 'happy' || mood === 'cheer' ? '<path d="M40 62q5-6 10 0M70 62q5-6 10 0" stroke="' + o + '" stroke-width="3.2" fill="none" stroke-linecap="round"/>'
-    : mood === 'sad' ? '<circle cx="45" cy="64" r="4" fill="' + o + '"/><circle cx="75" cy="64" r="4" fill="' + o + '"/><path d="M39 55q6-3 11 1M81 55q-6-3-11 1" stroke="' + o + '" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M80 70q2 5 0 7" stroke="#8ec5e6" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
-    : '<circle cx="45" cy="62" r="4.5" fill="' + o + '"/><circle cx="75" cy="62" r="4.5" fill="' + o + '"/><circle cx="46.5" cy="60.5" r="1.4" fill="#fff"/><circle cx="76.5" cy="60.5" r="1.4" fill="#fff"/>';
-  const mouth = mood === 'sad' ? '<path d="M54 78q6-5 12 0" stroke="' + o + '" stroke-width="2.6" fill="none" stroke-linecap="round"/>'
-    : mood === 'cheer' ? '<path d="M53 74q7 10 14 0z" fill="#e98a7a" stroke="' + o + '" stroke-width="2.2" stroke-linejoin="round"/>'
-    : '<path d="M53 74q3.5 4 7 0q3.5 4 7 0" stroke="' + o + '" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
-  const arms = mood === 'cheer' ? '<path d="M28 92q-10-12-6-22M92 92q10-12 6-22" stroke="' + o + '" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="22" cy="68" r="5" fill="#fff" stroke="' + o + '" stroke-width="2.6"/><circle cx="98" cy="68" r="5" fill="#fff" stroke="' + o + '" stroke-width="2.6"/>' : '';
-  return '<svg class="catsvg" viewBox="0 0 120 120" aria-hidden="true">' +
-    '<path d="M96 100q18-4 14-22" stroke="' + o + '" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M96 100q18-4 14-22" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round"/>' +
-    '<rect x="86" y="70" width="24" height="28" rx="7" fill="#7fae8f" stroke="' + o + '" stroke-width="2.6"/><rect x="90" y="76" width="16" height="8" rx="3" fill="#e8d39a" stroke="' + o + '" stroke-width="1.8"/>' +
-    '<ellipse cx="60" cy="96" rx="34" ry="20" fill="#fff" stroke="' + o + '" stroke-width="3"/>' +
-    '<path d="M30 40L26 14q-1-6 5-4l20 16M90 40l4-26q1-6-5-4L69 26" fill="#fff" stroke="' + o + '" stroke-width="3" stroke-linejoin="round"/><path d="M31 18l3 14 10-7zM89 18l-3 14-10-7z" fill="#f3c2b6"/>' +
-    '<ellipse cx="60" cy="62" rx="38" ry="32" fill="#fff" stroke="' + o + '" stroke-width="3"/>' +
-    '<path d="M86 86l-6 22" stroke="#7fae8f" stroke-width="5" stroke-linecap="round"/>' +
-    eyes + '<ellipse cx="36" cy="72" rx="6" ry="3.5" fill="#f6c3b8" opacity=".85"/><ellipse cx="84" cy="72" rx="6" ry="3.5" fill="#f6c3b8" opacity=".85"/>' +
-    '<path d="M57 69h6l-3 3z" fill="#e98a7a"/>' + mouth +
-    '<path d="M24 66h-12M24 72h-11M96 66h12M96 72h11" stroke="' + o + '" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>' + arms + '</svg>';
+  const eyes = mood === 'happy' || mood === 'cheer' ? '<path d="M41 66q5-6 10 0M69 66q5-6 10 0" stroke="' + o + '" stroke-width="3.2" fill="none" stroke-linecap="round"/>'
+    : mood === 'sad' ? '<ellipse cx="46" cy="67" rx="4" ry="4.6" fill="' + o + '"/><ellipse cx="74" cy="67" rx="4" ry="4.6" fill="' + o + '"/><path d="M40 58q6-3 11 1M80 58q-6-3-11 1" stroke="' + o + '" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M80 73q2 5 0 7" stroke="#8ec5e6" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
+    : '<ellipse cx="46" cy="66" rx="4.6" ry="5.4" fill="' + o + '"/><ellipse cx="74" cy="66" rx="4.6" ry="5.4" fill="' + o + '"/><circle cx="47.6" cy="64" r="1.7" fill="#fff"/><circle cx="75.6" cy="64" r="1.7" fill="#fff"/>';
+  const mouth = mood === 'sad' ? '<path d="M55 82q5-4 10 0" stroke="' + o + '" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
+    : mood === 'cheer' ? '<path d="M52 78q8 12 16 0z" fill="#e98a7a" stroke="' + o + '" stroke-width="2.2" stroke-linejoin="round"/>'
+    : '<path d="M53 78q7 7 14 0" stroke="' + o + '" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
+  const arms = mood === 'cheer' ? '<path d="M30 96q-12-10-9-22M90 96q12-10 9-22" stroke="' + o + '" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="21" cy="72" r="5.5" fill="#fff" stroke="' + o + '" stroke-width="2.6"/><circle cx="99" cy="72" r="5.5" fill="#fff" stroke="' + o + '" stroke-width="2.6"/>' : '';
+  return '<svg class="catsvg" viewBox="0 0 120 124" aria-hidden="true">' +
+    '<circle cx="98" cy="104" r="9" fill="#fff" stroke="' + o + '" stroke-width="2.6"/>' +
+    '<rect x="84" y="78" width="24" height="26" rx="7" fill="#7fae8f" stroke="' + o + '" stroke-width="2.6"/><rect x="88" y="83" width="16" height="7" rx="3" fill="#e8d39a" stroke="' + o + '" stroke-width="1.8"/>' +
+    '<ellipse cx="60" cy="102" rx="32" ry="19" fill="#fff" stroke="' + o + '" stroke-width="3"/>' +
+    // 左耳直立、右耳往外垂
+    '<path d="M42 42q-14-30-4-36q10-4 16 34" fill="#fff" stroke="' + o + '" stroke-width="3" stroke-linejoin="round"/><path d="M43 36q-8-20-3-25q5-1 9 24" fill="#f3c2b6"/>' +
+    '<path d="M74 40q10-22 34-16q6 4-2 10q-14 8-26 14" fill="#fff" stroke="' + o + '" stroke-width="3" stroke-linejoin="round"/><path d="M79 39q10-13 25-11q2 2-2 5q-11 5-20 10" fill="#f3c2b6"/>' +
+    '<circle cx="92" cy="27" r="4.5" fill="#e8b4c4" stroke="' + o + '" stroke-width="1.6"/><circle cx="92" cy="27" r="1.6" fill="#fff6c2"/>' +
+    '<ellipse cx="60" cy="68" rx="35" ry="30" fill="#fff" stroke="' + o + '" stroke-width="3"/>' +
+    '<path d="M84 92l-5 22" stroke="#7fae8f" stroke-width="5" stroke-linecap="round"/>' +
+    eyes + '<ellipse cx="36" cy="76" rx="6.5" ry="4" fill="#f6c3b8" opacity=".9"/><ellipse cx="84" cy="76" rx="6.5" ry="4" fill="#f6c3b8" opacity=".9"/>' +
+    '<ellipse cx="60" cy="73.5" rx="3.2" ry="2.4" fill="#e98a7a"/>' + mouth + arms + '</svg>';
 }
 const CHEERS = ['答對了！', '好棒！', '就是這個字！', '漂亮！', '你好厲害！'];
 const COMFORT = ['沒關係，記住它！', '再看一次就會了～', '錯了也是學習喔', '下一題加油！'];
@@ -475,7 +477,7 @@ function render() {
     const wn = Object.keys(S.wrong).filter(k => Q[k] && Q[k].unit === U.id).length;
     let h = crumb([['首頁', {v: 'home'}], ['單元' + U.no + ' ' + U.title]]);
     const allIds = [].concat(...U.sets.map(x => x.ids)), sa = statOf(allIds);
-    const hello = wn ? '錯題本還有 ' + wn + ' 題，記得去訂正喔！' : sa.d ? '今天也一起練字吧！已經做了 ' + sa.d + ' 題囉。' : '嗨！我是書包貓，跟我照講義一步一步練習吧！';
+    const hello = wn ? '錯題本還有 ' + wn + ' 題，記得去訂正喔！' : sa.d ? '今天也一起練字吧！已經做了 ' + sa.d + ' 題囉。' : '嗨！我是書包兔，跟我照講義一步一步練習吧！';
     h += '<div class="card hello"><div class="hc-cat">' + cat(sa.d ? 'happy' : 'normal') + '</div><div><b style="font-size:22px">單元' + U.no + '　' + esc(U.title) + '</b><div class="muted">' + U.pages + '</div><div class="say">' + esc(hello) + '</div></div></div><div class="steps">';
     h += step('1', '學前檢測單', '測驗 ' + U.tests[0].ids.length + ' 題・寫完交卷對答案', tinfo(U.tests[0].key), {v: 'test', u: U.id, k: U.tests[0].key});
     h += step('2', '圖解語文密碼', '學習重點：部首偏旁、從前後文推字義', '', {v: 'concept', u: U.id});
