@@ -129,6 +129,17 @@ main{width:100%;max-width:860px;margin:0 auto;padding:4px 16px calc(48px + env(s
 .ppi{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:14px;border:1.5px solid var(--edge);background:#fffaf0;font-size:16px;cursor:pointer}
 .ppi input{width:22px;height:22px;accent-color:var(--blue)}.ppi span{flex:1}.ppi b{color:var(--bad-ink);font-size:15px}
 .ppi.dis{opacity:.45}
+.qimg{display:block;max-width:100%;max-height:300px;margin:6px auto;border-radius:8px}
+.brow .qimg{margin:0;max-height:120px}
+.cc1{font-size:44px}
+.cct{font-size:19px;font-weight:400;line-height:1.6}
+.csub{display:block;width:100%;font-size:15px;font-weight:400;color:var(--muted,#777)}
+.brow .qw.cq{flex-direction:column;align-items:flex-start}
+.brow .opts:has(.co){grid-template-columns:repeat(auto-fit,minmax(78px,1fr))}
+.brow .opt.co{font-size:20px}
+.cc .lx{display:flex;flex-wrap:wrap;gap:4px 18px}
+.cc .lx b{font-size:22px;color:var(--bad-ink,#c33)}
+.cc table.books img{width:110px;border-radius:8px}
 #printArea{display:none}
 @media print{
   @page{size:A4;margin:14mm 13mm}
@@ -147,6 +158,7 @@ main{width:100%;max-width:860px;margin:0 auto;padding:4px 16px calc(48px + env(s
   #printArea .pq{break-inside:avoid;margin:0 0 4mm;line-height:1.8}
   #printArea .pops{padding-left:3em}
   #printArea .po{font-size:11pt}
+  #printArea .pimg{max-height:28mm;max-width:120mm;vertical-align:middle;display:block;margin:1mm 0 1mm 2em}
   #printArea .pn{color:#c00;font-size:10.5pt;padding-left:2em;line-height:1.5}
 }
 /* 步驟 */
@@ -257,6 +269,7 @@ main{width:100%;max-width:860px;margin:0 auto;padding:4px 16px calc(48px + env(s
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 <script src="data/u1.js"></script>
 <script src="data/u2.js"></script>
+<script src="data/u3.js"></script>
 <script>
 'use strict';
 const UNITS = window.GW_DATA || [];
@@ -279,6 +292,7 @@ const SETS = {};       // 練習組 key → [id]
 function keyOf(it) { return it.w.substr(it.s, it.l); }
 function ansOf(U, it) { return U && U.ask === 'zy' ? it.zy : keyOf(it); }   // 字音單元（單元貳起）答案是注音
 function addQ(q) { Q[q.id] = q; return q.id; }
+function mkc(U, id, it, st, extra) { return addQ(Object.assign({id, unit: U.id, st, kind: 'cls', t: it.c, sub: it.d, img: it.img, a: it.a, o: it.o, note: it.e, star: it.star}, extra)); }   // 單元參：看字選造字法則／看特色選書體
 const G = {};          // 整組題 id → {id, st, label, bids, grp}
 const PER = 20;        // 每回題數
 function buildUnit(U) {
@@ -301,6 +315,14 @@ function buildUnit(U) {
         G[gid] = {id: gid, st: st.no, label: '講義第 ' + g.n + ' 組', from: g.n, to: g.n, bids: my, grp: g};
         gids.push(gid); bids.push(...my);
       });
+    } else if (st.kind === 'cls') {
+      const chunks = []; let cur = null;
+      st.items.forEach((it, i) => { if (!cur || cur.cat !== it.cat || cur.its.length >= 4) chunks.push(cur = {cat: it.cat, its: []}); cur.its.push([it, i]); });
+      chunks.forEach((ch, ci) => {
+        const gid = U.id + '-g' + st.no + '-' + ci, my = ch.its.map(([it, i]) => mkc(U, U.id + '-s' + st.no + '-' + i, it, st.no, {gid, gno: it.n}));
+        G[gid] = {id: gid, st: st.no, label: ch.cat + '・第 ' + (ch.its[0][1] + 1) + '～' + (ch.its[ch.its.length - 1][1] + 1) + ' 題', cat: ch.cat, bids: my};
+        gids.push(gid); bids.push(...my);
+      });
     } else {
       for (let c = 0; c < st.items.length; c += 4) {
         const gid = U.id + '-g' + st.no + '-' + c / 4, my = [], part = st.items.slice(c, c + 4);
@@ -309,9 +331,9 @@ function buildUnit(U) {
         gids.push(gid); bids.push(...my);
       }
     }
-    if (U.ask === 'zy' && st.drill) for (let c = 0; c < st.drill.length; c += 4) {
+    if ((U.ask === 'zy' || st.kind === 'cls') && st.drill) for (let c = 0; c < st.drill.length; c += 4) {
       const gid = U.id + '-d' + st.no + '-' + c / 4, my = [], part = st.drill.slice(c, c + 4);
-      part.forEach((it, k) => { const id = U.id + '-d' + st.no + '-' + (c + k); my.push(mk(id, it, shuffle([ansOf(U, it)].concat(it.bad), id), {gid, gno: '操練' + (c + k + 1)})); });
+      part.forEach((it, k) => { const id = U.id + '-d' + st.no + '-' + (c + k); my.push(st.kind === 'cls' ? mkc(U, id, it, st.no, {gid, gno: '操練' + (c + k + 1)}) : mk(id, it, shuffle([ansOf(U, it)].concat(it.bad), id), {gid, gno: '操練' + (c + k + 1)})); });
       G[gid] = {id: gid, st: st.no, label: '即時操練 第 ' + (c + 1) + '～' + (c + part.length) + ' 題', drill: 1, bids: my};
       gids.push(gid); bids.push(...my);
     }
@@ -329,6 +351,7 @@ function buildUnit(U) {
   if (U.pre.parts) U.pre.parts.forEach((p, pi) => p.items.forEach((x, i) => {
     const id = U.id + '-p' + pi + '-' + i;
     if (p.kind === 'tf') pre.push(addQ({id, unit: U.id, st: 'pre', kind: 'tf', t: x.t, a: x.ok ? '○' : '×', o: ['○', '×'], fix: x.fix, why: 1, part: p.label}));
+    else if (p.kind === 'cls') pre.push(mkc(U, id, x, 'pre', {part: p.label}));
     else pre.push(addQ({id, unit: U.id, st: 'pre', kind: 'blank', w: x.w, s: x.s, l: x.l, all: x.all, zy: x.zy, a: x.zy, k: keyOf(x), ask: 'zy', o: shuffle([x.zy].concat(x.bad), id), part: p.label}));
   }));
   else U.pre.tf.forEach((x, i) => pre.push(addQ({id: U.id + '-ptf-' + i, unit: U.id, st: 'pre', kind: 'tf', t: x.t, a: x.ok ? '○' : '×', o: ['○', '×'], fix: x.fix, part: '❶ 用字正確打○，錯誤打×'})));
@@ -336,7 +359,7 @@ function buildUnit(U) {
     const m = x.t.match(/^(.*)\{(.+)\}(.*)$/);
     pre.push(addQ({id: U.id + '-p' + k + '-' + gi + '-' + i, unit: U.id, st: 'pre', kind: 'drill', pre: m[1], zy: m[2], post: m[3], a: grp.o[x.a], o: grp.o, abc: 1, part: label}));
   })));
-  const ex = U.exam.map(x => addQ({id: U.id + '-' + x.id, unit: U.id, st: 'exam', est: x.st, kind: 'mcq', t: x.q, o: x.o, a: x.o[x.a], ai: x.a, e: x.e, src: x.src, tag: x.tag, sec: x.sec}));
+  const ex = U.exam.map(x => addQ({id: U.id + '-' + x.id, unit: U.id, st: 'exam', est: x.st, kind: 'mcq', t: x.q, o: x.o, a: x.o[x.a], ai: x.a, e: x.e, src: x.src, tag: x.tag, sec: x.sec, img: x.img}));
   U.tests = [
     {key: U.id + '-tpre', name: '學前檢測單', ids: pre, desc: U.preDesc || '講義 p.8，○× 12 題＋形近字 20 題＋音近字 20 題'},
     {key: U.id + '-texam', name: '會考題型看板＋會考實力養成＋模力挑戰擂臺', ids: ex, desc: U.examDesc || '會考題型看板 5 題＋會考實力養成 8 題＋模力挑戰擂臺 5 題'},
@@ -443,7 +466,9 @@ function statOf(ids) { let d = 0, c = 0; ids.forEach(i => { if (i in S.ans) { d+
 function statText(ids) { const s = statOf(ids); return '已練 ' + s.d + ' / ' + s.n + ' 個詞・答對 ' + s.c + ' 個（' + (s.d ? Math.round(s.c * 100 / s.d) : 0) + '%）'; }
 
 /* ---------- 題目畫面 ---------- */
+function clsHTML(q) { return (q.img ? '<img class="qimg" src="' + q.img + '" alt="">' : '') + (q.t ? '<span class="' + (q.t.length <= 2 ? 'cc1' : 'cct') + '">' + esc(q.t) + '</span>' : '') + (q.sub ? '<span class="csub">' + esc(q.sub) + '</span>' : ''); }
 function wordHTML(q, fill, cls) {
+  if (q.kind === 'cls') return clsHTML(q);
   if (q.ask === 'zy') {   // 看字選注音：字放框裡，答完在上面顯示注音
     const bx = t => '<span class="bk zq' + (fill ? ' ' + (cls || '') : '') + '"><small>' + (fill ? esc(fill) : '？') + '</small><b>' + esc(t) + '</b></span>';
     let out = '';
@@ -470,6 +495,7 @@ function wordHTML(q, fill, cls) {
 }
 function hiWord(w, s, l) { return esc(w.slice(0, s)) + '<em>' + esc(w.substr(s, l)) + '</em>' + esc(w.slice(s + l)); }
 function fullWord(q) {
+  if (q.kind === 'cls') return q.t && q.t.length <= 3 ? '<em>' + esc(q.t) + '</em>' : '';
   if (q.kind === 'drill') return esc(q.pre) + '<em>' + esc(q.a) + '</em>' + esc(q.post);
   if (q.all) return esc(q.w).split(esc(q.k || q.a)).join('<em>' + esc(q.k || q.a) + '</em>');
   return hiWord(q.w, q.s, q.l);
@@ -500,7 +526,7 @@ function qHead(q, n) {
   return h + '</div>';
 }
 function qBody(q) {
-  if (q.kind === 'mcq') return '<div class="qt">' + esc(q.t) + '</div>';
+  if (q.kind === 'mcq') return '<div class="qt">' + esc(q.t) + '</div>' + (q.img ? '<img class="qimg" src="' + q.img + '" alt="">' : '');
   if (q.kind === 'tf') return '<div class="qw">' + esc(q.t) + '</div>';
   if (q.kind === 'syn') return '<div class="qw" style="font-size:28px">' + hiWord(q.w, q.s, q.l) + '</div><div class="muted" style="text-align:center">「' + esc(q.w.substr(q.s, q.l)) + '」也可以寫成哪一個？</div>';
   return '<div class="qw">' + wordHTML(q) + '</div>';
@@ -510,7 +536,7 @@ function optsHTML(q, mode) {
   const letters = 'ABCD';
   return '<div class="opts' + (long ? ' long' : '') + '">' + q.o.map((o, i) => {
     const lab = long || q.abc ? '<span class="lt">(' + letters[i] + ')</span>' : '';
-    return '<button class="opt' + (q.ask === 'zy' ? ' zo' : '') + '" data-q="' + q.id + '" data-v="' + esc(o) + '" data-m="' + mode + '">' + lab + esc(o) + '</button>';
+    return '<button class="opt' + (q.ask === 'zy' ? ' zo' : q.kind === 'cls' ? ' co' : '') + '" data-q="' + q.id + '" data-v="' + esc(o) + '" data-m="' + mode + '">' + lab + esc(o) + '</button>';
   }).join('') + '</div>';
 }
 function qCard(q, n, mode) {
@@ -572,7 +598,7 @@ function render() {
     h += '<div class="card hello"><div class="hc-cat">' + cat(sa.d ? 'happy' : 'normal') + '</div><div><b style="font-size:22px">單元' + U.no + '　' + esc(U.title) + '</b><div class="muted">' + U.pages + '</div><div class="say">' + esc(hello) + '</div></div></div><div class="steps">';
     h += step('1', '學前檢測單', '測驗 ' + U.tests[0].ids.length + ' 題・寫完交卷對答案', tinfo(U.tests[0].key), {v: 'test', u: U.id, k: U.tests[0].key});
     h += step('2', '圖解語文密碼', U.conceptDesc || '學習重點：部首偏旁、從前後文推字義', '', {v: 'concept', u: U.id});
-    U.stations.forEach(st => { const set = SETS[U.id + '-s' + st.no]; h += step('第' + st.no + '站', st.name, '字表＋生難字詞' + (st.syn ? '＋迷思澄清' : '') + '・字表測驗 ' + set.gids.length + ' 題（' + set.rounds.length + ' 回）', statText(set.ids), {v: 'station', u: U.id, st: st.no, tab: 'learn'}, true); });
+    U.stations.forEach(st => { const set = SETS[U.id + '-s' + st.no]; h += step('第' + st.no + '站', st.name, (st.kind === 'cls' ? '重點整理・練習題 ' + set.ids.length + ' 題（' + set.rounds.length + ' 回）' : '字表＋生難字詞' + (st.syn ? '＋迷思澄清' : '') + '・字表測驗 ' + set.gids.length + ' 題（' + set.rounds.length + ' 回）'), statText(set.ids), {v: 'station', u: U.id, st: st.no, tab: 'learn'}, true); });
     h += step('3', U.tests[1].name, '測驗 ' + U.tests[1].ids.length + ' 題・寫完交卷對答案', tinfo(U.tests[1].key), {v: 'test', u: U.id, k: U.tests[1].key});
     h += '</div><div class="menu">' + mi('c5', '❌', '錯題本', wn ? '目前 ' + wn + ' 題待訂正' : '目前沒有錯題 👍', {v: 'wrong', u: U.id}) + mi('c6', '🖨️', '列印卷', 'A4 題目卷＋另一份解析', {v: 'print', u: U.id}) + '</div>';
     app.innerHTML = h;
@@ -594,7 +620,7 @@ function stationHead(U, st) {
   const set = SETS[U.id + '-s' + st.no];
   let h = crumb([['首頁', {v: 'home'}], ['單元' + U.no, {v: 'unit', u: U.id}], ['第' + st.no + '站']]);
   h += '<h2 style="margin-top:4px">第 ' + st.no + ' 站　' + esc(st.name) + '</h2>';
-  h += '<div class="tabs"><button class="' + (V.tab === 'learn' ? 'on' : '') + '" onclick=\'go({v:"station",u:"' + U.id + '",st:' + st.no + ',tab:"learn"})\'>📖 學習字表</button><button class="' + (V.tab === 'quiz' ? 'on' : '') + '" onclick=\'go({v:"station",u:"' + U.id + '",st:' + st.no + ',tab:"quiz"})\'>✏️ 字表測驗（' + set.gids.length + ' 題・' + set.rounds.length + ' 回）</button></div>';
+  h += '<div class="tabs"><button class="' + (V.tab === 'learn' ? 'on' : '') + '" onclick=\'go({v:"station",u:"' + U.id + '",st:' + st.no + ',tab:"learn"})\'>' + (st.kind === 'cls' ? '📖 重點整理' : '📖 學習字表') + '</button><button class="' + (V.tab === 'quiz' ? 'on' : '') + '" onclick=\'go({v:"station",u:"' + U.id + '",st:' + st.no + ',tab:"quiz"})\'>' + (st.kind === 'cls' ? '✏️ 練習題（' : '✏️ 字表測驗（') + set.gids.length + ' 題・' + set.rounds.length + ' 回）</button></div>';
   return h;
 }
 function stationFoot(U, st) {
@@ -606,10 +632,10 @@ function stationFoot(U, st) {
 function starsOf(k) { const n = S.rs[k] || 0; return [1, 2, 3].map(i => '<s class="' + (i <= n ? 'on' : '') + '">★</s>').join(''); }
 function renderRounds(U, st) {
   const set = SETS[U.id + '-s' + st.no];
-  let h = stationHead(U, st) + '<p class="muted">每回 ' + PER + ' 題，講義同一組的字放在同一題，每一格分開計分。做完一回就能拿星星！</p><div class="rounds">';
+  let h = stationHead(U, st) + '<p class="muted">' + (st.kind === 'cls' ? '每回 ' + PER + ' 組，每組 4 題左右，每一題分開計分。' : '每回 ' + PER + ' 題，講義同一組的字放在同一題，每一格分開計分。') + '做完一回就能拿星星！</p><div class="rounds">';
   set.rounds.forEach(r => {
     const t = statOf(r.ids), ng = r.gids.filter(x => !G[x].drill), a = ng.length ? G[ng[0]].from : '', b = ng.length ? G[ng[ng.length - 1]].to : '';
-    h += '<button class="rd' + (t.d === t.n ? ' done' : '') + '" onclick=\'go({v:"station",u:"' + U.id + '",st:' + st.no + ',tab:"quiz",r:' + r.no + '})\'><b>第 ' + r.no + ' 回</b><span>' + (a !== '' ? '講義 ' + a + '～' + b + (st.items ? ' 個詞' : ' 組') : '') + (r.gids.some(x => G[x].drill) ? (a !== '' ? '＋' : '') + '即時操練' : '') + '・' + r.ids.length + ' 格</span><i class="stars sm">' + starsOf(r.key) + '</i><u style="width:' + (t.d * 100 / t.n) + '%"></u></button>';
+    h += '<button class="rd' + (t.d === t.n ? ' done' : '') + '" onclick=\'go({v:"station",u:"' + U.id + '",st:' + st.no + ',tab:"quiz",r:' + r.no + '})\'><b>第 ' + r.no + ' 回</b><span>' + (st.kind === 'cls' ? [...new Set(ng.map(x => G[x].cat))].join('、') : a !== '' ? '講義 ' + a + '～' + b + (st.items ? ' 個詞' : ' 組') : '') + (r.gids.some(x => G[x].drill) ? (a !== '' ? '＋' : '') + '即時操練' : '') + '・' + r.ids.length + ' 格</span><i class="stars sm">' + starsOf(r.key) + '</i><u style="width:' + (t.d * 100 / t.n) + '%"></u></button>';
   });
   $('#app').innerHTML = h + '</div>' + stationFoot(U, st);
 }
@@ -626,7 +652,7 @@ function groupCard(gid, bids, n) {
   let h = '<div class="q gq" id="g-' + gid + '"><div class="qh"><span class="n">' + n + '</span><span>' + esc(g.label) + '</span>' + (bids.some(b => Q[b].star) ? '<span class="st">✦ 會考重點</span>' : '') + '<span class="src">' + bids.length + ' 格</span></div>';
   bids.forEach(b => {
     const q = Q[b];
-    h += '<div class="brow" id="q-' + b + '"><div class="qw">' + wordHTML(q) + (q.star ? '<span class="st">✦</span>' : '') + '</div>' + optsHTML(q, 'p') + '<div class="fbx"></div></div>';
+    h += '<div class="brow" id="q-' + b + '"><div class="qw' + (q.kind === 'cls' ? ' cq' : '') + '">' + wordHTML(q) + (q.star ? '<span class="st">✦</span>' : '') + '</div>' + optsHTML(q, 'p') + '<div class="fbx"></div></div>';
   });
   return h + '<div class="gfb"></div></div>';
 }
@@ -645,6 +671,7 @@ function renderStation(U) {
     return renderRounds(U, st);
   }
   let h = stationHead(U, st);
+  if (st.learn) { $('#app').innerHTML = h + '<div class="card cc">' + st.learn + '</div>' + stationFoot(U, st); return; }
   h += '<div class="stickybar"><div class="row"><button class="chip' + (V.star ? ' on' : '') + '" onclick=\'V.star=' + (!V.star) + ';render()\'>✦ 只看會考重點</button><input class="search" style="flex:1;min-width:180px" placeholder="🔍 找一個字或詞" value="' + esc(V.kw || '') + '" oninput="V.kw=this.value;learnList()"></div></div>';
   h += '<div id="ll"></div>' + stationFoot(U, st);
   $('#app').innerHTML = h; learnList();
@@ -796,7 +823,7 @@ function renderWrong(U) {
   h += '<div class="bar2"><button class="btn pri" onclick=\'redo(' + JSON.stringify(ids) + ',"全部錯題")\'>✏️ 重做全部 ' + ids.length + ' 題</button></div>';
   Object.keys(groups).forEach(g => {
     h += '<h3>' + esc(g) + '（' + groups[g].length + '）<button class="btn sm" style="margin-left:8px" onclick=\'redo(' + JSON.stringify(groups[g]) + ',' + JSON.stringify(g) + ')\'>重做這組</button></h3><div class="card" style="padding:10px 14px">' +
-      groups[g].map(id => { const q = Q[id]; const t = q.kind === 'mcq' ? esc(q.t.slice(0, 40)) + (q.t.length > 40 ? '…' : '') + '　答案：' + esc('ABCD'[q.ai]) : q.kind === 'tf' ? esc(q.t) + '（' + q.a + '）' : q.kind === 'syn' ? hiWord(q.w, q.s, q.l) + ' → ' + esc(q.a) : fullWord(q) + (q.zy ? '<span class="muted">（' + esc(q.zy) + '）</span>' : '');
+      groups[g].map(id => { const q = Q[id]; const t = q.kind === 'cls' ? (q.img ? '［圖］' : '') + esc((q.t || '').slice(0, 40)) + (q.sub ? '<span class="muted">（' + esc(q.sub) + '）</span>' : '') + ' → <b>' + esc(q.a) + '</b>' : q.kind === 'mcq' ? esc(q.t.slice(0, 40)) + (q.t.length > 40 ? '…' : '') + '　答案：' + esc('ABCD'[q.ai]) : q.kind === 'tf' ? esc(q.t) + '（' + q.a + '）' : q.kind === 'syn' ? hiWord(q.w, q.s, q.l) + ' → ' + esc(q.a) : fullWord(q) + (q.zy ? '<span class="muted">（' + esc(q.zy) + '）</span>' : '');
         return '<div style="padding:4px 0;border-top:1px dashed var(--line);font-size:18px">' + t + '　<span class="muted" style="font-size:13px">錯 ' + (S.hist[id] || 1) + ' 次' + (S.wrong[id] ? '' : '・已訂正') + '</span></div>'; }).join('') + '</div>';
   });
   $('#app').innerHTML = h;
@@ -842,7 +869,8 @@ function doPrint(show, multi) {
       const q = Q[i], no = blanks.length + n + 1;
       if (q.kind === 'tf') h += '<div class="pq">' + pAns(q.a, show) + ' ' + no + '. ' + esc(q.t) + (show && q.fix ? '<div class="pn">' + (q.why ? '讀音：' : '正確寫法：') + esc(q.fix) + '</div>' : '') + '</div>';
       else if (q.kind === 'drill') h += '<div class="pq">' + no + '. ' + pWord(q) + pAns(show ? '(' + 'ABC'[q.o.indexOf(q.a)] + ')' + esc(q.a) : '', show) + '　<span class="po">' + q.o.map((o, j) => '(' + 'ABC'[j] + ')' + esc(o)).join('　') + '</span></div>';
-      else if (q.kind === 'mcq') h += '<div class="pq">' + pAns(show ? '(' + 'ABCD'[q.ai] + ')' : '', show) + ' ' + no + '. ' + esc(q.t).replace(/\n/g, '<br>') + '<div class="pops">' + q.o.map((o, j) => '<div>(' + 'ABCD'[j] + ')' + esc(o) + '</div>').join('') + '</div>' + (show ? '<div class="pn">解析：' + esc(q.e).replace(/\n/g, '<br>') + '</div>' : '') + '</div>';
+      else if (q.kind === 'cls') h += '<div class="pq">' + pAns(show ? esc(q.a) : '', show) + ' ' + no + '. ' + esc(q.t || '這是哪一種書體？') + (q.sub ? '（' + esc(q.sub) + '）' : '') + (q.img ? '<img class="pimg" src="' + q.img + '">' : '') + '<div class="pops po">' + q.o.map(esc).join('／') + '</div>' + (show && q.note ? '<div class="pn">' + esc(q.note) + '</div>' : '') + '</div>';
+      else if (q.kind === 'mcq') h += '<div class="pq">' + pAns(show ? '(' + 'ABCD'[q.ai] + ')' : '', show) + ' ' + no + '. ' + esc(q.t).replace(/\n/g, '<br>') + (q.img ? '<img class="pimg" src="' + q.img + '">' : '') + '<div class="pops">' + q.o.map((o, j) => '<div>(' + 'ABCD'[j] + ')' + esc(o) + '</div>').join('') + '</div>' + (show ? '<div class="pn">解析：' + esc(q.e).replace(/\n/g, '<br>') + '</div>' : '') + '</div>';
     });
   }));
   let pa = $('#printArea'); if (!pa) { document.body.insertAdjacentHTML('beforeend', '<div id="printArea"></div>'); pa = $('#printArea'); }
@@ -868,7 +896,7 @@ function redo(ids, name) { go({v: 'set', u: V.u, custom: {name: '錯題重做：
 /* ---------- 列印 ---------- */
 function renderPrint(U) {
   let h = crumb([['首頁', {v: 'home'}], ['單元' + U.no, {v: 'unit', u: U.id}], ['列印卷']]);
-  h += '<div class="card"><b style="font-size:20px">🖨️ 單元' + U.no + ' ' + esc(U.title) + '：A4 列印卷</b><p class="muted" style="margin:6px 0 12px">題目卷和解析分開，兩份一起印。題目卷包含：學前檢測單、' + (U.ask === 'zy' ? '三站字表（寫注音）' : '四站字表默寫') + '、即時操練、會考題。</p>' +
+  h += '<div class="card"><b style="font-size:20px">🖨️ 單元' + U.no + ' ' + esc(U.title) + '：A4 列印卷</b><p class="muted" style="margin:6px 0 12px">題目卷和解析分開，兩份一起印。題目卷包含：學前檢測單、' + (U.ask === 'cls' ? '兩站練習題' : U.ask === 'zy' ? '三站字表（寫注音）' : '四站字表默寫') + '、即時操練、會考題。</p>' +
     '<div class="row"><a class="btn pri" href="print/' + U.id + '-questions.pdf" target="_blank">📄 題目卷</a><a class="btn sun" href="print/' + U.id + '-answers.pdf" target="_blank">✅ 解析</a></div></div>';
   $('#app').innerHTML = h;
 }
@@ -907,7 +935,19 @@ const CONCEPT = {u1: `
 <tr><td><b>喪</b></td><td>ㄙㄤ：弔<b>喪</b>、<b>喪</b>服</td><td>ㄙㄤˋ：<b>喪</b>失</td></tr>
 <tr><td><b>中</b></td><td>ㄓㄨㄥ：夢<b>中</b></td><td>ㄓㄨㄥˋ：一語<b>中</b>的</td></tr>
 <tr><td><b>衣</b></td><td>ㄧ：便<b>衣</b></td><td>ㄧˋ：<b>衣</b>錦還鄉</td></tr></table>
-<div class="box">📌 會考趨勢：字音題常考「相似字」（聲符相同但讀音不同）和「一字多音」（看詞性、看意思決定讀音）。生活用語（食物、地名、姓氏）的特殊讀音也要熟記。</div>`};
+<div class="box">📌 會考趨勢：字音題常考「相似字」（聲符相同但讀音不同）和「一字多音」（看詞性、看意思決定讀音）。生活用語（食物、地名、姓氏）的特殊讀音也要熟記。</div>`, u3: `
+<h2 style="margin-top:0">🧭 圖解語文密碼：欣賞造字法則</h2>
+<table><tr><th>造字法則</th><th>定義（許慎《說文解字・敘》）</th><th>重點</th><th></th></tr>
+<tr><td><b>象形</b></td><td>畫成其物，隨體詰詘，日月是也</td><td>具體的物</td><td rowspan="2">獨體為文</td></tr>
+<tr><td><b>指事</b></td><td>視而可識，察而見意，上下是也</td><td>抽象的事</td></tr>
+<tr><td><b>會意</b></td><td>比類合誼，以見指撝，武信是也</td><td>無聲音關係（形符＋形符）</td><td rowspan="2">合體為字</td></tr>
+<tr><td><b>形聲</b></td><td>以事為名，取譬相成，江河是也</td><td>有聲音關係（形符＋聲符）</td></tr></table>
+<h3>🔑 造字法則的判斷方法</h3>
+<table><tr><th style="width:38%">要領</th><th>說明／Q&amp;A</th></tr>
+<tr><td><b>要領 1</b>　看到一個字，先看看它的字體能不能拆開。</td><td>拆開後的形體可各自代表一個獨立的意義，否則就不能拆。</td></tr>
+<tr><td><b>要領 2</b>　如果<b>字形不能拆開</b>，那一定是<b>象形</b>或<b>指事</b>字。</td><td>Q：到底是象形字還是指事字呢？<br>A：如果是代表看得到、摸得到的具體事物，便是象形字；反之，則是指事字。<br>例 1.「瓜」字不能拆，而「瓜」是可以看得到、摸得到的東西，所以是象形字。<br>例 2.「上」字不能拆，而「上」是看不到、摸不到的抽象概念，所以是指事字。</td></tr>
+<tr><td><b>要領 3</b>　如果<b>字形能拆開</b>，那一定是<b>會意</b>或<b>形聲</b>字。</td><td>Q：到底是會意字還是形聲字呢？<br>A：如果有<b>聲符</b>，則是形聲字；反之，則是會意字。<br>例 1.「江」可分成「水」及「工」兩個字。「工」字的臺語讀音是「ㄍㄤ」；「江」字的臺語讀音也是「ㄍㄤ」。因此，「工」是「江」字的聲符，「江」字是形聲字。<br>例 2.「臭」可以分成「自」及「犬」，沒有聲符，因此「臭」是會意字（本義指狗靈敏的鼻子辨識氣味）。</td></tr></table>
+<div class="box">📌 會考趨勢：造字法則（命題率 100%）常給字形說明，要你判斷是象形、指事、會意或形聲；漢字形體的演變（命題率 70%）常考看字樣或特色選書體。</div>`};
 
 window.addEventListener('scroll', () => { $('#topbtn').style.display = scrollY > 600 ? 'block' : 'none'; }, {passive: true});
 render();
