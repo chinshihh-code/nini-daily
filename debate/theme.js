@@ -80,7 +80,7 @@
     a.id = 'kwn-home';
     a.href = '../';
     a.setAttribute('aria-label', '回新聞首頁');
-    a.innerHTML = '<span style="font-size:20px">←</span>回首頁';
+    a.innerHTML = '<span style="font-size:20px">←</span>回辯論';
     document.body.appendChild(a);
   }
   if (document.body) addHome(); else document.addEventListener('DOMContentLoaded', addHome);

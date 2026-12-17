@@ -2,7 +2,7 @@
  * 改了網站內容不用改這裡：網頁一律「有網路先抓最新、沒網路用存好的」。
  * 只有新增了「新的檔案種類／資料夾」時，才需要把路徑加進 CORE 並把 VERSION 加 1。
  */
-const VERSION = 'v11';
+const VERSION = 'v12';
 const CORE = 'nini-core-' + VERSION;   // 網頁與程式
 const FONT = 'nini-font-v1';           // 教育部標準楷書（16 MB，分開存，改版不用重抓）
 const EXT = 'nini-ext-v1';
@@ -15,9 +15,8 @@ const CORE_FILES = [
   'guoyu/ziyin/', 'guoyu/ziyin/index.html', 'guoyu/ziyin/data.js',
   'guowen/', 'guowen/index.html', 'guowen/data/u1.js',
   'english/', 'english/index.html', 'chinese/', 'chinese/index.html',
-  'news/', 'news/index.html', 'news/rec-save.js', 'news/stars.js', 'news/theme.js', 'news/uploaded.json',
   'debate/', 'debate/index.html', 'debate/sets.json', 'debate/stars.js', 'debate/rec-save.js', 'debate/vote.js',
-  'debate/app.css', 'debate/app.js', 'debate/words.html', 'debate/data/words.js',
+  'debate/app.css', 'debate/app.js', 'debate/words.html', 'debate/data/words.js', 'debate/theme.js',
   'tuttle/', 'tuttle/index.html', 'tuttle/app.css', 'tuttle/app.js'
 ];
 const FONT_FILE = 'guoyu/fonts/edukai-5.1.ttf';
@@ -39,14 +38,10 @@ async function putExt(cache, url) {
   try { const r = await fetchExt(url); if (r.ok || r.type === 'opaque') await cache.put(url, r); } catch (e) {}
 }
 
-/* 每週新聞＋英文辯論：把每一週的新聞頁、每一組辯論頁和圖片都存起來（之後新增的也會自動存） */
+/* 英文辯論：把每一組辯論頁和圖片都存起來（之後新增的也會自動存） */
 async function cacheNews() {
   const core = await caches.open(CORE), ext = await caches.open(EXT);
   let pages = [];
-  try {
-    const j = await (await fetch(abs('news/uploaded.json'), { cache: 'reload' })).json();
-    pages = [...new Set(Object.values(j).map(v => v && v.week).filter(Boolean))].map(w => 'news/' + w + '/');
-  } catch (e) {}
   /* 英文辯論：讀 debate/sets.json，每一組辯論頁和圖片也都存起來 */
   try {
     const s = await (await fetch(abs('debate/sets.json'), { cache: 'reload' })).json();

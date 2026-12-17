@@ -261,7 +261,7 @@ let sess=null, ui={from:1,to:3,n:10,pf:1,pt:1,pk:{f:true,m:true},paper:null,pmsg
 const route=()=>(location.hash.replace(/^#\/?/,'')||'home').split('/');
 function drawTop(){
   const tot=TK.reduce((n,t)=>n+topicStars(t),0),r=route();
-  let back='<a class="back" href="../">‹ 回國語闖關</a>';
+  let back='<a class="back" href="../../chinese/">‹ 回國文</a>';
   if(sess)back='<button class="back" data-act="quit">✕ 離開</button>';
   else if(r[0]==='r'||r[0]==='p')back='<a class="back" href="#/t/'+r[1]+'">‹ '+T[r[1]].name+'</a>';
   else if(r[0]!=='home')back='<a class="back" href="#/home">‹ 首頁</a>';
@@ -274,7 +274,7 @@ function vHome(){
    TK.map(t=>{const d=topicDone(t);return '<button class="topic t'+t+'" data-go="#/t/'+t+'"><i>'+T[t].icon+'</i><span><b>'+T[t].name+'</b>'+T[t].desc+
      '<div class="meter"><u style="width:'+Math.round(d/32*100)+'%"></u></div></span><em>★ '+topicStars(t)+'<br><span>'+d+'/32 回</span></em></button>';}).join('')+
    '<button class="topic tM" data-go="#/m"><i>錯</i><span><b>錯題本</b>答錯的題目會收在這裡</span><em style="color:var(--bad-ink)">'+mc+' 題</em></button></div>'+
-   '<div class="row" style="margin-top:22px;justify-content:center"><a class="btn sm" href="../">‹ 回國語闖關</a><a class="btn sm" href="../../chinese/">‹ 回國文</a></div>';
+   '<div class="row" style="margin-top:22px;justify-content:center"><a class="btn sm" href="../../chinese/">‹ 回國文</a></div>';
 }
 function vTopic(t){
   const N=allIds(t,ui.from,ui.to).length;

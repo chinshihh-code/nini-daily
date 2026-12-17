@@ -476,8 +476,7 @@ function vHome(){
    '<button class="card tile t1" data-act="go" data-to="practice"><i>練</i><b>開始練習</b><span>自己選課次和題數</span></button>'+
    '<button class="card tile t2" data-act="mock-home"><i>考</i><b>段考模擬考</b><span>25 題計時，滿分 100</span></button>'+
    '<button class="card tile t3" data-act="go" data-to="cards"><i>卡</i><b>字卡複習</b><span>生字和語詞翻翻看</span></button>'+
-   '<button class="card tile t5" data-act="trial-home"><i>字</i><b>生字關卡</b><span>'+(S.trial?'還有 '+S.trial.q.length+' 個字沒過':'每個字寫到對才過關')+'</span></button>'+
-   '<button class="card tile t2" data-act="ziyin"><i>音</i><b>字音字形訓練</b><span>成語・多音字・形似字 32 回</span></button></div>'+
+   '<button class="card tile t5" data-act="trial-home"><i>字</i><b>生字關卡</b><span>'+(S.trial?'還有 '+S.trial.q.length+' 個字沒過':'每個字寫到對才過關')+'</span></button>'+'</div>'+
   '<div class="tools"><button class="tool" data-act="go" data-to="mistakes"><i>錯</i>錯題本<small>'+mc+' 題</small></button><button class="tool" data-act="go" data-to="print"><i>卷</i>列印卷</button><button class="tool" data-act="go" data-to="parent"><i>家</i>家長</button></div>'+
   '<h2>各課精熟度</h2><div class="grid lessons">'+D.L.map(l=>{const m=mastery(l.n),cv=cover(l.n);return '<button class="lesson" data-act="pick-lesson" data-n="'+l.n+'"><small>'+lessonName(l.n)+'</small><b>'+esc(l.name)+'</b><div class="meter'+meterCls(m)+'"><i style="width:'+m+'%"></i></div><small>精熟 '+m+'%・語詞 '+cv.w+'/'+cv.wn+'</small>'+(S.passed[l.n]?'<small class="pass">✓ 生字已過關</small>':'')+'</button>';}).join('')+'</div>'+
   '<h2>徽章</h2><div class="badges">'+BADGES.map(b=>'<div class="badge'+(S.badges[b[0]]?' got':'')+'"><i>'+b[1]+'</i>'+b[2]+'</div>').join('')+'</div>';}

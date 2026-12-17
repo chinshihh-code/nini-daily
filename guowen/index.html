@@ -499,16 +499,22 @@ function showResult(q, chosen) {
 /* ---------- 路由 ---------- */
 const START = UNITS.length === 1 ? {v: 'unit', u: UNITS[0].id} : {v: 'home'};
 let V = Object.assign({}, START);
-function plain(v) { const o = {}; ['v', 'u', 'st', 'tab', 'r', 'k', 'all'].forEach(k => { if (v[k] !== undefined) o[k] = v[k]; }); return o; }
+function plain(v) { const o = {}; ['v', 'u', 'st', 'tab', 'r', 'k', 'all', 'back'].forEach(k => { if (v[k] !== undefined) o[k] = v[k]; }); return o; }
 function go(v) { V = v; try { history.pushState(plain(v), ''); } catch (e) {} render(); scrollTo(0, 0); }
 window.addEventListener('popstate', e => { V = Object.assign({}, e.state || START); render(); scrollTo(0, 0); });
 try { history.replaceState(plain(V), ''); } catch (e) {}
+function parentOf(v) {   // 每一頁的「上一層」
+  const U = v.u ? unitOf(v.u) : UNITS[0];
+  if (v.v === 'unit' || v.v === 'home') return null;
+  if (v.v === 'station' && v.tab === 'quiz' && v.r) return [{v: 'station', u: U.id, st: v.st, tab: 'quiz'}, '回第' + v.st + '站'];
+  if (v.v === 'set' && v.back) return [v.back, '回錯題本'];
+  return [{v: 'unit', u: U.id}, '回單元' + U.no];
+}
 function backBtn() {
   const b = $('#back'); if (!b) return;
-  if (V.v === 'unit' || (V.v === 'home' && UNITS.length > 1)) { b.href = '../chinese/'; b.textContent = '← 回國文'; b.onclick = null; return; }
-  const U = V.u ? unitOf(V.u) : UNITS[0];
-  const to = V.v === 'home' ? {v: 'unit', u: UNITS[0].id} : {v: 'unit', u: U.id};
-  b.href = '#'; b.textContent = '← 回單元' + U.no; b.onclick = e => { e.preventDefault(); go(to); };
+  const p = parentOf(V);
+  if (!p) { b.href = '../chinese/'; b.textContent = '← 回國文'; b.onclick = null; return; }
+  b.href = '#'; b.textContent = '← ' + p[1]; b.onclick = e => { e.preventDefault(); go(p[0]); };
 }
 function unitOf(id) { return UNITS.find(u => u.id === id); }
 function crumb(parts) { return '<div class="crumb">' + parts.map((p, i) => i < parts.length - 1 ? '<a onclick=\'go(' + JSON.stringify(p[1]) + ')\'>' + esc(p[0]) + '</a> ›' : '<span>' + esc(p[0]) + '</span>').join(' ') + '</div>'; }
@@ -644,7 +650,8 @@ function learnList() {
 /* ---------- 依站練習 ---------- */
 let streak = 0;
 function renderSet(U, head, foot) {
-  const set = SETS[V.k] || V.custom;
+  const set = (V.v === 'set' ? V.custom : SETS[V.k]) || V.custom;
+  if (!set) { V = {v: 'wrong', u: U.id}; return render(); }
   const f = V.f || 'all';
   let ids = set.ids;
   if (f === 'star') ids = ids.filter(i => Q[i].star);
