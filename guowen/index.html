@@ -274,6 +274,7 @@ main{width:100%;max-width:860px;margin:0 auto;padding:4px 16px calc(48px + env(s
 <script src="data/u2.js"></script>
 <script src="data/u3.js"></script>
 <script src="data/u4.js"></script>
+<script src="data/u5.js"></script>
 <script>
 'use strict';
 const UNITS = window.GW_DATA || [];
@@ -901,7 +902,7 @@ function redo(ids, name) { go({v: 'set', u: V.u, custom: {name: '錯題重做：
 /* ---------- 列印 ---------- */
 function renderPrint(U) {
   let h = crumb([['首頁', {v: 'home'}], ['單元' + U.no, {v: 'unit', u: U.id}], ['列印卷']]);
-  h += '<div class="card"><b style="font-size:20px">🖨️ 單元' + U.no + ' ' + esc(U.title) + '：A4 列印卷</b><p class="muted" style="margin:6px 0 12px">題目卷和解析分開，兩份一起印。題目卷包含：學前檢測單、' + (U.ask === 'cls' ? '一二三四'[U.stations.length - 1].replace('二', '兩') + '站練習題' : U.ask === 'zy' ? '三站字表（寫注音）' : '四站字表默寫') + '、即時操練、會考題。</p>' +
+  h += '<div class="card"><b style="font-size:20px">🖨️ 單元' + U.no + ' ' + esc(U.title) + '：A4 列印卷</b><p class="muted" style="margin:6px 0 12px">題目卷和解析分開，兩份一起印。題目卷包含：學前檢測單、' + (U.ask === 'cls' ? ['一', '兩', '三', '四', '五', '六', '七', '八'][U.stations.length - 1] + '站練習題' : U.ask === 'zy' ? '三站字表（寫注音）' : '四站字表默寫') + '、即時操練、會考題。</p>' +
     '<div class="row"><a class="btn pri" href="print/' + U.id + '-questions.pdf" target="_blank">📄 題目卷</a><a class="btn sun" href="print/' + U.id + '-answers.pdf" target="_blank">✅ 解析</a></div></div>';
   $('#app').innerHTML = h;
 }
@@ -976,6 +977,33 @@ u4: `
 <h3>第 4 站　其他特殊字義（命題率 30%）</h3>
 <p>形容顏色的字（皓、黔、緋、黛……）、方位的尊卑（東主西賓、北尊南卑、右尊左卑）、人稱代名詞（余、汝、伊、孰……）、通同字（暴＝曝、說＝悅……）。</p>
 <div class="box">📌 解題要領：題目中<u class="tg">畫底線的字</u>就是要判別的字。先讀懂整句話，再從上下文推出字義；一字多義題要把選項的字義代回句子檢查。</div>
+`,
+u5: `
+<h2 style="margin-top:0">🧭 圖解語文密碼：理解詞語</h2>
+<p class="muted">命題排行榜第 10 名。學習小站：1. 狀聲詞　2. 敬詞、謙詞　3. 慣用語　4. 一詞多義　5. 容易混淆的詞語　6. 偏義複詞　7. 一般常用詞語</p>
+<h3>第 1 站　狀聲詞（命題率 60%）</h3>
+<table><tr><th style="width:9em">狀聲詞特性</th><td>① 主詞為會發出聲音的具體人、物　② 記下特例，澄清迷思</td></tr>
+<tr><th>實戰一</th><td>冷風<b>颼颼</b>、流水<b>潺潺</b>：「冷風」、「流水」是會發出聲音的具體物，所以「颼颼」、「潺潺」是狀聲詞。</td></tr>
+<tr><th>實戰二</th><td>生氣<b>勃勃</b>、燈影<b>幢幢</b>：「生氣」不是具體物，「燈影」不會發聲，所以不是狀聲詞。</td></tr>
+<tr><th>特例</th><td><b>涓涓</b>細流（細水慢流的樣子）、<b>熙熙攘攘</b>（人多熱鬧的樣子）都不是狀聲詞。</td></tr></table>
+<h3>第 2 站　敬詞、謙詞（命題率 80%）</h3>
+<table><tr><th style="width:9em">敬詞（稱他人）</th><td>對長輩、上級、朋友時，用以表示尊敬和禮貌的詞語。例：君、閣下、足下、兄臺</td></tr>
+<tr><th>謙詞（稱自己）</th><td>在交際場合時使用，表示謙虛的詞語。例：妾、鄙人、敝人、在下、寒舍、拙荊</td></tr></table>
+<h3>第 3 站　慣用語（命題率 80%）</h3>
+<table><tr><th style="width:9em">慣用語特性</th><td>① 從字面本義聯想、類推　② 熟悉褒貶義常用字（褒義如：龍、鳳、馬；貶義如：鼠、狗、鬼）</td></tr>
+<tr><th>實戰一</th><td><b>炒冷飯</b>：把冷飯重炒，延伸為「重複已做過的事」。<b>領頭羊</b>：帶頭的羊隻，延伸為起帶頭作用、引領風潮的人，義同「火車頭」。</td></tr>
+<tr><th>實戰二</th><td><b>活字典</b>：「活」暗指人，是知識淵博的人。<b>地頭蛇</b>：「蛇」通常和陰險惡毒的形象連結，指地方上蠻橫無理的人。</td></tr></table>
+<h3>第 4 站　一詞多義（命題率 80%）</h3>
+<table><tr><th style="width:9em">區別法則</th><td>① 理解字面本義，再類推引申義　② 熟悉古今文義變化特例　③ 從主詞或前後文，推演詞義</td></tr>
+<tr><th>充電</th><td>字面義：補充電力（手機充電裝置）；延伸義：充實學識（出國充電進修）</td></tr>
+<tr><th>風流</th><td>古義（正面）：風度瀟灑，不拘禮法（風流瀟灑）；今義（負面）：男子好女色（風流債）</td></tr>
+<tr><th>紅顏</th><td>「感此傷妾心，坐愁紅顏老」由主詞「妾」推斷是「美女」；「此翁白頭真可憐，伊昔紅顏美少年」由「翁」、「美少年」推斷是「少年」</td></tr>
+<tr><th>鬱鬱</th><td>「吾安能鬱鬱久居於此乎」由主詞「吾」推斷是愁悶的樣子；「鬱鬱園中柳，亭亭山上松」由前後文推斷是草木茂盛的樣子</td></tr></table>
+<h3>第 5～7 站</h3>
+<table><tr><th style="width:9em">容易混淆的詞語</th><td>長得像或意思相近的詞語，要一組一組比較（例：不禁／不勝、得年／享年／享壽、自許／自詡、不齒／不恥）。命題率 70%</td></tr>
+<tr><th>偏義複詞</th><td>上下詞義不同的兩個字，<b>只偏重其中一個字的意思</b>（例：國家取「國」義、恩仇取「仇」義）。命題率 60%</td></tr>
+<tr><th>一般常用詞語</th><td>髮指、染指、桑梓、桑榆、殷鑑、雞肋、問鼎、濫觴、蜚聲、掛冠、賦閒、莞爾、既望……命題率 100%</td></tr></table>
+<div class="box">📌 解題要領：題目中<u class="tg">畫底線的詞</u>就是要判別的詞。先讀懂整句話，再把選項的意思代回句子檢查。</div>
 `};
 
 window.addEventListener('scroll', () => { $('#topbtn').style.display = scrollY > 600 ? 'block' : 'none'; }, {passive: true});
