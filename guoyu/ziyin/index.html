@@ -274,7 +274,7 @@ function vHome(){
    TK.map(t=>{const d=topicDone(t);return '<button class="topic t'+t+'" data-go="#/t/'+t+'"><i>'+T[t].icon+'</i><span><b>'+T[t].name+'</b>'+T[t].desc+
      '<div class="meter"><u style="width:'+Math.round(d/32*100)+'%"></u></div></span><em>★ '+topicStars(t)+'<br><span>'+d+'/32 回</span></em></button>';}).join('')+
    '<button class="topic tM" data-go="#/m"><i>錯</i><span><b>錯題本</b>答錯的題目會收在這裡</span><em style="color:var(--bad-ink)">'+mc+' 題</em></button></div>'+
-   '<div class="row" style="margin-top:22px;justify-content:center"><a class="btn sm" href="../">‹ 回國語闖關</a><a class="btn sm" href="../../">‹ 回打卡網站</a></div>';
+   '<div class="row" style="margin-top:22px;justify-content:center"><a class="btn sm" href="../">‹ 回國語闖關</a><a class="btn sm" href="../../chinese/">‹ 回國文</a></div>';
 }
 function vTopic(t){
   const N=allIds(t,ui.from,ui.to).length;

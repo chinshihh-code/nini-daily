@@ -240,7 +240,7 @@ main{width:100%;max-width:860px;margin:0 auto;padding:4px 16px calc(48px + env(s
 </head>
 <body>
 <header class="top">
-  <a class="back" id="back" href="../guoyu/">← 回國語闖關</a>
+  <a class="back" id="back" href="../chinese/">← 回國文</a>
   <div class="brand"><i>國</i>國文講義練習</div>
   <div class="pills">
     <button class="pill" id="snd" title="音效">🔔</button>
@@ -505,7 +505,7 @@ window.addEventListener('popstate', e => { V = Object.assign({}, e.state || STAR
 try { history.replaceState(plain(V), ''); } catch (e) {}
 function backBtn() {
   const b = $('#back'); if (!b) return;
-  if (V.v === 'unit' || (V.v === 'home' && UNITS.length > 1)) { b.href = '../guoyu/'; b.textContent = '← 回國語闖關'; b.onclick = null; return; }
+  if (V.v === 'unit' || (V.v === 'home' && UNITS.length > 1)) { b.href = '../chinese/'; b.textContent = '← 回國文'; b.onclick = null; return; }
   const U = V.u ? unitOf(V.u) : UNITS[0];
   const to = V.v === 'home' ? {v: 'unit', u: UNITS[0].id} : {v: 'unit', u: U.id};
   b.href = '#'; b.textContent = '← 回單元' + U.no; b.onclick = e => { e.preventDefault(); go(to); };

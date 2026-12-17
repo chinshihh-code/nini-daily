@@ -177,7 +177,7 @@
   }
   function renderLibrary() {
     document.body.classList.remove('reading');
-    header('📚 英文讀本', 'Tuttle Twins · 主題文章', ['← 城堡', '../'], false);
+    header('📚 英文讀本', 'Tuttle Twins · 主題文章', ['← 英文', '../english/'], false);
     navbar.classList.add('hide');
     BOOK = null; BID = null;
     app.innerHTML = '<div class="hero"><h2>📚 Tuttle Twins 書架</h2><p>一本書分 4 天讀：先學生字，再聽原版有聲書讀故事，最後做測驗。每天完成 +' + PER + '⭐，整本讀完寫好思辨題再 +' + BONUS + '⭐！</p></div>' +

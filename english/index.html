@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>英文・曼妮的魔法城堡</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="魔法城堡">
+<style>
+:root{--ink:#5a4036;--ink2:#9a7b6c;--bg:#fbefe7;--card:#fffaf6;--edge:#efd8cb;--soft:0 6px 18px rgba(150,105,85,.12)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang TC","Noto Sans TC",sans-serif;background-image:radial-gradient(circle at 10% 5%,#fde4da 0,transparent 35%),radial-gradient(circle at 95% 15%,#fdf1e6 0,transparent 30%)}
+header{display:flex;align-items:center;gap:12px;padding:14px 18px;padding-top:calc(14px + env(safe-area-inset-top));max-width:760px;margin:0 auto}
+.back{display:inline-flex;align-items:center;min-height:42px;padding:4px 16px;border-radius:999px;background:var(--card);border:1.5px solid var(--edge);font-weight:700;color:var(--ink);text-decoration:none;font-size:15px}
+h1{font-size:26px;margin:0;display:flex;align-items:center;gap:8px}
+main{max-width:760px;margin:0 auto;padding:6px 18px 40px}
+p.sub{color:var(--ink2);margin:0 0 16px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+a.card{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;text-decoration:none;color:var(--ink);background:var(--card);border:1.5px solid var(--edge);border-radius:24px;padding:18px;box-shadow:var(--soft);transition:transform .1s}
+a.card:active{transform:scale(.98)}
+a.card i{font-style:normal;width:64px;height:64px;border-radius:20px;display:grid;place-items:center;font-size:34px}
+a.card b{font-size:21px;display:block}a.card span{color:var(--ink2);font-size:14px}a.card em{font-style:normal;font-size:26px;color:var(--ink2)}
+</style>
+<script src="../offline.js" defer></script>
+</head>
+<body>
+<header><a class="back" href="../">← 回城堡</a><h1>🔤 英文</h1></header>
+<main><p class="sub">選一個今天想讀的英文</p><div class="grid">
+<a class="card" href="../tuttle/"><i style="background:#f9ebcf">📚</i><div><b>英文讀本</b><span>Tuttle Twins・主題文章</span></div><em>›</em></a>
+<a class="card" href="../debate/"><i style="background:#e6f3ea">🗣️</i><div><b>英文思辨辯論</b><span>讀辯論、投票、集星星</span></div><em>›</em></a>
+<a class="card" href="../news/"><i style="background:#fbe3d9">📰</i><div><b>每週英文新聞</b><span>Kids World News・每週 3 篇</span></div><em>›</em></a>
+</div></main>
+</body>
+</html>
