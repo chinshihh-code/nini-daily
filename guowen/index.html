@@ -58,6 +58,49 @@ main{width:100%;max-width:860px;margin:0 auto;padding:4px 16px calc(48px + env(s
 .meter{height:10px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:6px}
 .meter u{display:block;height:100%;background:var(--mint);border-radius:999px}
 .stat{font-variant-numeric:tabular-nums;font-weight:700}
+/* 吉祥物與特效 */
+.catsvg{width:100%;height:100%;display:block;overflow:visible}
+.hello{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;margin-bottom:12px;background:linear-gradient(120deg,#fffcf4,#f3f0dc)}
+.hc-cat{width:96px;height:96px;animation:bob 2.6s ease-in-out infinite}
+.say{margin-top:6px;display:inline-block;background:#fff;border:1.5px solid var(--edge);border-radius:14px 14px 14px 4px;padding:4px 12px;font-size:16px}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+#mfloat{position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:6;display:none;flex-direction:column;align-items:flex-end;pointer-events:none}
+#mfloat .mc{width:78px;height:78px}
+#mfloat .bub{background:#fff;border:1.5px solid var(--edge);border-radius:14px 14px 4px 14px;padding:3px 10px;font-size:15px;font-weight:700;box-shadow:var(--soft);margin-bottom:2px;opacity:0;white-space:nowrap}
+#mfloat .bub.pop{animation:bub 1.8s both}
+@keyframes bub{0%{opacity:0;transform:translateY(6px) scale(.8)}12%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0}}
+.jump{animation:jump .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes jump{0%{transform:translateY(0)}35%{transform:translateY(-22px) rotate(-6deg)}70%{transform:translateY(0) scale(1.06,.94)}100%{transform:none}}
+.tilt{animation:tilt .9s ease}
+@keyframes tilt{0%,100%{transform:none}30%{transform:rotate(-12deg)}60%{transform:rotate(-8deg)}}
+.bk.flash{animation:flash .55s ease}
+@keyframes flash{0%{transform:scale(1)}40%{transform:scale(1.25);box-shadow:0 0 0 8px rgba(127,174,143,.35)}100%{transform:scale(1)}}
+.spk{position:fixed;z-index:20;pointer-events:none;color:#d8b24a;font-size:20px;transform:translate(-50%,-50%);animation:spk .7s ease-out forwards}
+.spk:nth-child(3n){color:#7fae8f}.spk:nth-child(3n+1){color:#d9a58f}
+@keyframes spk{0%{opacity:1;transform:translate(-50%,-50%) scale(.4)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.2) rotate(90deg)}}
+.shake{animation:shake .45s ease}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.streak{font-weight:700;font-size:15px;padding:2px 10px;border-radius:999px;background:var(--card);border:1.5px solid var(--edge);transition:transform .2s}
+.streak.s1{background:#fbeed2;transform:scale(1.05)}.streak.s2{background:#f8dcc4;color:#a8513b;transform:scale(1.1)}.streak.s3{background:#f2c9b0;color:#8f3d28;transform:scale(1.15)}.streak.s4{background:linear-gradient(90deg,#f2c9b0,#e8d39a);color:#7a2f1c;transform:scale(1.2);animation:glow 1s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 12px 3px rgba(232,180,100,.6)}}
+#bigpop{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:rgba(74,63,51,.18);animation:fadein .2s both}
+#bigpop.out{animation:fadeout .5s both}
+#bigpop .bp-in{display:grid;justify-items:center;gap:2px;background:var(--card);border:2px solid var(--edge);border-radius:28px;padding:16px 30px 20px;box-shadow:0 20px 50px rgba(74,63,51,.25);animation:popin .55s cubic-bezier(.3,1.7,.5,1) both}
+#bigpop .bp-cat{width:120px;height:120px;animation:jump .7s .2s cubic-bezier(.3,1.6,.5,1) 2}
+#bigpop b{font-size:32px;color:var(--bad-ink)}#bigpop span{font-size:20px;font-weight:700}
+#bigpop.lv3 .bp-in,#bigpop.lv4 .bp-in{background:linear-gradient(160deg,#fffcf4,#f8efd6)}
+#bigpop.lv4 b{font-size:38px}
+@keyframes popin{0%{transform:scale(.3) rotate(-8deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes fadein{from{opacity:0}}@keyframes fadeout{to{opacity:0}}
+#smodal{position:fixed;inset:0;z-index:25;display:grid;place-items:center;background:rgba(74,63,51,.25);animation:fadein .25s both;padding:16px}
+#smodal .sm-in{display:grid;justify-items:center;gap:8px;text-align:center;max-width:380px;width:100%;animation:popin .5s cubic-bezier(.3,1.6,.5,1) both;padding:20px}
+.sm-cat{width:110px;height:110px}
+.stars{font-size:46px;letter-spacing:6px;line-height:1}.stars s{text-decoration:none;color:#e6dcc6;display:inline-block}
+.stars s.on{color:#e0b13d;animation:starpop .5s both}.stars s.on:nth-child(2){animation-delay:.2s}.stars s.on:nth-child(3){animation-delay:.4s}
+@keyframes starpop{0%{transform:scale(0) rotate(-60deg)}70%{transform:scale(1.4) rotate(10deg)}100%{transform:none}}
+#smodal .big{font-size:30px;font-weight:700}
+.btn:active,.opt:active,.stp:active,.tabs button:active{transform:translateY(2px) scale(.97)}
+.stp:nth-child(1) .sn{background:#c98f6f}.stp:nth-child(2) .sn{background:#7fae8f}.stp:last-child .sn{background:#b5844e}
 /* 步驟 */
 .steps{display:grid;gap:10px;margin-bottom:14px}
 .stp{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;text-align:left;background:var(--card);border:1.5px solid var(--edge);border-radius:20px;padding:12px 16px;box-shadow:var(--soft);width:100%}
@@ -149,7 +192,7 @@ main{width:100%;max-width:860px;margin:0 auto;padding:4px 16px calc(48px + env(s
 </head>
 <body>
 <header class="top">
-  <a class="back" href="../guoyu/">← 回國語闖關</a>
+  <a class="back" id="back" href="../guoyu/">← 回國語闖關</a>
   <div class="brand"><i>國</i>國文講義練習</div>
   <div class="pills">
     <button class="pill" id="snd" title="音效">🔔</button>
@@ -232,18 +275,97 @@ function beep(notes) {
 const sOk = () => beep([[880, .12], [1320, .18]]);
 const sNo = () => beep([[220, .22, 'triangle']]);
 const sWin = () => beep([[523, .14], [659, .14], [784, .14], [1047, .35]]);
+const sMile = lv => beep([[[523, .1], [659, .1], [784, .2]], [[587, .09], [740, .09], [880, .09], [1175, .22]], [[523, .08], [659, .08], [784, .08], [1047, .08], [1319, .3]], [[784, .07], [988, .07], [1175, .07], [1568, .07], [1319, .07], [1568, .35]]][Math.min(lv, 4) - 1]);
+function sCheer() {
+  sWin();
+  if (!S.snd) return;
+  try { const n = AC.sampleRate * .9, buf = AC.createBuffer(1, n, AC.sampleRate), d = buf.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2) * .35;
+    const src = AC.createBufferSource(), f = AC.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1800; f.Q.value = .7; src.buffer = buf; src.connect(f); f.connect(AC.destination); src.start(AC.currentTime + .45); } catch (e) {}
+}
 function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.remove('show'); void el.offsetWidth; el.classList.add('show'); }
 function party() { sWin(); if (window.confetti) { confetti({particleCount: 140, spread: 80, origin: {y: .6}}); setTimeout(() => confetti({particleCount: 90, spread: 120, origin: {y: .4}}), 350); } }
 function sndBtn() { $('#snd').textContent = S.snd ? '🔔' : '🔕'; }
 $('#snd').onclick = () => { S.snd = S.snd ? 0 : 1; save(); sndBtn(); };
 sndBtn();
 
+/* ---------- 原創吉祥物：書包小白貓 ---------- */
+function cat(mood) {
+  const o = '#5b4a3c';
+  const eyes = mood === 'happy' || mood === 'cheer' ? '<path d="M40 62q5-6 10 0M70 62q5-6 10 0" stroke="' + o + '" stroke-width="3.2" fill="none" stroke-linecap="round"/>'
+    : mood === 'sad' ? '<circle cx="45" cy="64" r="4" fill="' + o + '"/><circle cx="75" cy="64" r="4" fill="' + o + '"/><path d="M39 55q6-3 11 1M81 55q-6-3-11 1" stroke="' + o + '" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M80 70q2 5 0 7" stroke="#8ec5e6" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
+    : '<circle cx="45" cy="62" r="4.5" fill="' + o + '"/><circle cx="75" cy="62" r="4.5" fill="' + o + '"/><circle cx="46.5" cy="60.5" r="1.4" fill="#fff"/><circle cx="76.5" cy="60.5" r="1.4" fill="#fff"/>';
+  const mouth = mood === 'sad' ? '<path d="M54 78q6-5 12 0" stroke="' + o + '" stroke-width="2.6" fill="none" stroke-linecap="round"/>'
+    : mood === 'cheer' ? '<path d="M53 74q7 10 14 0z" fill="#e98a7a" stroke="' + o + '" stroke-width="2.2" stroke-linejoin="round"/>'
+    : '<path d="M53 74q3.5 4 7 0q3.5 4 7 0" stroke="' + o + '" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
+  const arms = mood === 'cheer' ? '<path d="M28 92q-10-12-6-22M92 92q10-12 6-22" stroke="' + o + '" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="22" cy="68" r="5" fill="#fff" stroke="' + o + '" stroke-width="2.6"/><circle cx="98" cy="68" r="5" fill="#fff" stroke="' + o + '" stroke-width="2.6"/>' : '';
+  return '<svg class="catsvg" viewBox="0 0 120 120" aria-hidden="true">' +
+    '<path d="M96 100q18-4 14-22" stroke="' + o + '" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M96 100q18-4 14-22" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round"/>' +
+    '<rect x="86" y="70" width="24" height="28" rx="7" fill="#7fae8f" stroke="' + o + '" stroke-width="2.6"/><rect x="90" y="76" width="16" height="8" rx="3" fill="#e8d39a" stroke="' + o + '" stroke-width="1.8"/>' +
+    '<ellipse cx="60" cy="96" rx="34" ry="20" fill="#fff" stroke="' + o + '" stroke-width="3"/>' +
+    '<path d="M30 40L26 14q-1-6 5-4l20 16M90 40l4-26q1-6-5-4L69 26" fill="#fff" stroke="' + o + '" stroke-width="3" stroke-linejoin="round"/><path d="M31 18l3 14 10-7zM89 18l-3 14-10-7z" fill="#f3c2b6"/>' +
+    '<ellipse cx="60" cy="62" rx="38" ry="32" fill="#fff" stroke="' + o + '" stroke-width="3"/>' +
+    '<path d="M86 86l-6 22" stroke="#7fae8f" stroke-width="5" stroke-linecap="round"/>' +
+    eyes + '<ellipse cx="36" cy="72" rx="6" ry="3.5" fill="#f6c3b8" opacity=".85"/><ellipse cx="84" cy="72" rx="6" ry="3.5" fill="#f6c3b8" opacity=".85"/>' +
+    '<path d="M57 69h6l-3 3z" fill="#e98a7a"/>' + mouth +
+    '<path d="M24 66h-12M24 72h-11M96 66h12M96 72h11" stroke="' + o + '" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>' + arms + '</svg>';
+}
+const CHEERS = ['答對了！', '好棒！', '就是這個字！', '漂亮！', '你好厲害！'];
+const COMFORT = ['沒關係，記住它！', '再看一次就會了～', '錯了也是學習喔', '下一題加油！'];
+function mascotFloat(show) {
+  let m = $('#mfloat');
+  if (!show) { if (m) m.style.display = 'none'; return; }
+  if (!m) { document.body.insertAdjacentHTML('beforeend', '<div id="mfloat"><div class="bub" id="mbub">一起加油！</div><div class="mc" id="mcat">' + cat('normal') + '</div></div>'); m = $('#mfloat'); }
+  m.style.display = 'flex';
+}
+function mascotSay(mood, text) {
+  const c = $('#mcat'), b = $('#mbub'); if (!c) return;
+  c.innerHTML = cat(mood); c.classList.remove('jump', 'tilt'); void c.offsetWidth; c.classList.add(mood === 'sad' ? 'tilt' : 'jump');
+  b.textContent = text; b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
+  clearTimeout(mascotSay.t); mascotSay.t = setTimeout(() => { c.innerHTML = cat('normal'); }, 1600);
+}
+/* 連對里程碑：跳出大動畫 */
+const MILE = {3: ['連對 3 題！', '暖身完成 🔥', 1], 5: ['連對 5 題！', '手感來了 🔥🔥', 2], 10: ['連對 10 題！', '太強了 🌟', 3], 20: ['連對 20 題！', '字形大師 🏆', 4]};
+function bigPop(title, sub, lvl, mood) {
+  const old = $('#bigpop'); if (old) old.remove();
+  document.body.insertAdjacentHTML('beforeend', '<div id="bigpop" class="lv' + lvl + '"><div class="bp-in"><div class="bp-cat">' + cat(mood || 'cheer') + '</div><b>' + esc(title) + '</b><span>' + esc(sub) + '</span></div></div>');
+  const el = $('#bigpop'); setTimeout(() => el && el.classList.add('out'), 1500 + lvl * 250); setTimeout(() => el && el.remove(), 2100 + lvl * 250);
+  el.onclick = () => el.remove();
+}
+function milestone(n) {
+  const m = MILE[n] || (n > 20 && n % 10 === 0 ? ['連對 ' + n + ' 題！', '停不下來了 🏆', 4] : null);
+  if (!m) return;
+  bigPop(m[0], m[1], m[2]);
+  sMile(m[2]);
+  if (m[2] >= 3 && window.confetti) confetti({particleCount: m[2] === 3 ? 60 : 160, spread: m[2] === 3 ? 60 : 110, origin: {y: .55}, colors: ['#7fae8f', '#e8d39a', '#d9a58f', '#fffcf4']});
+}
+function sparkle(el) {
+  const r = el.getBoundingClientRect();
+  for (let i = 0; i < 8; i++) {
+    const s = document.createElement('span'); s.className = 'spk'; s.textContent = ['✦', '★', '✧'][i % 3];
+    const a = Math.PI * 2 * i / 8; s.style.left = (r.left + r.width / 2) + 'px'; s.style.top = (r.top + r.height / 2) + 'px';
+    s.style.setProperty('--dx', Math.cos(a) * 60 + 'px'); s.style.setProperty('--dy', Math.sin(a) * 50 + 'px');
+    document.body.appendChild(s); setTimeout(() => s.remove(), 750);
+  }
+}
+function starModal(title, okN, n, extra) {
+  const pct = n ? okN / n : 0, stars = okN === n ? 3 : pct >= .8 ? 2 : 1;
+  const old = $('#smodal'); if (old) old.remove();
+  document.body.insertAdjacentHTML('beforeend', '<div id="smodal"><div class="sm-in card"><div class="sm-cat">' + cat(stars === 3 ? 'cheer' : 'happy') + '</div><div class="muted">' + esc(title) + '</div><div class="stars">' + [1, 2, 3].map(i => '<s class="' + (i <= stars ? 'on' : '') + '">★</s>').join('') + '</div><div class="big">答對 ' + okN + ' / ' + n + ' 題</div><div>' + (stars === 3 ? '🎉 全部答對！太厲害了！' : stars === 2 ? '👍 很棒！錯的題目去錯題本訂正一下。' : '加油！錯的題目都在錯題本，訂正完會更強！') + '</div>' + (extra || '') + '<button class="btn pri" onclick="this.closest(\'#smodal\').remove()">好！</button></div></div>');
+  if (stars === 3) { sCheer(); if (window.confetti) { const C = {colors: ['#7fae8f', '#e8d39a', '#d9a58f', '#e0b13d', '#f6c3b8']}; confetti(Object.assign({particleCount: 180, spread: 100, origin: {y: .6}}, C)); setTimeout(() => confetti(Object.assign({particleCount: 120, spread: 140, origin: {y: .35}}, C)), 400); } }
+  else sWin();
+}
+function zapPop() {
+  bigPop('錯題消滅！', '又訂正一題 💥', 2, 'happy');
+  beep([[660, .08, 'square'], [990, .08, 'square'], [1320, .16]]);
+}
+
 /* ---------- 紀錄 ---------- */
 function record(id, ok) {
   S.ans[id] = ok ? 1 : 0;
+  const fixed = ok && !!S.wrong[id];
   if (ok) delete S.wrong[id];
   else { S.wrong[id] = (S.wrong[id] || 0) + 1; S.hist[id] = (S.hist[id] || 0) + 1; }
-  save();
+  save(); return fixed;
 }
 function statOf(ids) { let d = 0, c = 0; ids.forEach(i => { if (i in S.ans) { d++; if (S.ans[i]) c++; } }); return {d, c, n: ids.length}; }
 function statText(ids) { const s = statOf(ids); return '已做 ' + s.d + ' / ' + s.n + ' 題・答對 ' + s.c + ' 題（' + (s.d ? Math.round(s.c * 100 / s.d) : 0) + '%）'; }
@@ -321,12 +443,24 @@ function showResult(q, chosen) {
 }
 
 /* ---------- 路由 ---------- */
-let V = {v: 'home'};
-function go(v) { V = v; render(); scrollTo(0, 0); }
+const START = UNITS.length === 1 ? {v: 'unit', u: UNITS[0].id} : {v: 'home'};
+let V = Object.assign({}, START);
+function plain(v) { const o = {}; ['v', 'u', 'st', 'tab', 'k', 'all'].forEach(k => { if (v[k] !== undefined) o[k] = v[k]; }); return o; }
+function go(v) { V = v; try { history.pushState(plain(v), ''); } catch (e) {} render(); scrollTo(0, 0); }
+window.addEventListener('popstate', e => { V = Object.assign({}, e.state || START); render(); scrollTo(0, 0); });
+try { history.replaceState(plain(V), ''); } catch (e) {}
+function backBtn() {
+  const b = $('#back'); if (!b) return;
+  if (V.v === 'unit' || (V.v === 'home' && UNITS.length > 1)) { b.href = '../guoyu/'; b.textContent = '← 回國語闖關'; b.onclick = null; return; }
+  const U = V.u ? unitOf(V.u) : UNITS[0];
+  const to = V.v === 'home' ? {v: 'unit', u: UNITS[0].id} : {v: 'unit', u: U.id};
+  b.href = '#'; b.textContent = '← 回單元' + U.no; b.onclick = e => { e.preventDefault(); go(to); };
+}
 function unitOf(id) { return UNITS.find(u => u.id === id); }
 function crumb(parts) { return '<div class="crumb">' + parts.map((p, i) => i < parts.length - 1 ? '<a onclick=\'go(' + JSON.stringify(p[1]) + ')\'>' + esc(p[0]) + '</a> ›' : '<span>' + esc(p[0]) + '</span>').join(' ') + '</div>'; }
 
 function render() {
+  backBtn(); mascotFloat(V.v === 'station' && V.tab === 'quiz' || V.v === 'set');
   const app = $('#app');
   const U = V.u ? unitOf(V.u) : null;
   if (V.v === 'home') {
@@ -340,7 +474,9 @@ function render() {
     const tinfo = k => { const hs = S.tests.filter(x => x.k === k); return hs.length ? '上次：錯 ' + hs[hs.length - 1].w + ' 題 / 共 ' + hs[hs.length - 1].n + ' 題' : '還沒有測驗紀錄'; };
     const wn = Object.keys(S.wrong).filter(k => Q[k] && Q[k].unit === U.id).length;
     let h = crumb([['首頁', {v: 'home'}], ['單元' + U.no + ' ' + U.title]]);
-    h += '<div class="card" style="margin-bottom:12px"><b style="font-size:22px">單元' + U.no + '　' + esc(U.title) + '</b><div class="muted">' + U.pages + '・照講義的順序一步一步完成</div></div><div class="steps">';
+    const allIds = [].concat(...U.sets.map(x => x.ids)), sa = statOf(allIds);
+    const hello = wn ? '錯題本還有 ' + wn + ' 題，記得去訂正喔！' : sa.d ? '今天也一起練字吧！已經做了 ' + sa.d + ' 題囉。' : '嗨！我是書包貓，跟我照講義一步一步練習吧！';
+    h += '<div class="card hello"><div class="hc-cat">' + cat(sa.d ? 'happy' : 'normal') + '</div><div><b style="font-size:22px">單元' + U.no + '　' + esc(U.title) + '</b><div class="muted">' + U.pages + '</div><div class="say">' + esc(hello) + '</div></div></div><div class="steps">';
     h += step('1', '學前檢測單', '測驗 ' + U.tests[0].ids.length + ' 題・寫完交卷對答案', tinfo(U.tests[0].key), {v: 'test', u: U.id, k: U.tests[0].key});
     h += step('2', '圖解語文密碼', '學習重點：部首偏旁、從前後文推字義', '', {v: 'concept', u: U.id});
     U.stations.forEach(st => { const set = SETS[U.id + '-s' + st.no]; h += step('第' + st.no + '站', st.name, '字表＋生難字詞' + (st.syn ? '＋迷思澄清' : '') + '・字表測驗 ' + set.ids.length + ' 題', statText(set.ids), {v: 'station', u: U.id, st: st.no, tab: 'learn'}, true); });
@@ -422,7 +558,7 @@ function renderSet(U, head, foot) {
   if (f === 'todo') ids = ids.filter(i => !(i in S.ans));
   if (f === 'bad') ids = ids.filter(i => S.hist[i]);
   let h = head || crumb([['首頁', {v: 'home'}], ['單元' + U.no, {v: 'unit', u: U.id}], ['錯題本', V.back || {v: 'wrong', u: U.id}], [set.name]]);
-  h += '<div class="stickybar"><div class="qtop"><div class="qbar"><u id="pbar"></u></div><span class="qcount" id="pcount"></span></div>';
+  h += '<div class="stickybar"><div class="qtop"><div class="qbar"><u id="pbar"></u></div><span class="qcount" id="pcount"></span><span class="streak" id="streak">🔥 連對 0</span></div>';
   if (!V.custom) h += '<div class="row">' + [['all', '全部'], ['star', '✦ 會考重點'], ['todo', '還沒做的'], ['bad', '曾經做錯的']].map(([k, t]) => '<button class="chip' + (f === k ? ' on' : '') + '" onclick=\'V.f="' + k + '";render()\'>' + t + '</button>').join('') + '<button class="chip" onclick="resetSet()">↺ 清除紀錄重做</button></div>';
   h += '</div>';
   if (!ids.length) h += '<div class="card" style="text-align:center">這裡沒有題目 🎉</div>';
@@ -434,6 +570,7 @@ function renderSet(U, head, foot) {
   V.done = V.done || {};
   progress();
 }
+function streakBar() { const el = $('#streak'); if (!el) return; el.className = 'streak' + (streak >= 20 ? ' s4' : streak >= 10 ? ' s3' : streak >= 5 ? ' s2' : streak >= 3 ? ' s1' : ''); el.innerHTML = streak ? '🔥 連對 <b>' + streak + '</b>' : '🔥 連對 0'; }
 function progress() {
   const ids = V.ids || []; const done = Object.keys(V.done || {}).filter(i => ids.includes(i)).length;
   const okN = ids.filter(i => V.done[i] === Q[i].a).length;
@@ -453,14 +590,26 @@ document.addEventListener('click', e => {
     b.classList.add('sel'); V.sel[q.id] = v; tProgress(); return;
   }
   V.done = V.done || {}; V.done[q.id] = v;
-  const ok = v === q.a; record(q.id, ok); showResult(q, v); progress();
-  if (ok) { sOk(); streak++; if (streak === 5) toast('🔥 連對 5 題！好厲害'); else if (streak === 10) toast('🌟 連對 10 題！太強了'); else if (streak > 10 && streak % 10 === 0) toast('🏆 連對 ' + streak + ' 題！'); }
-  else { sNo(); streak = 0; }
+  const ok = v === q.a, fixed = record(q.id, ok); showResult(q, v); progress();
+  const card = document.getElementById('q-' + q.id);
+  if (ok) {
+    sOk(); streak++; streakBar();
+    const bk = card && card.querySelector('.bk'); if (bk) { bk.classList.add('flash'); sparkle(bk); }
+    if (fixed && V.custom) setTimeout(zapPop, 250);
+    else if (MILE[streak] || (streak > 20 && streak % 10 === 0)) milestone(streak);
+    else mascotSay('happy', CHEERS[streak % CHEERS.length]);
+  } else {
+    sNo(); streak = 0; streakBar();
+    const nb = card && card.querySelector('.opt.no'); if (nb) { nb.classList.remove('shake'); void nb.offsetWidth; nb.classList.add('shake'); }
+    if (card) { card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake'); }
+    mascotSay('sad', COMFORT[Math.floor(Math.random() * COMFORT.length)]);
+  }
   const ids = V.ids || [];
   if (ids.length && ids.every(i => V.done[i] !== undefined)) {
     const okN = ids.filter(i => V.done[i] === Q[i].a).length;
-    if (okN === ids.length) setTimeout(() => { party(); toast('🎉 全部答對！'); }, 400);
-    else setTimeout(() => toast('完成！對 ' + okN + ' / ' + ids.length + ' 題'), 400);
+    const set = SETS[V.k] && !V.custom ? SETS[V.k] : V.custom;
+    const whenClear = fn => $('#bigpop') ? setTimeout(() => whenClear(fn), 300) : fn();
+    setTimeout(() => whenClear(() => starModal((set ? set.name : '') + '・完成', okN, ids.length)), 900);
   }
 });
 
@@ -489,8 +638,8 @@ function handIn() {
   $('#hand').disabled = true;
   const sc = '<div class="card score"><div class="muted">' + esc(t.name) + '・成績</div><div class="big">錯 ' + w + ' 題 / 共 ' + V.ids.length + ' 題</div><div>' + (w === 0 ? '🎉 全部答對，太棒了！' : w <= 3 ? '👍 很接近滿分了！錯的題目已經放進錯題本。' : '加油！錯的題目已經放進錯題本，記得去訂正。') + '</div><div class="row"><button class="btn sm" onclick=\'go({v:"wrong",u:"' + U.id + '"})\'>去錯題本</button><button class="btn sm" onclick="V.sel={};render()">再測一次</button></div></div>';
   const top = document.querySelector('.stickybar'); top.insertAdjacentHTML('afterend', sc);
-  if (w === 0) party(); else sNo();
   scrollTo({top: 0, behavior: 'smooth'});
+  setTimeout(() => starModal(t.name + '・成績', V.ids.length - w, V.ids.length, '<div class="muted">錯 ' + w + ' 題 / 共 ' + V.ids.length + ' 題</div>'), 500);
 }
 
 /* ---------- 錯題本 ---------- */
