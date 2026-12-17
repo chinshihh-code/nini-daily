@@ -101,6 +101,25 @@ main{width:100%;max-width:860px;margin:0 auto;padding:4px 16px calc(48px + env(s
 #smodal .big{font-size:30px;font-weight:700}
 .btn:active,.opt:active,.stp:active,.tabs button:active{transform:translateY(2px) scale(.97)}
 .stp:nth-child(1) .sn{background:#c98f6f}.stp:nth-child(2) .sn{background:#7fae8f}.stp:last-child .sn{background:#b5844e}
+/* 整組題、回合 */
+.gq{gap:6px}
+.brow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:4px 12px;align-items:center;padding:6px 0;border-top:1.5px dashed var(--line)}
+.qh+.brow{border-top:0}
+.brow .qw{font-size:28px;justify-content:flex-start}
+.brow .qw .st{font-size:14px;color:var(--star);margin-left:4px}
+.brow .opts{grid-template-columns:repeat(auto-fit,minmax(56px,1fr));gap:6px}
+.brow .opt{min-height:48px;font-size:24px;border-radius:14px}
+.brow .fbx{grid-column:1/-1}
+.brow .fbx:empty{display:none}
+.fb.sm{font-size:14px;padding:4px 10px}
+.gfb:empty{display:none}
+@media (max-width:560px){.brow{grid-template-columns:1fr}.brow .qw{justify-content:center}}
+.rounds{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:8px 0}
+.rd{position:relative;overflow:hidden;display:grid;gap:2px;justify-items:center;text-align:center;padding:12px 8px 14px;border-radius:18px;border:1.5px solid var(--edge);background:var(--card);box-shadow:var(--soft)}
+.rd b{font-size:19px}.rd span{font-size:13px;color:var(--ink2)}
+.rd .stars.sm{font-size:22px;letter-spacing:2px;font-style:normal}
+.rd u{position:absolute;left:0;bottom:0;height:5px;background:var(--mint);border-radius:0 4px 4px 0}
+.rd.done{background:var(--mint-soft)}
 /* 步驟 */
 .steps{display:grid;gap:10px;margin-bottom:14px}
 .stp{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;text-align:left;background:var(--card);border:1.5px solid var(--edge);border-radius:20px;padding:12px 16px;box-shadow:var(--soft);width:100%}
@@ -210,6 +229,7 @@ const LS = 'gw:' + location.pathname.replace(/index\.html$/, '');
 const ST_NAMES = {1: '第1站', 2: '第2站', 3: '第3站', 4: '第4站'};
 let S = {ans: {}, wrong: {}, hist: {}, tests: [], snd: 1};
 try { const o = JSON.parse(localStorage.getItem(LS) || 'null'); if (o) S = Object.assign(S, o); } catch (e) {}
+S.rs = S.rs || {};
 const save = () => { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} };
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
@@ -223,28 +243,43 @@ const Q = {};          // id → 題目
 const SETS = {};       // 練習組 key → [id]
 function keyOf(it) { return it.w.substr(it.s, it.l); }
 function addQ(q) { Q[q.id] = q; return q.id; }
+const G = {};          // 整組題 id → {id, st, label, bids, grp}
+const PER = 20;        // 每回題數
 function buildUnit(U) {
   U.sets = [];
   U.stations.forEach(st => {
-    const ids = [];
+    const bids = [], gids = [];
+    const mk = (id, it, opts, extra) => addQ(Object.assign({id, unit: U.id, st: st.no, kind: 'blank', w: it.w, s: it.s, l: it.l, all: it.all, zy: it.zy, a: keyOf(it), o: opts, star: it.star, note: it.note, set: '字表'}, extra));
     if (st.groups) {
       st.groups.forEach((g, gi) => {
         const keys = [];
         g.items.forEach(it => { const k = keyOf(it); if (!keys.includes(k)) keys.push(k); });
+        const gid = U.id + '-g' + st.no + '-' + gi, my = [];
         g.items.forEach((it, ii) => {
           const id = U.id + '-s' + st.no + '-' + gi + '-' + ii, a = keyOf(it);
           let pool = keys.filter(k => k !== a);
           if (pool.length > 3) pool = shuffle(pool, id + 'p').slice(0, 3);
-          ids.push(addQ({id, unit: U.id, st: st.no, kind: 'blank', w: it.w, s: it.s, l: it.l, all: it.all, zy: it.zy, a, o: shuffle([a].concat(pool), id), star: it.star, note: it.note, gno: g.n, grp: g, set: '字表'}));
+          my.push(mk(id, it, shuffle([a].concat(pool), id), {gid, grp: g, gno: g.n}));
         });
+        G[gid] = {id: gid, st: st.no, label: '講義第 ' + g.n + ' 組', from: g.n, to: g.n, bids: my, grp: g};
+        gids.push(gid); bids.push(...my);
       });
     } else {
-      st.items.forEach((it, ii) => {
-        const id = U.id + '-s' + st.no + '-' + ii, a = keyOf(it);
-        ids.push(addQ({id, unit: U.id, st: st.no, kind: 'blank', w: it.w, s: it.s, l: it.l, zy: it.zy, a, o: shuffle([a].concat(it.bad), id), star: it.star, note: it.note, gno: it.n, set: '字表'}));
-      });
+      for (let c = 0; c < st.items.length; c += 4) {
+        const gid = U.id + '-g' + st.no + '-' + c / 4, my = [], part = st.items.slice(c, c + 4);
+        part.forEach((it, k) => { const id = U.id + '-s' + st.no + '-' + (c + k); my.push(mk(id, it, shuffle([keyOf(it)].concat(it.bad), id), {gid, gno: it.n})); });
+        G[gid] = {id: gid, st: st.no, label: '講義第 ' + part[0].n + '～' + part[part.length - 1].n + ' 個', from: part[0].n, to: part[part.length - 1].n, bids: my};
+        gids.push(gid); bids.push(...my);
+      }
     }
-    U.sets.push({key: U.id + '-s' + st.no, st: st.no, name: st.name + '・字表', ids});
+    const rounds = [];
+    for (let r = 0; r * PER < gids.length; r++) {
+      const rg = gids.slice(r * PER, r * PER + PER);
+      const rk = U.id + '-s' + st.no + '-r' + (r + 1);
+      const rs = {key: rk, st: st.no, no: r + 1, name: '第' + st.no + '站・第 ' + (r + 1) + ' 回', gids: rg, ids: [].concat(...rg.map(x => G[x].bids))};
+      rounds.push(rs); SETS[rk] = rs;
+    }
+    U.sets.push({key: U.id + '-s' + st.no, st: st.no, name: st.name, ids: bids, gids, rounds});
   });
   // 學前檢測
   const pre = [];
@@ -349,10 +384,11 @@ function sparkle(el) {
     document.body.appendChild(s); setTimeout(() => s.remove(), 750);
   }
 }
-function starModal(title, okN, n, extra) {
+function starModal(title, okN, n, extra, unit) {
+  unit = unit || '題';
   const pct = n ? okN / n : 0, stars = okN === n ? 3 : pct >= .8 ? 2 : 1;
   const old = $('#smodal'); if (old) old.remove();
-  document.body.insertAdjacentHTML('beforeend', '<div id="smodal"><div class="sm-in card"><div class="sm-cat">' + cat(stars === 3 ? 'cheer' : 'happy') + '</div><div class="muted">' + esc(title) + '</div><div class="stars">' + [1, 2, 3].map(i => '<s class="' + (i <= stars ? 'on' : '') + '">★</s>').join('') + '</div><div class="big">答對 ' + okN + ' / ' + n + ' 題</div><div>' + (stars === 3 ? '🎉 全部答對！太厲害了！' : stars === 2 ? '👍 很棒！錯的題目去錯題本訂正一下。' : '加油！錯的題目都在錯題本，訂正完會更強！') + '</div>' + (extra || '') + '<button class="btn pri" onclick="this.closest(\'#smodal\').remove()">好！</button></div></div>');
+  document.body.insertAdjacentHTML('beforeend', '<div id="smodal"><div class="sm-in card"><div class="sm-cat">' + cat(stars === 3 ? 'cheer' : 'happy') + '</div><div class="muted">' + esc(title) + '</div><div class="stars">' + [1, 2, 3].map(i => '<s class="' + (i <= stars ? 'on' : '') + '">★</s>').join('') + '</div><div class="big">答對 ' + okN + ' / ' + n + ' ' + unit + '</div><div>' + (stars === 3 ? '🎉 全部答對！太厲害了！' : stars === 2 ? '👍 很棒！錯的題目去錯題本訂正一下。' : '加油！錯的題目都在錯題本，訂正完會更強！') + '</div>' + (extra || '') + '<button class="btn pri" onclick="this.closest(\'#smodal\').remove()">好！</button></div></div>');
   if (stars === 3) { sCheer(); if (window.confetti) { const C = {colors: ['#7fae8f', '#e8d39a', '#d9a58f', '#e0b13d', '#f6c3b8']}; confetti(Object.assign({particleCount: 180, spread: 100, origin: {y: .6}}, C)); setTimeout(() => confetti(Object.assign({particleCount: 120, spread: 140, origin: {y: .35}}, C)), 400); } }
   else sWin();
 }
@@ -370,7 +406,7 @@ function record(id, ok) {
   save(); return fixed;
 }
 function statOf(ids) { let d = 0, c = 0; ids.forEach(i => { if (i in S.ans) { d++; if (S.ans[i]) c++; } }); return {d, c, n: ids.length}; }
-function statText(ids) { const s = statOf(ids); return '已做 ' + s.d + ' / ' + s.n + ' 題・答對 ' + s.c + ' 題（' + (s.d ? Math.round(s.c * 100 / s.d) : 0) + '%）'; }
+function statText(ids) { const s = statOf(ids); return '已練 ' + s.d + ' / ' + s.n + ' 個詞・答對 ' + s.c + ' 個（' + (s.d ? Math.round(s.c * 100 / s.d) : 0) + '%）'; }
 
 /* ---------- 題目畫面 ---------- */
 function wordHTML(q, fill, cls) {
@@ -396,6 +432,7 @@ function fullWord(q) {
 }
 function explain(q, chosen) {
   const ok = chosen === q.a;
+  if (q.gid) return ok ? (q.note ? '<div class="fb sm ok">📘 ' + esc(q.note) + '</div>' : '') : '<div class="fb sm no">' + ('✘ 正確答案：<b>' + esc(q.a) + '</b>　' + fullWord(q)) + (q.note ? '　📘 ' + esc(q.note) : '') + '</div>';
   let h = '<b class="h">' + (ok ? '✔ 答對了！' : '✘ 正確答案：' + esc(q.a)) + '</b>';
   if (q.kind === 'blank' || q.kind === 'drill') h += '　' + fullWord(q) + (q.zy ? '（' + esc(q.zy) + '）' : '');
   if (q.kind === 'syn') h += '　「' + esc(q.w) + '」也可以寫成「' + esc(q.w.slice(0, q.s) + q.a + q.w.slice(q.s + q.l)) + '」，兩種都對。';
@@ -447,7 +484,7 @@ function showResult(q, chosen) {
 /* ---------- 路由 ---------- */
 const START = UNITS.length === 1 ? {v: 'unit', u: UNITS[0].id} : {v: 'home'};
 let V = Object.assign({}, START);
-function plain(v) { const o = {}; ['v', 'u', 'st', 'tab', 'k', 'all'].forEach(k => { if (v[k] !== undefined) o[k] = v[k]; }); return o; }
+function plain(v) { const o = {}; ['v', 'u', 'st', 'tab', 'r', 'k', 'all'].forEach(k => { if (v[k] !== undefined) o[k] = v[k]; }); return o; }
 function go(v) { V = v; try { history.pushState(plain(v), ''); } catch (e) {} render(); scrollTo(0, 0); }
 window.addEventListener('popstate', e => { V = Object.assign({}, e.state || START); render(); scrollTo(0, 0); });
 try { history.replaceState(plain(V), ''); } catch (e) {}
@@ -462,6 +499,7 @@ function unitOf(id) { return UNITS.find(u => u.id === id); }
 function crumb(parts) { return '<div class="crumb">' + parts.map((p, i) => i < parts.length - 1 ? '<a onclick=\'go(' + JSON.stringify(p[1]) + ')\'>' + esc(p[0]) + '</a> ›' : '<span>' + esc(p[0]) + '</span>').join(' ') + '</div>'; }
 
 function render() {
+  ['smodal', 'bigpop'].forEach(x => { const e = document.getElementById(x); if (e) e.remove(); });
   backBtn(); mascotFloat(V.v === 'station' && V.tab === 'quiz' || V.v === 'set');
   const app = $('#app');
   const U = V.u ? unitOf(V.u) : null;
@@ -481,7 +519,7 @@ function render() {
     h += '<div class="card hello"><div class="hc-cat">' + cat(sa.d ? 'happy' : 'normal') + '</div><div><b style="font-size:22px">單元' + U.no + '　' + esc(U.title) + '</b><div class="muted">' + U.pages + '</div><div class="say">' + esc(hello) + '</div></div></div><div class="steps">';
     h += step('1', '學前檢測單', '測驗 ' + U.tests[0].ids.length + ' 題・寫完交卷對答案', tinfo(U.tests[0].key), {v: 'test', u: U.id, k: U.tests[0].key});
     h += step('2', '圖解語文密碼', '學習重點：部首偏旁、從前後文推字義', '', {v: 'concept', u: U.id});
-    U.stations.forEach(st => { const set = SETS[U.id + '-s' + st.no]; h += step('第' + st.no + '站', st.name, '字表＋生難字詞' + (st.syn ? '＋迷思澄清' : '') + '・字表測驗 ' + set.ids.length + ' 題', statText(set.ids), {v: 'station', u: U.id, st: st.no, tab: 'learn'}, true); });
+    U.stations.forEach(st => { const set = SETS[U.id + '-s' + st.no]; h += step('第' + st.no + '站', st.name, '字表＋生難字詞' + (st.syn ? '＋迷思澄清' : '') + '・字表測驗 ' + set.gids.length + ' 題（' + set.rounds.length + ' 回）', statText(set.ids), {v: 'station', u: U.id, st: st.no, tab: 'learn'}, true); });
     h += step('3', U.tests[1].name, '測驗 ' + U.tests[1].ids.length + ' 題・寫完交卷對答案', tinfo(U.tests[1].key), {v: 'test', u: U.id, k: U.tests[1].key});
     h += '</div><div class="menu">' + mi('c5', '❌', '錯題本', wn ? '目前 ' + wn + ' 題待訂正' : '目前沒有錯題 👍', {v: 'wrong', u: U.id}) + mi('c6', '🖨️', '列印卷', 'A4 題目卷＋另一份解析', {v: 'print', u: U.id}) + '</div>';
     app.innerHTML = h;
@@ -503,7 +541,7 @@ function stationHead(U, st) {
   const set = SETS[U.id + '-s' + st.no];
   let h = crumb([['首頁', {v: 'home'}], ['單元' + U.no, {v: 'unit', u: U.id}], ['第' + st.no + '站']]);
   h += '<h2 style="margin-top:4px">第 ' + st.no + ' 站　' + esc(st.name) + '</h2>';
-  h += '<div class="tabs"><button class="' + (V.tab === 'learn' ? 'on' : '') + '" onclick=\'go({v:"station",u:"' + U.id + '",st:' + st.no + ',tab:"learn"})\'>📖 學習字表</button><button class="' + (V.tab === 'quiz' ? 'on' : '') + '" onclick=\'go({v:"station",u:"' + U.id + '",st:' + st.no + ',tab:"quiz"})\'>✏️ 字表測驗（' + set.ids.length + ' 題）</button></div>';
+  h += '<div class="tabs"><button class="' + (V.tab === 'learn' ? 'on' : '') + '" onclick=\'go({v:"station",u:"' + U.id + '",st:' + st.no + ',tab:"learn"})\'>📖 學習字表</button><button class="' + (V.tab === 'quiz' ? 'on' : '') + '" onclick=\'go({v:"station",u:"' + U.id + '",st:' + st.no + ',tab:"quiz"})\'>✏️ 字表測驗（' + set.gids.length + ' 題・' + set.rounds.length + ' 回）</button></div>';
   return h;
 }
 function stationFoot(U, st) {
@@ -512,9 +550,47 @@ function stationFoot(U, st) {
     (prev ? '<button class="btn sm" onclick=\'go({v:"station",u:"' + U.id + '",st:' + prev.no + ',tab:"learn"})\'>‹ 第' + prev.no + '站</button>' : '<button class="btn sm" onclick=\'go({v:"concept",u:"' + U.id + '"})\'>‹ 圖解語文密碼</button>') +
     (next ? '<button class="btn sm pri" onclick=\'go({v:"station",u:"' + U.id + '",st:' + next.no + ',tab:"learn"})\'>第' + next.no + '站 ›</button>' : '<button class="btn sm pri" onclick=\'go({v:"test",u:"' + U.id + '",k:"' + U.tests[1].key + '"})\'>會考題 ›</button>') + '</div>';
 }
+function starsOf(k) { const n = S.rs[k] || 0; return [1, 2, 3].map(i => '<s class="' + (i <= n ? 'on' : '') + '">★</s>').join(''); }
+function renderRounds(U, st) {
+  const set = SETS[U.id + '-s' + st.no];
+  let h = stationHead(U, st) + '<p class="muted">每回 ' + PER + ' 題，講義同一組的字放在同一題，每一格分開計分。做完一回就能拿星星！</p><div class="rounds">';
+  set.rounds.forEach(r => {
+    const t = statOf(r.ids), a = G[r.gids[0]].from, b = G[r.gids[r.gids.length - 1]].to;
+    h += '<button class="rd' + (t.d === t.n ? ' done' : '') + '" onclick=\'go({v:"station",u:"' + U.id + '",st:' + st.no + ',tab:"quiz",r:' + r.no + '})\'><b>第 ' + r.no + ' 回</b><span>講義 ' + a + '～' + b + (st.items ? ' 個詞' : ' 組') + '・' + r.ids.length + ' 格</span><i class="stars sm">' + starsOf(r.key) + '</i><u style="width:' + (t.d * 100 / t.n) + '%"></u></button>';
+  });
+  $('#app').innerHTML = h + '</div>' + stationFoot(U, st);
+}
+function roundNav(U, st) {
+  const set = SETS[U.id + '-s' + st.no];
+  return '<div class="row" style="margin:8px 0"><button class="chip" onclick=\'go({v:"station",u:"' + U.id + '",st:' + st.no + ',tab:"quiz"})\'>‹ 回合列表</button><b style="font-size:19px">第 ' + V.r + ' 回</b><span class="muted">（共 ' + set.rounds.length + ' 回）</span></div>';
+}
+function roundFoot(U, st) {
+  const set = SETS[U.id + '-s' + st.no], nx = set.rounds.find(r => r.no === V.r + 1);
+  return '<div class="row" style="justify-content:space-between;margin-top:18px"><button class="btn sm" onclick=\'go({v:"station",u:"' + U.id + '",st:' + st.no + ',tab:"quiz"})\'>‹ 回合列表</button>' + (nx ? '<button class="btn sm pri" onclick=\'go({v:"station",u:"' + U.id + '",st:' + st.no + ',tab:"quiz",r:' + nx.no + '})\'>第 ' + nx.no + ' 回 ›</button>' : '') + '</div>';
+}
+function groupCard(gid, bids, n) {
+  const g = G[gid];
+  let h = '<div class="q gq" id="g-' + gid + '"><div class="qh"><span class="n">' + n + '</span><span>' + esc(g.label) + '</span>' + (bids.some(b => Q[b].star) ? '<span class="st">✦ 會考重點</span>' : '') + '<span class="src">' + bids.length + ' 格</span></div>';
+  bids.forEach(b => {
+    const q = Q[b];
+    h += '<div class="brow" id="q-' + b + '"><div class="qw">' + wordHTML(q) + (q.star ? '<span class="st">✦</span>' : '') + '</div>' + optsHTML(q, 'p') + '<div class="fbx"></div></div>';
+  });
+  return h + '<div class="gfb"></div></div>';
+}
+function groupDone(gid) {
+  const g = G[gid], el = document.getElementById('g-' + gid); if (!g || !el || !g.grp) return;
+  const shown = [...el.querySelectorAll('.brow')].map(x => x.id.slice(2));
+  if (!shown.every(b => V.done[b] !== undefined) || shown.every(b => V.done[b] === Q[b].a)) return;
+  const lines = {};
+  g.grp.items.forEach(it => { const k = keyOf(it); (lines[k] = lines[k] || []).push(hiWord(it.w, it.s, it.l)); });
+  el.querySelector('.gfb').innerHTML = '<div class="fb no">🔍 同組比較：' + Object.keys(lines).map(k => '<b>' + esc(k) + '</b>－' + lines[k].join('、')).join('；') + '</div>';
+}
 function renderStation(U) {
   const st = U.stations.find(s => s.no === V.st);
-  if (V.tab === 'quiz') { V.k = U.id + '-s' + st.no; return renderSet(U, stationHead(U, st), stationFoot(U, st)); }
+  if (V.tab === 'quiz') {
+    if (V.r) { V.k = U.id + '-s' + st.no + '-r' + V.r; return renderSet(U, stationHead(U, st) + roundNav(U, st), roundFoot(U, st)); }
+    return renderRounds(U, st);
+  }
   let h = stationHead(U, st);
   h += '<div class="stickybar"><div class="row"><button class="chip' + (V.star ? ' on' : '') + '" onclick=\'V.star=' + (!V.star) + ';render()\'>✦ 只看會考重點</button><input class="search" style="flex:1;min-width:180px" placeholder="🔍 找一個字或詞" value="' + esc(V.kw || '') + '" oninput="V.kw=this.value;learnList()"></div></div>';
   h += '<div id="ll"></div>' + stationFoot(U, st);
@@ -561,15 +637,18 @@ function renderSet(U, head, foot) {
   if (f === 'bad') ids = ids.filter(i => S.hist[i]);
   let h = head || crumb([['首頁', {v: 'home'}], ['單元' + U.no, {v: 'unit', u: U.id}], ['錯題本', V.back || {v: 'wrong', u: U.id}], [set.name]]);
   h += '<div class="stickybar"><div class="qtop"><div class="qbar"><u id="pbar"></u></div><span class="qcount" id="pcount"></span><span class="streak" id="streak">🔥 連對 0</span></div>';
-  if (!V.custom) h += '<div class="row">' + [['all', '全部'], ['star', '✦ 會考重點'], ['todo', '還沒做的'], ['bad', '曾經做錯的']].map(([k, t]) => '<button class="chip' + (f === k ? ' on' : '') + '" onclick=\'V.f="' + k + '";render()\'>' + t + '</button>').join('') + '<button class="chip" onclick="resetSet()">↺ 清除紀錄重做</button></div>';
+  if (!V.custom) h += '<div class="row"><button class="chip" onclick="resetSet()">↺ 清除這回紀錄重做</button></div>';
   h += '</div>';
   if (!ids.length) h += '<div class="card" style="text-align:center">這裡沒有題目 🎉</div>';
-  h += '<div class="ql">' + ids.map((id, i) => qCard(Q[id], i + 1, 'p')).join('') + '</div>' + (foot || '');
+  const order = [], byG = {};
+  ids.forEach(b => { const gid = Q[b].gid || b; if (!byG[gid]) { byG[gid] = []; order.push(gid); } byG[gid].push(b); });
+  h += '<div class="ql">' + order.map((gid, i) => G[gid] ? groupCard(gid, byG[gid], i + 1) : qCard(Q[gid], i + 1, 'p')).join('') + '</div>' + (foot || '');
   $('#app').innerHTML = h;
   V.ids = ids; streak = 0;
   // 已做過的題目直接顯示結果？只在「全部」時保留答過的狀態：顯示上次答案
-  ids.forEach(id => { if (V.done && V.done[id] !== undefined) showResult(Q[id], V.done[id]); });
   V.done = V.done || {};
+  ids.forEach(id => { if (V.done[id] !== undefined) showResult(Q[id], V.done[id]); });
+  Object.keys(byG).forEach(g => G[g] && groupDone(g));
   progress();
 }
 function streakBar() { const el = $('#streak'); if (!el) return; el.className = 'streak' + (streak >= 20 ? ' s4' : streak >= 10 ? ' s3' : streak >= 5 ? ' s2' : streak >= 3 ? ' s1' : ''); el.innerHTML = streak ? '🔥 連對 <b>' + streak + '</b>' : '🔥 連對 0'; }
@@ -578,7 +657,7 @@ function progress() {
   const okN = ids.filter(i => V.done[i] === Q[i].a).length;
   const pb = $('#pbar'), pc = $('#pcount');
   if (pb) pb.style.width = (ids.length ? done * 100 / ids.length : 0) + '%';
-  if (pc) pc.textContent = '這次 ' + done + ' / ' + ids.length + '・對 ' + okN;
+  if (pc) pc.textContent = '這回 ' + done + ' / ' + ids.length + ' 格・對 ' + okN;
 }
 function resetSet() {
   const set = SETS[V.k]; if (!set || !confirm('清除「' + set.name + '」的作答紀錄，重新開始？（錯題本不會刪除）')) return;
@@ -594,6 +673,7 @@ document.addEventListener('click', e => {
   V.done = V.done || {}; V.done[q.id] = v;
   const ok = v === q.a, fixed = record(q.id, ok); showResult(q, v); progress();
   const card = document.getElementById('q-' + q.id);
+  if (q.gid) groupDone(q.gid);
   if (ok) {
     sOk(); streak++; streakBar();
     const bk = card && card.querySelector('.bk'); if (bk) { bk.classList.add('flash'); sparkle(bk); }
@@ -611,7 +691,8 @@ document.addEventListener('click', e => {
     const okN = ids.filter(i => V.done[i] === Q[i].a).length;
     const set = SETS[V.k] && !V.custom ? SETS[V.k] : V.custom;
     const whenClear = fn => $('#bigpop') ? setTimeout(() => whenClear(fn), 300) : fn();
-    setTimeout(() => whenClear(() => starModal((set ? set.name : '') + '・完成', okN, ids.length)), 900);
+    if (!V.custom && V.k) { const sn = okN === ids.length ? 3 : okN / ids.length >= .8 ? 2 : 1; S.rs[V.k] = Math.max(S.rs[V.k] || 0, sn); save(); }
+    setTimeout(() => whenClear(() => starModal((set ? set.name : '') + '・完成', okN, ids.length, '', '格')), 900);
   }
 });
 
@@ -655,7 +736,7 @@ function renderWrong(U) {
   h += '<div class="row"><button class="chip' + (!all ? ' on' : '') + '" onclick=\'go({v:"wrong",u:"' + U.id + '"})\'>待訂正（' + Object.keys(S.wrong).filter(k => Q[k] && Q[k].unit === U.id).length + '）</button><button class="chip' + (all ? ' on' : '') + '" onclick=\'go({v:"wrong",u:"' + U.id + '",all:true})\'>曾經錯過（' + Object.keys(S.hist).filter(k => Q[k] && Q[k].unit === U.id).length + '）</button></div>';
   if (!ids.length) { $('#app').innerHTML = h + '<div class="card" style="text-align:center;margin-top:12px">🎉 沒有錯題！</div>'; return; }
   const groups = {};
-  ids.forEach(id => { const q = Q[id]; const g = typeof q.st === 'number' ? ST_NAMES[q.st] + '・字表' : q.st === 'pre' ? '學前檢測單' : '會考題'; (groups[g] = groups[g] || []).push(id); });
+  ids.forEach(id => { const q = Q[id]; const g = typeof q.st === 'number' ? ST_NAMES[q.st] + '・字表測驗' : q.st === 'pre' ? '學前檢測單' : '會考題'; (groups[g] = groups[g] || []).push(id); });
   h += '<div class="bar2"><button class="btn pri" onclick=\'redo(' + JSON.stringify(ids) + ',"全部錯題")\'>✏️ 重做全部 ' + ids.length + ' 題</button></div>';
   Object.keys(groups).forEach(g => {
     h += '<h3>' + esc(g) + '（' + groups[g].length + '）<button class="btn sm" style="margin-left:8px" onclick=\'redo(' + JSON.stringify(groups[g]) + ',' + JSON.stringify(g) + ')\'>重做這組</button></h3><div class="card" style="padding:10px 14px">' +
