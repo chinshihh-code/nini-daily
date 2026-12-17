@@ -535,6 +535,7 @@ try { history.replaceState(plain(V), ''); } catch (e) {}
 function parentOf(v) {   // 每一頁的「上一層」
   const U = v.u ? unitOf(v.u) : UNITS[0];
   if (v.v === 'unit' || v.v === 'home') return null;
+  if (v.v === 'xprint') return [{v: 'home'}, '回首頁'];
   if (v.v === 'station' && v.tab === 'quiz' && v.r) return [{v: 'station', u: U.id, st: v.st, tab: 'quiz'}, '回第' + v.st + '站'];
   if (v.v === 'set' && v.back) return [v.back, '回錯題本'];
   return [{v: 'unit', u: U.id}, '回單元' + U.no];
@@ -553,10 +554,12 @@ function render() {
   backBtn(); mascotFloat(V.v === 'station' && V.tab === 'quiz' || V.v === 'set');
   const app = $('#app');
   const U = V.u ? unitOf(V.u) : null;
+  if (V.v === 'xprint') return renderXPrint();
   if (V.v === 'home') {
     app.innerHTML = '<h2>📚 國中國文大滿貫主題探索</h2><p class="muted">講義每個單元都有：學習字表、依站練習、單元測驗、錯題本和列印卷。</p>' +
       UNITS.map(u => { const all = [].concat(...u.sets.map(s => s.ids)); const s = statOf(all); const w = Object.keys(S.wrong).filter(k => Q[k] && Q[k].unit === u.id).length;
         return '<button class="card unit" style="margin-top:12px" onclick=\'go({v:"unit",u:"' + u.id + '"})\'><span class="muted">單元' + u.no + '・' + u.pages + '</span><b>' + esc(u.title) + '</b><span class="muted stat">' + statText(all) + (w ? '・錯題本 ' + w + ' 題' : '') + '</span><div class="meter"><u style="width:' + (s.d * 100 / s.n) + '%"></u></div></button>'; }).join('') +
+      (UNITS.length > 1 ? '<div class="menu" style="margin-top:12px">' + mi('c6', '🖨️', '跨單元列印錯題', '把幾個單元的錯題合成一份印', {v: 'xprint'}) + '</div>' : '') +
       '<p class="muted" style="margin-top:16px">其他單元陸續加入中。</p>';
     return;
   }
@@ -825,28 +828,41 @@ function pWord(q) {
   return out;
 }
 function pAns(t, show) { return '（<span class="pa">' + (show ? '<b>' + t + '</b>' : '　　') + '</span>）'; }
-function doPrint(show) {
-  const U = unitOf(V.u), pp = V.pp, d = new Date();
-  let h = '<h1>單元' + U.no + '　' + esc(U.title) + '・錯題' + (show ? '解析' : '卷') + '</h1><div class="psub">' + (pp.scope === 'all' ? '曾經錯過的全部題目' : '待訂正的錯題') + '・' + (d.getMonth() + 1) + '/' + d.getDate() + (show ? '' : '　　姓名：＿＿＿＿＿＿　錯 ＿＿ 題') + '</div>';
-  topicsOf(U).forEach(t => {
-    if (pp.sel[t.k] === false) return;
+function doPrint(show, multi) {
+  const pp = multi ? V.xp : V.pp, d = new Date(), us = multi ? UNITS.filter(u => pp.units[u.id] !== false && unitWrongN(u, pp.scope)) : [unitOf(V.u)];
+  let h = '<h1>' + (multi ? '國文講義・' + us.map(u => '單元' + u.no).join('、') : '單元' + us[0].no + '　' + esc(us[0].title) + '・') + '錯題' + (show ? '解析' : '卷') + '</h1><div class="psub">' + (pp.scope === 'all' ? '曾經錯過的全部題目' : '待訂正的錯題') + '・' + (d.getMonth() + 1) + '/' + d.getDate() + (show ? '' : '　　姓名：＿＿＿＿＿＿　錯 ＿＿ 題') + '</div>';
+  us.forEach(U => topicsOf(U).forEach(t => {
+    if (!multi && pp.sel[t.k] === false) return;
     const ids = wrongIds(U, pp.scope, t); if (!ids.length) return;
-    h += '<h2>' + esc(t.name) + '（' + ids.length + ' 題）</h2>';
+    h += '<h2>' + (multi ? '單元' + U.no + ' ' + esc(U.title) + '・' : '') + esc(t.name) + '（' + ids.length + ' 題）</h2>';
     const blanks = ids.filter(i => Q[i].kind === 'blank' || (Q[i].kind === 'drill' && !Q[i].abc));
     const others = ids.filter(i => !blanks.includes(i));
     if (blanks.length) h += '<div class="pgrid">' + blanks.map((i, n) => { const q = Q[i]; return '<div><i>' + (n + 1) + '.</i> ' + pWord(q) + pAns(esc(q.a), show) + (q.star ? '✦' : '') + (show && q.note ? '<div class="pn">' + esc(q.note) + '</div>' : '') + '</div>'; }).join('') + '</div>';
     others.forEach((i, n) => {
       const q = Q[i], no = blanks.length + n + 1;
-      if (q.kind === 'tf') h += '<div class="pq">' + pAns(q.a, show) + ' ' + no + '. ' + esc(q.t) + (show && q.fix ? '<div class="pn">正確寫法：' + esc(q.fix) + '</div>' : '') + '</div>';
+      if (q.kind === 'tf') h += '<div class="pq">' + pAns(q.a, show) + ' ' + no + '. ' + esc(q.t) + (show && q.fix ? '<div class="pn">' + (q.why ? '讀音：' : '正確寫法：') + esc(q.fix) + '</div>' : '') + '</div>';
       else if (q.kind === 'drill') h += '<div class="pq">' + no + '. ' + pWord(q) + pAns(show ? '(' + 'ABC'[q.o.indexOf(q.a)] + ')' + esc(q.a) : '', show) + '　<span class="po">' + q.o.map((o, j) => '(' + 'ABC'[j] + ')' + esc(o)).join('　') + '</span></div>';
       else if (q.kind === 'mcq') h += '<div class="pq">' + pAns(show ? '(' + 'ABCD'[q.ai] + ')' : '', show) + ' ' + no + '. ' + esc(q.t).replace(/\n/g, '<br>') + '<div class="pops">' + q.o.map((o, j) => '<div>(' + 'ABCD'[j] + ')' + esc(o) + '</div>').join('') + '</div>' + (show ? '<div class="pn">解析：' + esc(q.e).replace(/\n/g, '<br>') + '</div>' : '') + '</div>';
     });
-  });
+  }));
   let pa = $('#printArea'); if (!pa) { document.body.insertAdjacentHTML('beforeend', '<div id="printArea"></div>'); pa = $('#printArea'); }
-  pa.innerHTML = h; document.title = '單元' + U.no + '錯題' + (show ? '解析' : '卷');
+  pa.innerHTML = h; document.title = (multi ? '國文講義' : '單元' + us[0].no) + '錯題' + (show ? '解析' : '卷');
   setTimeout(() => { window.print(); }, 300);
 }
 window.addEventListener('afterprint', () => { document.title = '國文講義練習・大滿貫主題探索'; });
+function unitWrongN(U, scope) { return Object.keys(scope === 'all' ? S.hist : S.wrong).filter(k => Q[k] && Q[k].unit === U.id).length; }
+function renderXPrint() {
+  const xp = V.xp || (V.xp = {scope: 'now', units: {}});
+  let h = crumb([['首頁', {v: 'home'}], ['跨單元列印錯題']]);
+  h += '<div class="card pp"><b style="font-size:19px">🖨️ 跨單元列印錯題</b><div class="muted" style="margin:2px 0 8px">勾選要一起印的單元，各單元的錯題會合成一份；題目卷可以直接印出來寫，解析可以存成 PDF 對答案。</div>';
+  h += '<div class="row" style="margin-bottom:8px">' + [['now', '待訂正的錯題'], ['all', '曾經錯過的全部題目']].map(([k, t]) => '<button class="chip' + (xp.scope === k ? ' on' : '') + '" onclick="V.xp.scope=\'' + k + '\';render()">' + t + '</button>').join('') + '</div>';
+  h += '<div class="pplist">' + UNITS.map(u => { const n = unitWrongN(u, xp.scope), on = n && xp.units[u.id] !== false;
+    return '<label class="ppi' + (n ? '' : ' dis') + '"><input type="checkbox" ' + (on ? 'checked ' : '') + (n ? '' : 'disabled ') + 'onchange="V.xp.units[\'' + u.id + '\']=this.checked;render()"><span>單元' + u.no + '　' + esc(u.title) + '</span><b>' + n + ' 題</b></label>'; }).join('') + '</div>';
+  const total = UNITS.reduce((a, u) => a + (xp.units[u.id] !== false ? unitWrongN(u, xp.scope) : 0), 0);
+  h += '<div class="row" style="margin-top:10px"><button class="btn pri" ' + (total ? '' : 'disabled ') + 'onclick="doPrint(false,true)">🖨️ 列印題目卷（' + total + ' 題）</button><button class="btn sun" ' + (total ? '' : 'disabled ') + 'onclick="doPrint(true,true)">📄 解析（存成 PDF）</button></div>';
+  h += '<div class="muted" style="font-size:13px;margin-top:6px">按下後會跳出列印畫面；要存成 PDF，請在列印畫面點「分享」或「儲存到檔案」。</div></div>';
+  $('#app').innerHTML = h;
+}
 function redo(ids, name) { go({v: 'set', u: V.u, custom: {name: '錯題重做：' + name, ids}, back: {v: 'wrong', u: V.u}}); }
 
 /* ---------- 列印 ---------- */
