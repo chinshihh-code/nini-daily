@@ -444,6 +444,7 @@
   function vocabMark(html) {
     var list = day().words.map(function (w) { return { e: w, c: 'vw' }; })
       .concat((day().gloss || []).map(function (g) { return { e: g, c: 'vw gw' }; }));
+    list.sort(function (x, y) { return y.e.m.length - x.e.m.length; });   // 長的片語先比對（例如 profit margin 先於 profit）
     if (!list.length) return html;
     var re = new RegExp('\\b(?:' + list.map(function (x) { return '(' + x.e.m.replace(/\((?!\?)/g, '(?:') + ')'; }).join('|') + ')\\b', 'gi');
     return html.replace(re, function (m) {
