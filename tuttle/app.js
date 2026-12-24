@@ -348,7 +348,10 @@
         '<div class="ex">' + esc(w.ex) + ' <button class="say sm" data-say="' + esc(w.ex) + '" aria-label="唸例句">🔊</button></div><div class="exzh">' + esc(w.exzh) + '</div>' +
         (hit ? '<div class="inbook">📖 ' + (isArt() ? '文章第 ' + hit.n + ' 段：' : '書中第 ' + hit.n + ' 頁：') + markWord(esc(hit.en), w) + '<br><button class="mini" data-hear="' + hit.n + ':' + hit.i + '">▶ 聽原版朗讀</button></div>' : '') + '</div>';
     });
-    h += '</div>' + nextBtn('下一步：讀＋聽 →', 1);
+    h += '</div>';
+    if ((d.gloss || []).length) h += '<div class="card glos"><h3>📖 小字典 <small class="muted" style="font-size:15px">今天故事裡的其他難字，不用背，讀的時候點灰色虛線的字也看得到</small></h3><div class="chips">' +
+      d.gloss.map(function (g) { return '<button class="chip" data-say="' + esc(g.w) + '">🔊 <b>' + esc(g.w) + '</b> ' + esc(g.zh) + '</button>'; }).join('') + '</div></div>';
+    h += nextBtn('下一步：讀＋聽 →', 1);
     $('#body').innerHTML = h;
     s.words = true; persist();
     $('#body').querySelectorAll('[data-say]').forEach(function (b) { b.addEventListener('click', function () { say(b.getAttribute('data-say'), b.classList.contains('sm') ? 0.85 : 0.75); }); });
@@ -364,8 +367,29 @@
   function spreads() {
     var d = day(), out = [];
     if (isArt()) { for (var k = d.from; k <= d.to; k++) out.push([k]); return out; }
-    for (var n = d.from; n <= d.to; n += 2) out.push(n + 1 <= d.to ? [n, n + 1] : [n]);
+    var even = BOOK.pair === 'even';   // 跨頁從偶數頁開始（例如第 2 冊）
+    for (var n = d.from; n <= d.to;) {
+      var alone = even ? (n % 2 === 1) : (n % 2 === 0);
+      if (alone || n + 1 > d.to) { out.push([n]); n += 1; } else { out.push([n, n + 1]); n += 2; }
+    }
     return out;
+  }
+  /* ⭐ 建議跟讀：挑 5 句短一點、含當天生字的句子（任選 5 句一樣算） */
+  var PICKS = {};
+  function picks() {
+    var key = BID + DAY; if (PICKS[key]) return PICKS[key];
+    var words = day().words, ss = daySents();
+    var sc = ss.map(function (x, k) {
+      var n = (x.en.match(/[A-Za-z']+/g) || []).length, v = 0;
+      words.forEach(function (w) { if (wordRe(w).test(x.en)) v += 1; });
+      var score = v * 4 + (n >= 5 && n <= 13 ? 3 : n <= 4 ? 0.5 : n <= 18 ? 1 : -3) - Math.abs(n - 9) * 0.1;
+      return { k: k, s: score, n: x.n };
+    }).sort(function (a, b) { return b.s - a.s || a.k - b.k; });
+    var out = [], usedPg = {};
+    sc.forEach(function (c) { if (out.length < NEED_REC && !usedPg[c.n]) { out.push(c.k); usedPg[c.n] = 1; } });
+    sc.forEach(function (c) { if (out.length < NEED_REC && out.indexOf(c.k) < 0) out.push(c.k); });
+    var set = {}; out.forEach(function (k) { set[ss[k].n + ':' + ss[k].i] = 1; });
+    return (PICKS[key] = set);
   }
   function renderRead() {
     var s = DS(BID, DAY), sp = spreads();
@@ -385,7 +409,8 @@
       p.s.forEach(function (st, i) {
         if (st.pi !== lastPi) { if (open) h += '</p>'; h += '<p>'; open = true; lastPi = st.pi; }
         var gi = SENTS.findIndex(function (x) { return x.n === n && x.i === i; });
-        h += '<span class="sent' + (hasRec(n, i) ? ' rec' : '') + (gi === SEL ? ' sel' : '') + '" data-g="' + gi + '">' + vocabMark(esc(st.en)) + '</span> ';
+        var pk = picks()[n + ':' + i];
+        h += '<span class="sent' + (hasRec(n, i) ? ' rec' : '') + (pk ? ' pick' : '') + (gi === SEL ? ' sel' : '') + '" data-g="' + gi + '">' + (pk ? '<i class="pk">⭐</i>' : '') + vocabMark(esc(st.en)) + '</span> ';
       });
       if (open) h += '</p>';
     });
@@ -415,9 +440,18 @@
     renderNav();
     if (mode === 'cont' && audio && !audio.paused) markSent(curSent, false);
   }
+  /* 生字（橘色）＋小字典（灰色虛線）一次標好，點了看中文、聽發音 */
   function vocabMark(html) {
-    day().words.forEach(function (w) { html = html.replace(new RegExp('\\b(' + w.m + ')\\b', 'gi'), '<b class="vw" data-w="' + esc(w.w) + '">$1</b>'); });
-    return html;
+    var list = day().words.map(function (w) { return { e: w, c: 'vw' }; })
+      .concat((day().gloss || []).map(function (g) { return { e: g, c: 'vw gw' }; }));
+    if (!list.length) return html;
+    var re = new RegExp('\\b(?:' + list.map(function (x) { return '(' + x.e.m.replace(/\((?!\?)/g, '(?:') + ')'; }).join('|') + ')\\b', 'gi');
+    return html.replace(re, function (m) {
+      for (var k = 1; k < arguments.length - 2; k++) if (arguments[k] !== undefined) {
+        var x = list[k - 1]; return '<b class="' + x.c + '" data-w="' + esc(x.e.w) + '">' + m + '</b>';
+      }
+      return m;
+    });
   }
   function renderNav() {
     var s = DS(BID, DAY), n = spreads().length;
@@ -546,7 +580,13 @@
   }
   function recHint() {
     var n = recN();
-    return n >= NEED_REC ? '🎙️ 今天跟讀 ' + n + ' 句 ✅ 已達成！想多練幾句也可以' : '🎙️ 點一句聽原聲，再按「錄音」跟著念。今天跟讀 <b>' + n + ' / ' + NEED_REC + '</b> 句';
+    return n >= NEED_REC ? '🎙️ 今天跟讀 ' + n + ' 句 ✅ 已達成！想多練幾句也可以' : '🎙️ 任選 ' + NEED_REC + ' 句跟讀（⭐ 是建議的句子）：點一句聽原聲，再按「錄音」。今天 <b>' + n + ' / ' + NEED_REC + '</b> 句' + pickWhere();
+  }
+  function pickWhere() {   // 告訴孩子 ⭐ 在哪幾頁
+    var pg = {}; Object.keys(picks()).forEach(function (k) { if (!recMap()[k]) pg[k.split(':')[0]] = 1; });
+    var ns = Object.keys(pg).map(Number).sort(function (a, b) { return a - b; });
+    if (!ns.length) return '';
+    return '<br><span style="font-weight:700;font-size:14px">⭐ 在' + (isArt() ? '第 ' + ns.join('、') + ' 段' : '第 ' + ns.join('、') + ' 頁') + '</span>';
   }
   function recRowHTML() {
     if (SEL < 0 || !SENTS[SEL]) return '';
@@ -632,9 +672,11 @@
   var popEl = null;
   function showPop(v) {
     closePop();
-    var w = day().words.filter(function (x) { return x.w === v.getAttribute('data-w'); })[0]; if (!w) return;
-    popEl = document.createElement('div'); popEl.className = 'pop';
-    popEl.innerHTML = '<div class="pw">' + esc(w.w) + ' <button class="say sm" aria-label="唸">🔊</button></div><div class="pz">' + esc(w.pos) + ' ' + esc(w.zh) + '</div>';
+    var key = v.getAttribute('data-w'), gl = v.classList.contains('gw');
+    var w = (gl ? (day().gloss || []) : day().words).filter(function (x) { return x.w === key; })[0]; if (!w) return;
+    popEl = document.createElement('div'); popEl.className = 'pop' + (gl ? ' gpop' : '');
+    popEl.innerHTML = '<div class="pw">' + esc(w.w) + ' <button class="say sm" aria-label="唸">🔊</button></div><div class="pz">' + (w.pos ? esc(w.pos) + ' ' : '') + esc(w.zh) + '</div>' +
+      (gl ? '<div class="gtag">📖 小字典（不用背）</div>' : '<div class="gtag">⭐ 今天的生字</div>');
     document.body.appendChild(popEl);
     var r = v.getBoundingClientRect(), pw = popEl.offsetWidth, ph = popEl.offsetHeight;
     var left = Math.min(innerWidth - pw - 10, Math.max(10, r.left + r.width / 2 - pw / 2));

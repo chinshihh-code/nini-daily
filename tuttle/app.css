@@ -209,3 +209,12 @@ textarea:focus{outline:none;border-color:var(--mist)}
 .ph4 small{font-size:15px;color:var(--sub);font-weight:800}
 @media(min-width:1000px) and (orientation:landscape){.rd .spread.photo img,.rd .spread.photo .ph{width:100%;max-height:calc(100vh - 330px)}}
 .zoom.one img{max-width:96vw;max-height:92vh}
+
+/* ⭐ 建議跟讀 */
+.sent .pk{font-style:normal;font-size:.7em;margin-right:3px;vertical-align:2px}
+.sent.pick{background:rgba(240,222,190,.45);box-shadow:0 0 0 1px rgba(240,222,190,.8)}
+
+/* 小字典：不用背的難字 */
+.vw.gw{color:inherit;font-weight:inherit;border-bottom:2px dashed #b9a99c}
+.pop.gpop{border-color:#b9a99c}
+.pop .gtag{font-size:13px;color:var(--sub);font-weight:800;margin-top:4px}
