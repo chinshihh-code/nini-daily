@@ -146,7 +146,8 @@ main{width:100%;max-width:860px;margin:0 auto;padding:4px 16px calc(48px + env(s
 .tzg canvas{display:block;width:84px;height:84px;border:2px solid var(--coral);border-radius:3px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg stroke='%23d9a58f' stroke-width='1.6' stroke-dasharray='5 4'%3E%3Cpath d='M50 0V100M0 50H100'/%3E%3C/g%3E%3C/svg%3E") center/100% 100%;touch-action:none;cursor:crosshair}
 .tzc{margin-top:3px;font:inherit;font-size:12px;padding:1px 10px;border:1px solid var(--edge);border-radius:10px;background:var(--card);color:var(--ink2)}
 @media print{.tzc{display:none}}
-.tzon .tbl em,.tzon .tbl .hd{cursor:pointer}
+.tzon .tbl em,.tzon .tbl .hd,.tzon td > b:first-child{cursor:pointer}
+#tzm .box.sm{max-width:min(700px,100%)}#tzm .box.sm .tzg canvas{width:140px;height:140px}
 #tzm{position:fixed;inset:0;z-index:200;background:rgba(40,32,24,.45);display:grid;place-items:center;padding:16px}
 #tzm .box{background:var(--card);border-radius:20px;padding:16px 18px 14px;max-width:min(560px,100%);box-shadow:0 10px 40px rgba(0,0,0,.25)}
 #tzm .hd2{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:18px}
@@ -315,11 +316,12 @@ function tzInit(root) {
     cv.onpointerup = cv.onpointercancel = () => { on = false; };
   });
 }
-const TZ_UNITS = ['u1'];
+const TZ_UNITS = ['u1', 'u2', 'u6'];
 function tzPop(word, chars) {
   tzClose();
   const m = document.createElement('div'); m.id = 'tzm';
-  m.innerHTML = '<div class="box" role="dialog" aria-label="四宮格練寫"><div class="hd2">✍️ 練寫 <b>' + esc(chars) + '</b><span class="muted" style="font-size:15px">' + esc(word) + '</span><button type="button" class="x" onclick="tzClose()">關閉</button></div><div class="gs">' +
+  const show = chars; chars = [...new Set([...chars].filter(c => /[㐀-鿿]/.test(c)))].join('');
+  m.innerHTML = '<div class="box' + (chars.length > 2 ? ' sm' : '') + '" role="dialog" aria-label="四宮格練寫"><div class="hd2">✍️ 練寫 <b>' + esc(show) + '</b><span class="muted" style="font-size:15px">' + esc(word && word !== show ? word : '') + '</span><button type="button" class="x" onclick="tzClose()">關閉</button></div><div class="gs">' +
     [...chars].map(c => '<span class="tzg"><canvas aria-label="四宮格練寫「' + esc(c) + '」"></canvas><button type="button" class="tzc" onclick="tzClear(this)">清除</button></span>').join('') + '</div></div>';
   m.addEventListener('click', e => { if (e.target === m) tzClose(); });
   document.body.appendChild(m); tzInit(m);
@@ -327,6 +329,7 @@ function tzPop(word, chars) {
 function tzClose() { const m = document.getElementById('tzm'); if (m) m.remove(); }
 document.addEventListener('keydown', e => { if (e.key === 'Escape') tzClose(); });
 document.addEventListener('click', e => {
+  const cb = e.target.closest('.tzon td > b'); if (cb && !cb.previousSibling && /^[㐀-鿿，]{2,12}$/.test(cb.textContent.trim())) return tzPop('', cb.textContent.trim());
   const hd = e.target.closest('.tzon .tbl .hd'); if (hd) return tzPop('', hd.textContent.trim());
   const em = e.target.closest('.tzon .tbl .wd em'); if (!em) return;
   const wd = em.closest('.wd'), w = [...wd.childNodes].filter(n => n.nodeType === 3 || n.tagName === 'EM').map(n => n.textContent).join('');
@@ -725,7 +728,7 @@ function renderStation(U) {
     return renderRounds(U, st);
   }
   let h = stationHead(U, st);
-  if (st.learn) { $('#app').innerHTML = h + '<div class="card cc">' + st.learn + '</div>' + stationFoot(U, st); return; }
+  if (st.learn) { $('#app').innerHTML = h + '<div class="card cc' + (TZ_UNITS.includes(U.id) ? ' tzon' : '') + '">' + (TZ_UNITS.includes(U.id) ? '<p class="muted" style="margin:0 0 6px">點一下表格裡的粗體成語，可以在四宮格裡練寫。</p>' : '') + st.learn + '</div>' + stationFoot(U, st); return; }
   h += '<div class="stickybar"><div class="row"><button class="chip' + (V.star ? ' on' : '') + '" onclick=\'V.star=' + (!V.star) + ';render()\'>✦ 只看會考重點</button><input class="search" style="flex:1;min-width:180px" placeholder="🔍 找一個字或詞" value="' + esc(V.kw || '') + '" oninput="V.kw=this.value;learnList()"></div></div>';
   h += '<div id="ll"></div>' + stationFoot(U, st);
   $('#app').innerHTML = h; learnList();
