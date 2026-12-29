@@ -142,10 +142,18 @@ main{width:100%;max-width:860px;margin:0 auto;padding:4px 16px calc(48px + env(s
 .tg{color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:4px}
 .cc table.tzt{table-layout:fixed}
 .cc table.tzt2 td:first-child{width:11em}
-.cc .tzg{float:right;margin:0 0 4px 8px;text-align:center}
-.cc .tzg canvas{display:block;width:84px;height:84px;border:2px solid var(--coral);border-radius:3px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg stroke='%23d9a58f' stroke-width='1.6' stroke-dasharray='5 4'%3E%3Cpath d='M50 0V100M0 50H100'/%3E%3C/g%3E%3C/svg%3E") center/100% 100%;touch-action:none;cursor:crosshair}
-.cc .tzc{margin-top:3px;font:inherit;font-size:12px;padding:1px 10px;border:1px solid var(--edge);border-radius:10px;background:var(--card);color:var(--ink2)}
-@media print{.cc .tzc{display:none}}
+.tzg{float:right;margin:0 0 4px 8px;text-align:center}
+.tzg canvas{display:block;width:84px;height:84px;border:2px solid var(--coral);border-radius:3px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg stroke='%23d9a58f' stroke-width='1.6' stroke-dasharray='5 4'%3E%3Cpath d='M50 0V100M0 50H100'/%3E%3C/g%3E%3C/svg%3E") center/100% 100%;touch-action:none;cursor:crosshair}
+.tzc{margin-top:3px;font:inherit;font-size:12px;padding:1px 10px;border:1px solid var(--edge);border-radius:10px;background:var(--card);color:var(--ink2)}
+@media print{.tzc{display:none}}
+.tzon .tbl em,.tzon .tbl .hd{cursor:pointer}
+#tzm{position:fixed;inset:0;z-index:200;background:rgba(40,32,24,.45);display:grid;place-items:center;padding:16px}
+#tzm .box{background:var(--card);border-radius:20px;padding:16px 18px 14px;max-width:min(560px,100%);box-shadow:0 10px 40px rgba(0,0,0,.25)}
+#tzm .hd2{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:18px}
+#tzm .hd2 b{font-size:26px;color:var(--bad-ink,#c33)}
+#tzm .x{margin-left:auto;font:inherit;font-size:15px;padding:4px 14px;border-radius:14px;border:1.5px solid var(--edge);background:var(--card);cursor:pointer}
+#tzm .gs{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+#tzm .tzg{float:none;margin:0}#tzm .tzg canvas{width:200px;height:200px;border-width:3px}#tzm .tzc{font-size:15px;padding:4px 18px;margin-top:6px}
 .cc .lx{display:flex;flex-wrap:wrap;gap:4px 18px}
 .cc .lx b{font-size:22px;color:var(--bad-ink,#c33)}
 .cc table.books img{width:110px;border-radius:8px}
@@ -293,8 +301,9 @@ S.rs = S.rs || {};
 const save = () => { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} };
 const $ = s => document.querySelector(s);
 /* 四宮格練寫：手指或筆直接寫在格子裡 */
-function tzInit() {
-  document.querySelectorAll('.tzg canvas').forEach(cv => {
+function tzInit(root) {
+  (root || document).querySelectorAll('.tzg canvas').forEach(cv => {
+    if (cv.dataset.ok) return; cv.dataset.ok = 1;
     const r = window.devicePixelRatio || 1, w = cv.clientWidth;
     cv.width = cv.height = Math.round(w * r);
     const g = cv.getContext('2d');
@@ -306,6 +315,23 @@ function tzInit() {
     cv.onpointerup = cv.onpointercancel = () => { on = false; };
   });
 }
+const TZ_UNITS = ['u1'];
+function tzPop(word, chars) {
+  tzClose();
+  const m = document.createElement('div'); m.id = 'tzm';
+  m.innerHTML = '<div class="box" role="dialog" aria-label="四宮格練寫"><div class="hd2">✍️ 練寫 <b>' + esc(chars) + '</b><span class="muted" style="font-size:15px">' + esc(word) + '</span><button type="button" class="x" onclick="tzClose()">關閉</button></div><div class="gs">' +
+    [...chars].map(c => '<span class="tzg"><canvas aria-label="四宮格練寫「' + esc(c) + '」"></canvas><button type="button" class="tzc" onclick="tzClear(this)">清除</button></span>').join('') + '</div></div>';
+  m.addEventListener('click', e => { if (e.target === m) tzClose(); });
+  document.body.appendChild(m); tzInit(m);
+}
+function tzClose() { const m = document.getElementById('tzm'); if (m) m.remove(); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') tzClose(); });
+document.addEventListener('click', e => {
+  const hd = e.target.closest('.tzon .tbl .hd'); if (hd) return tzPop('', hd.textContent.trim());
+  const em = e.target.closest('.tzon .tbl .wd em'); if (!em) return;
+  const wd = em.closest('.wd'), w = [...wd.childNodes].filter(n => n.nodeType === 3 || n.tagName === 'EM').map(n => n.textContent).join('');
+  tzPop(w, em.textContent);
+});
 function tzClear(b) { const cv = b.parentNode.querySelector('canvas'); cv.getContext('2d').clearRect(0, 0, cv.width, cv.height); }
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 
@@ -732,7 +758,8 @@ function learnList() {
     const syn = st.syn.filter(x => !kw || x.w.includes(kw) || x.alt.includes(kw));
     if (syn.length) h += '<div class="notes myth"><b>💡 迷思澄清：可以相通的字詞</b><div class="muted" style="margin-bottom:6px">下列詞語在教育部國語辭典簡編本及重編國語辭典修訂本中，都可以通用。</div><div class="mgrid">' + syn.map((x, i) => '<span>' + (i + 1) + '. ' + hiWord(x.w, x.s, x.l) + '（' + esc(x.alt) + '）</span>').join('') + '</div></div>';
   }
-  $('#ll').innerHTML = (cnt ? '<p class="muted">共 ' + cnt + ' 個詞語。紅字是要分辨的字，右上小字是注音，✦ 是會考考過的重點。</p>' : '<p class="muted">找不到符合的詞語。</p>') + h;
+  const tzOn = TZ_UNITS.includes(U.id); $('#ll').classList.toggle('tzon', tzOn);
+  $('#ll').innerHTML = (cnt ? '<p class="muted">共 ' + cnt + ' 個詞語。紅字是要分辨的字，右上小字是注音，✦ 是會考考過的重點。' + (tzOn ? '點一下紅字，可以在四宮格裡練寫。' : '') + '</p>' : '<p class="muted">找不到符合的詞語。</p>') + h;
 }
 
 /* ---------- 依站練習 ---------- */
