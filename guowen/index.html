@@ -243,6 +243,14 @@ main{width:100%;max-width:860px;margin:0 auto;padding:4px 16px calc(48px + env(s
 .qt{font-size:19px;line-height:1.75;white-space:pre-wrap}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:8px}
 .opts.long{grid-template-columns:1fr}
+.opts.tapl{display:block}
+.tps{font-size:26px;line-height:2.1;text-align:left;padding:4px 2px}
+.opt.tp{display:inline;min-height:0;font-size:inherit;font-weight:500;padding:3px 5px;margin:0 2px;border-radius:10px;border:2px dashed #b9c6dd;box-shadow:none;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.tpx{margin:0 1px}
+.tpe{margin-top:6px}.tpe .opt.tp{display:inline-block;font-size:20px;border-style:solid;padding:6px 14px}
+.brow:has(.tapl){grid-template-columns:1fr}
+.brow .tps{font-size:24px}
+@media (max-width:560px){.tps{font-size:22px}}
 .opt{min-height:56px;border:1.5px solid var(--edge);border-radius:16px;background:var(--card);font-size:28px;font-weight:700;padding:6px;box-shadow:var(--press);line-height:1.25}
 .opts.long .opt{font-size:18px;text-align:left;padding:10px 14px;font-weight:400}
 .opt .lt{font-family:system-ui,sans-serif;font-weight:700;margin-right:6px;color:var(--blue)}
@@ -291,6 +299,7 @@ main{width:100%;max-width:860px;margin:0 auto;padding:4px 16px calc(48px + env(s
 <script src="data/u4.js"></script>
 <script src="data/u5.js"></script>
 <script src="data/u6.js"></script>
+<script src="data/u7.js"></script>
 <script>
 'use strict';
 const UNITS = window.GW_DATA || [];
@@ -348,7 +357,7 @@ const SETS = {};       // 練習組 key → [id]
 function keyOf(it) { return it.w.substr(it.s, it.l); }
 function ansOf(U, it) { return U && U.ask === 'zy' ? it.zy : keyOf(it); }   // 字音單元（單元貳起）答案是注音
 function addQ(q) { Q[q.id] = q; return q.id; }
-function mkc(U, id, it, st, extra) { return addQ(Object.assign({id, unit: U.id, st, kind: 'cls', t: it.c, sub: it.d, img: it.img, a: it.a, o: it.o, note: it.e, star: it.star}, extra)); }   // 單元參：看字選造字法則／看特色選書體
+function mkc(U, id, it, st, extra) { return addQ(Object.assign({id, unit: U.id, st, kind: 'cls', t: it.c, sub: it.d, img: it.img, tap: it.tap, a: it.a, o: it.o, note: it.e, star: it.star}, extra)); }   // 單元參：看字選造字法則／看特色選書體
 const G = {};          // 整組題 id → {id, st, label, bids, grp}
 const PER = 20;        // 每回題數
 function buildUnit(U) {
@@ -588,7 +597,14 @@ function qBody(q) {
   if (q.kind === 'syn') return '<div class="qw" style="font-size:28px">' + hiWord(q.w, q.s, q.l) + '</div><div class="muted" style="text-align:center">「' + esc(q.w.substr(q.s, q.l)) + '」也可以寫成哪一個？</div>';
   return '<div class="qw">' + wordHTML(q) + '</div>';
 }
+const PUNC = /^[，。、！？；：「」『』（）…—]+$/;
+function tapOK(q, t) { return q.tapP || !PUNC.test(t); }
 function optsHTML(q, mode) {
+  if (q.tap) {   // 點句子裡的字詞：句子攤開，每個詞塊都是按鈕；q.o 另含「沒有錯」之類的額外選項
+    const btn = t => '<button class="opt tp" data-q="' + q.id + '" data-v="' + esc(t) + '" data-m="' + mode + '">' + esc(t) + '</button>';
+    const ex = q.o.filter(o => !q.tap.includes(o));
+    return '<div class="opts tapl"><div class="tps">' + q.tap.map(t => tapOK(q, t) ? btn(t) : '<span class="tpx">' + esc(t) + '</span>').join('') + '</div>' + (ex.length ? '<div class="tpe">' + ex.map(btn).join('') + '</div>' : '') + '</div>';
+  }
   const long = q.kind === 'mcq';
   const letters = 'ABCD';
   return '<div class="opts' + (long ? ' long' : '') + '">' + q.o.map((o, i) => {
@@ -927,6 +943,7 @@ function doPrint(show, multi) {
       const q = Q[i], no = blanks.length + n + 1;
       if (q.kind === 'tf') h += '<div class="pq">' + pAns(q.a, show) + ' ' + no + '. ' + esc(q.t) + (show && q.fix ? '<div class="pn">' + (q.why ? '讀音：' : '正確寫法：') + esc(q.fix) + '</div>' : '') + '</div>';
       else if (q.kind === 'drill') h += '<div class="pq">' + no + '. ' + pWord(q) + pAns(show ? '(' + 'ABC'[q.o.indexOf(q.a)] + ')' + esc(q.a) : '', show) + '　<span class="po">' + q.o.map((o, j) => '(' + 'ABC'[j] + ')' + esc(o)).join('　') + '</span></div>';
+      else if (q.kind === 'cls' && q.tap) h += '<div class="pq">' + pAns(show ? esc(q.a) : '', show) + ' ' + no + '. ' + esc(q.sub || '') + '<div class="pops">' + esc(q.tap.join('')) + (q.o.some(o => !q.tap.includes(o)) ? '　（' + q.o.filter(o => !q.tap.includes(o)).map(esc).join('／') + '）' : '') + '</div>' + (show && q.note ? '<div class="pn">' + esc(q.note) + '</div>' : '') + '</div>';
       else if (q.kind === 'cls') h += '<div class="pq">' + pAns(show ? esc(q.a) : '', show) + ' ' + no + '. ' + (q.t ? hlT(q.t) : '這是哪一種書體？') + (q.sub ? '（' + esc(q.sub) + '）' : '') + (q.img ? '<img class="pimg" src="' + q.img + '">' : '') + '<div class="pops po">' + q.o.map(esc).join('／') + '</div>' + (show && q.note ? '<div class="pn">' + esc(q.note) + '</div>' : '') + '</div>';
       else if (q.kind === 'mcq') h += '<div class="pq">' + pAns(show ? '(' + 'ABCD'[q.ai] + ')' : '', show) + ' ' + no + '. ' + esc(q.t).replace(/\n/g, '<br>') + (q.img ? '<img class="pimg" src="' + q.img + '">' : '') + '<div class="pops">' + q.o.map((o, j) => '<div>(' + 'ABCD'[j] + ')' + esc(o) + '</div>').join('') + '</div>' + (show ? '<div class="pn">解析：' + esc(q.e).replace(/\n/g, '<br>') + '</div>' : '') + '</div>';
     });
@@ -1071,6 +1088,23 @@ u6: `
 <tr><th>義近成語</th><td>意思相近、可以互相替換：奔車朽索＝危如累卵＝千鈞一髮；披星戴月＝櫛風沐雨＝風塵僕僕。命題率 80%</td></tr>
 <tr><th>成語的特殊結構</th><td>前兩字與後兩字的關係：<b>同義</b>（追本溯源）、<b>對比</b>（羊質虎皮）、<b>因果</b>（脣亡齒寒）。「不○不○、無○不○」是<b>雙重否定</b>（＝肯定）；但「無影無蹤、不明不白」第二和第四字同義，是並列，不是雙重否定。命題率 70%</td></tr></table>
 <div class="box">📌 解題要領：先弄懂成語的意思，再看句子的情境是正面還是負面、說的是人還是物、時間還是空間，最後代回句子檢查。</div>
+`,
+u7: `
+<h2 style="margin-top:0">🧭 圖解語文密碼：辨識文法</h2>
+<p class="muted">命題排行榜第 16 名。學習小站：1. 詞性轉換（轉品）　2. 句子的種類　3. 主語判斷</p>
+<h3>詞性分類</h3>
+<table><tr><th style="width:5em">實詞</th><td>名詞、代名詞、動詞、形容詞、副詞、數量詞（本身能表示一種概念）</td></tr>
+<tr><th>虛詞</th><td>介詞、連詞、助詞、嘆詞（本身不能表示概念，是語言結構的工具，或表示語氣、情感）</td></tr></table>
+<div class="box"><b>詞無定類，依句辨品</b>：同一個詞，要看它在句子中的<b>位置與作用</b>才能決定詞性。<br>例：「白」髮新添（形容詞）／幾番拔盡「白」還生（名詞）／不如不拔由它「白」（動詞）</div>
+<h3>句子種類判斷法則</h3>
+<table><tr><th>先看</th><th>再看</th><th>句子種類</th><th>結構</th></tr>
+<tr><td rowspan="3">有述語或繫詞</td><td>述語是一般動詞</td><td><b>敘事句</b></td><td>主語＋述語＋賓語：我／愛／逛街</td></tr>
+<tr><td>述語是「有、無」</td><td><b>有無句</b></td><td>主語＋有（無）＋賓語：天下／沒有／不散的筵席</td></tr>
+<tr><td>繫詞「是、叫做、為」</td><td><b>判斷句</b></td><td>主語＋繫詞＋斷語：爸爸／是／一家之主</td></tr>
+<tr><td>沒有述語或繫詞</td><td>—</td><td><b>表態句</b></td><td>主語＋表語：古宅庭院中的榕樹／枝葉茂盛</td></tr></table>
+<h3>主語判斷要領</h3>
+<div class="box">1. 先分辨句子種類：在述語、有／無、是、表語<b>前面</b>的詞語就是主語。<br>2. 倒裝句的主語位置會變動：找出主要「動作」是誰發出的，或主要「形容」的對象是什麼。<br>例：「你住的小小的島我正思念」主要動詞是「思念」，主語是「我」；「靜極了，這朝來水溶溶的大道」主語是「這朝來水溶溶的大道」。</div>
+<p class="muted">✨ 新玩法：第 3 站的主語題，直接在句子裡點出主語。</p>
 `};
 
 window.addEventListener('scroll', () => { $('#topbtn').style.display = scrollY > 600 ? 'block' : 'none'; }, {passive: true});
