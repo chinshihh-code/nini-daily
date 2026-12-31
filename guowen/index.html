@@ -306,6 +306,20 @@ main{width:100%;max-width:860px;margin:0 auto;padding:4px 16px calc(48px + env(s
 #pgm form{margin:30px auto;max-width:320px;background:#fff;border-radius:12px;padding:18px;text-align:center}
 #pgm form input{font-size:20px;padding:8px;width:80%;margin:10px 0;text-align:center}
 #pgm form button{font-size:17px;padding:8px 22px}
+.pgq{text-align:left;background:#fffdf6;color:#333;border-radius:12px;margin:12px 0;padding:14px 16px;font-size:17px;line-height:1.7}
+.pgqt{font-weight:700;margin-bottom:10px}
+.pgqb{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.pgqb button{font-size:22px;padding:12px 0;border-radius:12px;border:2px solid #c9bfa6;background:#fff;color:#333;cursor:pointer}
+.pgqb button.ok{background:#d8efd9;border-color:#3d8b40}
+.pgqb button.ng{background:#f8dcd8;border-color:#c0392b}
+.pgqr .ok{color:#2e7d32;font-weight:700;margin-top:12px;font-size:19px}
+.pgqr .ng{color:#c0392b;font-weight:700;margin-top:12px;font-size:19px}
+.pgqe{margin-top:6px;white-space:normal}
+.pgqx{margin-top:10px;font-size:15px;padding:6px 14px;border-radius:10px;border:1px solid #c9bfa6;background:#fff;cursor:pointer}
+.qimg.big.zm{cursor:zoom-in}
+#imz{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9999;overflow:auto;display:none;-webkit-overflow-scrolling:touch}
+#imz img{display:block;margin:50px auto 30px;background:#fff;max-width:none}
+#imz button{position:fixed;top:10px;right:12px;font-size:22px;width:52px;height:52px;border-radius:12px;border:0;background:#c0392b;color:#fff}
 </style>
 </head>
 <body>
@@ -594,7 +608,13 @@ function statText(ids) { const s = statOf(ids); return '已練 ' + s.d + ' / ' +
 
 /* ---------- 題目畫面 ---------- */
 function gwI(x) { if (!x) return []; const f = s => s && s[0] === '@' ? ((window.GW_IMG || {})[s.slice(1)] || '') : s; return (Array.isArray(x) ? x : [x]).map(f).filter(Boolean); }
-function imgH(q, cls) { return gwI(q.img).map(s => '<img class="' + cls + (q.unit === 'u13' ? ' big' : '') + '" src="' + s + '" alt="">').join(''); }
+function imgH(q, cls) { return gwI(q.img).map(s => q.unit === 'u13' ? '<img class="' + cls + ' big zm" src="' + s + '" alt="" onload="this.style.maxWidth=Math.round(this.naturalWidth*.72)+\'px\'" onclick="event.stopPropagation();imZoom(this)">' : '<img class="' + cls + '" src="' + s + '" alt="">').join(''); }
+function imZoom(el) {
+  let z = document.getElementById('imz');
+  if (!z) { z = document.createElement('div'); z.id = 'imz'; z.onclick = e => { if (e.target === z || e.target.tagName === 'BUTTON') z.style.display = 'none'; }; document.body.appendChild(z); }
+  z.innerHTML = '<button>✕</button><img src="' + el.src + '" style="width:' + (window.innerWidth - 16) + 'px">';
+  z.style.display = 'block'; z.scrollTop = 0;
+}
 function hlT(t) { return pgT(esc(t)).replace(/【(.+?)】/g, '<u class="tg">$1</u>').replace(/\n/g, '<br>'); }   // 單元肆：【X】＝要判別的字
 function clsHTML(q) { return imgH(q, 'qimg') + (q.t ? '<span class="' + (q.big && shortT(q.t) ? 'cc1' : 'cct') + '">' + hlT(q.t) + '</span>' : '') + (q.sub ? '<span class="csub">' + esc(q.sub) + '</span>' : ''); }
 function wordHTML(q, fill, cls) {
@@ -1366,9 +1386,31 @@ render();
     const buf = await crypto.subtle.decrypt({name: 'AES-GCM', iv: b64(o.iv)}, KEY, b64(o.ct));
     const u = URL.createObjectURL(new Blob([buf], {type: 'image/jpeg'}));
     Z = 1;
-    sc.innerHTML = '<img src="' + u + '" style="width:100%">' + '<div class="msg" style="font-size:13px">講義截圖僅供複習使用</div>';
+    sc.innerHTML = '<img src="' + u + '" style="width:100%">' + pgQ(k) + '<div class="msg" style="font-size:13px">講義截圖僅供複習使用</div>';
     sc.scrollTop = 0;
   }
+  function pgQ(k) {
+    const ref = Object.keys(GW_PG.map).find(r => GW_PG.map[r] === k) || '';
+    let q = null;
+    (window.GW_DATA || []).some(u => (u.exam || []).some(x => (x.q.indexOf('📖 ' + ref + '（') === 0 || x.q.indexOf('📖 ' + ref + '\n') === 0) && (q = x)));
+    if (!q || !q.o || q.o.length < 2) return '';
+    window.PGQ = q;
+    return '<div class="pgq"><div class="pgqt">✏️ 先自己作答：讀完上面的文章，選出你的答案</div><div class="pgqb">' +
+      q.o.map((o, i) => '<button onclick="pgPick(this,' + i + ')"><b>(' + 'ABCDE'[i] + ')</b></button>').join('') +
+      '</div><div class="pgqr"></div></div>';
+  }
+  window.pgPick = (btn, i) => {
+    const q = window.PGQ, box = btn.closest('.pgq'), bs = box.querySelectorAll('.pgqb button');
+    bs.forEach((b, j) => { b.disabled = true; if (j === q.a) b.classList.add('ok'); else if (j === i) b.classList.add('ng'); });
+    box.querySelector('.pgqr').innerHTML = '<div class="' + (i === q.a ? 'ok' : 'ng') + '">' + (i === q.a ? '✅ 答對了！' : '❌ 你選 (' + 'ABCDE'[i] + ')，正確答案是 (' + 'ABCDE'[q.a] + ')') + '</div>' +
+      '<div class="pgqe">' + esc(q.e || '').replace(/\n/g, '<br>') + '</div><button class="pgqx" onclick="pgRetry(this)">↺ 重新作答</button>';
+    box.querySelector('.pgqr').scrollIntoView({behavior: 'smooth', block: 'nearest'});
+  };
+  window.pgRetry = btn => {
+    const box = btn.closest('.pgq');
+    box.querySelectorAll('.pgqb button').forEach(b => { b.disabled = false; b.classList.remove('ok', 'ng'); });
+    box.querySelector('.pgqr').innerHTML = '';
+  };
   window.pgShow = async k => {
     const ref = Object.keys(GW_PG.map).find(r => GW_PG.map[r] === k) || '';
     const sc = modal(ref || '講義原文');
