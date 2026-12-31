@@ -292,6 +292,18 @@ main{width:100%;max-width:860px;margin:0 auto;padding:4px 16px calc(48px + env(s
 .top-btn{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:5;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--edge);background:var(--card);box-shadow:var(--soft);font-size:20px;display:none}
 @media (max-width:560px){.menu{grid-template-columns:1fr}.qw{font-size:30px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:.01s!important}}
+.pgb{display:inline-block;margin:0 0 0 6px;padding:2px 10px;border:1px solid #6b8f71;border-radius:14px;background:#eef5ef;color:#2f5d3a;font-size:.9em;cursor:pointer;vertical-align:middle}
+#pgm{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.85);display:flex;flex-direction:column}
+#pgm .bar{display:flex;gap:8px;align-items:center;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;background:#222;color:#fff}
+#pgm .bar b{flex:1;font-weight:normal;font-size:15px}
+#pgm .bar button{font-size:18px;min-width:44px;min-height:44px;border:0;border-radius:10px;background:#444;color:#fff}
+#pgm .bar .x{background:#c0392b;font-size:20px}
+#pgm .sc{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;text-align:center;touch-action:pan-x pan-y pinch-zoom}
+#pgm .sc img{display:block;margin:0 auto 8px;background:#fff;max-width:none}
+#pgm .msg{color:#fff;padding:30px 16px;font-size:16px}
+#pgm form{margin:30px auto;max-width:320px;background:#fff;border-radius:12px;padding:18px;text-align:center}
+#pgm form input{font-size:20px;padding:8px;width:80%;margin:10px 0;text-align:center}
+#pgm form button{font-size:17px;padding:8px 22px}
 </style>
 </head>
 <body>
@@ -313,6 +325,7 @@ main{width:100%;max-width:860px;margin:0 auto;padding:4px 16px calc(48px + env(s
 <script src="data/u5.js"></script>
 <script src="data/u6.js"></script>
 <script src="data/u7.js"></script>
+<script src="data/pgcfg.js"></script>
 <script src="data/videos.js"></script>
 <script src="data/u8.js"></script>
 <script src="data/u9.js"></script>
@@ -322,6 +335,7 @@ main{width:100%;max-width:860px;margin:0 auto;padding:4px 16px calc(48px + env(s
 <script src="data/u13i.js"></script>
 <script src="data/u13.js"></script>
 <script src="data/u14.js"></script>
+<script src="data/u15.js"></script>
 <script>
 'use strict';
 const UNITS = window.GW_DATA || [];
@@ -569,7 +583,7 @@ function statText(ids) { const s = statOf(ids); return '已練 ' + s.d + ' / ' +
 /* ---------- 題目畫面 ---------- */
 function gwI(x) { if (!x) return []; const f = s => s && s[0] === '@' ? ((window.GW_IMG || {})[s.slice(1)] || '') : s; return (Array.isArray(x) ? x : [x]).map(f).filter(Boolean); }
 function imgH(q, cls) { return gwI(q.img).map(s => '<img class="' + cls + (q.unit === 'u13' ? ' big' : '') + '" src="' + s + '" alt="">').join(''); }
-function hlT(t) { return esc(t).replace(/【(.+?)】/g, '<u class="tg">$1</u>').replace(/\n/g, '<br>'); }   // 單元肆：【X】＝要判別的字
+function hlT(t) { return pgT(esc(t)).replace(/【(.+?)】/g, '<u class="tg">$1</u>').replace(/\n/g, '<br>'); }   // 單元肆：【X】＝要判別的字
 function clsHTML(q) { return imgH(q, 'qimg') + (q.t ? '<span class="' + (q.t.replace(/[【】]/g, '').length <= 2 ? 'cc1' : 'cct') + '">' + hlT(q.t) + '</span>' : '') + (q.sub ? '<span class="csub">' + esc(q.sub) + '</span>' : ''); }
 function wordHTML(q, fill, cls) {
   if (q.kind === 'cls') return clsHTML(q);
@@ -630,7 +644,7 @@ function qHead(q, n) {
   return h + '</div>';
 }
 function qBody(q) {
-  if (q.kind === 'mcq') return '<div class="qt">' + esc(q.t) + '</div>' + imgH(q, 'qimg');
+  if (q.kind === 'mcq') return '<div class="qt">' + pgT(esc(q.t)) + '</div>' + imgH(q, 'qimg');
   if (q.kind === 'tf') return '<div class="qw">' + esc(q.t) + '</div>';
   if (q.kind === 'syn') return '<div class="qw" style="font-size:28px">' + hiWord(q.w, q.s, q.l) + '</div><div class="muted" style="text-align:center">「' + esc(q.w.substr(q.s, q.l)) + '」也可以寫成哪一個？</div>';
   return '<div class="qw">' + wordHTML(q) + '</div>';
@@ -1275,11 +1289,82 @@ u14: `
 <h3>最常掉的陷阱</h3>
 <div class="box">✦ 譬喻不是實指（「光照的所在」比喻值得留戀的人事物）<br>✦ 注意主語：「反觀」前後講的對象不同，必要時用反推法<br>✦ 題目問「不包含／最不恰當／相去最遠」，要選錯的那一個<br>✦ 「不亞於」＝差不多；「雖然」後面要接相反的意思<br>✦ 諷刺文：表面稱讚，其實在嘲笑</div>
 <p class="muted">各站練習把會考題拆開：每個選項單獨判斷○×，熟練後再到「會考題」做整題。</p>
+`,
+u15: `
+<h2 style="margin-top:0">🧭 圖解語文密碼：閱讀詩詞曲</h2>
+<p class="muted">命題排行榜第 5 名。學習小站：1. 現代詩單題　2. 現代詩題組　3. 詩詞曲單題　4. 詩詞曲題組</p>
+<div class="box">📖 網站不打字放詩文原文。每題都標了講義頁碼：先讀紙本講義，或點題目旁的「🔍 看原文」看講義截圖（第一次要輸入密碼）。</div>
+<h3>現代詩：抓「意象」</h3>
+<table><tr><th>要領</th><th>怎麼做</th></tr>
+<tr><td>注意詩名</td><td>詩名是全詩的意象核心，先找和詩名有關的詩句</td></tr>
+<tr><td>主題、結論、關鍵條件</td><td>和白話文一樣：開頭主題 → 末尾結論 → 回推關鍵條件</td></tr>
+<tr><td>前後句推敲</td><td>用前後詩句當聯想的起點；比喻、轉化不要當成實指</td></tr></table>
+<h3>詩詞曲：題目、架構、句式</h3>
+<table><tr><th>要領</th><th>怎麼做</th></tr>
+<tr><td>注意題目</td><td>詩的題目和內容有關；詞牌、曲牌無關，後面小字題目才有關</td></tr>
+<tr><td>注意架構、結論</td><td>前半鋪陳景、物、事，後半抒情或說理</td></tr>
+<tr><td>注意句式</td><td>五言切「2＋3」，七言切「4＋3」</td></tr></table>
+<div class="box">✦ 格律常考：絕句 4 句、律詩 8 句（中間兩聯對仗）、古體詩可不對仗、可換韻<br>✦ 對仗：字數相同、詞性相同、平仄相反<br>✦ 季節線索：柳色新、桃花＝春；荷、黃梅雨＝夏；楓林、霜葉＝秋；雪＝冬</div>
 `};
 
 window.addEventListener('scroll', () => { $('#topbtn').style.display = scrollY > 600 ? 'block' : 'none'; }, {passive: true});
 render();
 </script>
 <script src="../offline.js"></script>
+<script>
+(function () {
+  const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  let KEY = null, Z = 1;
+  window.pgT = h => !window.GW_PG ? h : h.replace(/📖 講義 p\.(\d+)(?:～(\d+))?/, (m, a, b) => m + '<button class="pgb" onclick="event.stopPropagation();pgShow(' + a + ',' + (b || a) + ')">🔍 看原文</button>');
+  async function tryKey(k) { const o = GW_PG.chk; await crypto.subtle.decrypt({name: 'AES-GCM', iv: b64(o.iv)}, k, b64(o.ct)); return k; }
+  async function savedKey() {
+    try { const r = localStorage.getItem(GW_PG.store); if (r) return await tryKey(await crypto.subtle.importKey('raw', b64(r), 'AES-GCM', true, ['decrypt'])); } catch (e) {}
+    return null;
+  }
+  async function derive(pw) {
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({name: 'PBKDF2', salt: b64(GW_PG.salt), iterations: GW_PG.iter, hash: 'SHA-256'}, base, {name: 'AES-GCM', length: 256}, true, ['decrypt']);
+  }
+  function modal(title) {
+    let m = document.getElementById('pgm'); if (m) m.remove();
+    m = document.createElement('div'); m.id = 'pgm';
+    m.innerHTML = '<div class="bar"><b></b><button onclick="pgZoom(-1)">－</button><button onclick="pgZoom(1)">＋</button><button class="x" onclick="pgClose()">✕</button></div><div class="sc"></div>';
+    m.querySelector('b').textContent = title;
+    document.body.appendChild(m); document.body.style.overflow = 'hidden';
+    return m.querySelector('.sc');
+  }
+  window.pgClose = () => { const m = document.getElementById('pgm'); if (m) { m.querySelectorAll('img').forEach(i => URL.revokeObjectURL(i.src)); m.remove(); } document.body.style.overflow = ''; };
+  window.pgZoom = d => { Z = Math.max(1, Math.min(3, Z + d * 0.5)); document.querySelectorAll('#pgm img').forEach(i => i.style.width = (Z * 100) + '%'); };
+  async function show(a, b, sc) {
+    sc.innerHTML = '<div class="msg">載入中…</div>';
+    const imgs = [];
+    for (let p = a; p <= b; p++) {
+      const r = await fetch('pg/' + p + '.enc'); if (!r.ok) throw new Error('下載失敗');
+      const o = await r.json();
+      const buf = await crypto.subtle.decrypt({name: 'AES-GCM', iv: b64(o.iv)}, KEY, b64(o.ct));
+      imgs.push(URL.createObjectURL(new Blob([buf], {type: 'image/jpeg'})));
+    }
+    Z = window.innerWidth > 900 ? 1 : 1;
+    sc.innerHTML = imgs.map(u => '<img src="' + u + '" style="width:100%;max-width:' + (window.innerWidth > 1100 ? '1000px' : 'none') + '">').join('') + '<div class="msg" style="font-size:13px">講義截圖僅供複習使用</div>';
+    sc.scrollTop = 0;
+  }
+  window.pgShow = async (a, b) => {
+    const sc = modal('講義 p.' + a + (b > a ? '～' + b : ''));
+    try {
+      if (!KEY) KEY = await savedKey();
+      if (KEY) return await show(a, b, sc);
+      sc.innerHTML = '<form><div>🔒 請輸入看原文的密碼</div><input type="password" inputmode="numeric" autocomplete="current-password"><br><button>確定</button><div class="msg" style="color:#c0392b;padding:6px"></div></form>';
+      const f = sc.querySelector('form'), inp = f.querySelector('input'), err = f.querySelector('.msg');
+      inp.focus();
+      f.onsubmit = async e => {
+        e.preventDefault(); if (!inp.value) return; err.textContent = '確認中…';
+        try { KEY = await tryKey(await derive(inp.value)); } catch (x) { KEY = null; err.textContent = '密碼不對，再試一次'; return; }
+        try { localStorage.setItem(GW_PG.store, btoa(String.fromCharCode.apply(null, new Uint8Array(await crypto.subtle.exportKey('raw', KEY))))); } catch (x) {}
+        try { await show(a, b, sc); } catch (x) { sc.innerHTML = '<div class="msg">' + (x.message || '載入失敗') + '，請確認網路後再試</div>'; }
+      };
+    } catch (x) { sc.innerHTML = '<div class="msg">' + (x.message || '載入失敗') + '，請確認網路後再試</div>'; }
+  };
+})();
+</script>
 </body>
 </html>
