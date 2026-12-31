@@ -146,6 +146,7 @@ main{width:100%;max-width:860px;margin:0 auto;padding:4px 16px calc(48px + env(s
 .tzg canvas{display:block;width:84px;height:84px;border:2px solid var(--coral);border-radius:3px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg stroke='%23d9a58f' stroke-width='1.6' stroke-dasharray='5 4'%3E%3Cpath d='M50 0V100M0 50H100'/%3E%3C/g%3E%3C/svg%3E") center/100% 100%;touch-action:none;cursor:crosshair}
 .tzc{margin-top:3px;font:inherit;font-size:12px;padding:1px 10px;border:1px solid var(--edge);border-radius:10px;background:var(--card);color:var(--ink2)}
 @media print{.tzc{display:none}}
+.tz{color:#b0352b;font-weight:700}.tzon .tz{cursor:pointer;border-bottom:1.5px dotted #e0a39b}
 .tzon .tbl em,.tzon .tbl .hd,.tzon td > b:first-child{cursor:pointer}
 #tzm .box.sm{max-width:min(700px,100%)}#tzm .box.sm .tzg canvas{width:140px;height:140px}
 #vdm{position:fixed;inset:0;z-index:210;background:rgba(20,16,12,.6);display:grid;place-items:center;padding:12px}
@@ -310,6 +311,7 @@ main{width:100%;max-width:860px;margin:0 auto;padding:4px 16px calc(48px + env(s
 <script src="data/u6.js"></script>
 <script src="data/u7.js"></script>
 <script src="data/videos.js"></script>
+<script src="data/u8.js"></script>
 <script>
 'use strict';
 const UNITS = window.GW_DATA || [];
@@ -335,7 +337,7 @@ function tzInit(root) {
     cv.onpointerup = cv.onpointercancel = () => { on = false; };
   });
 }
-const TZ_UNITS = ['u1', 'u2', 'u6'];
+const TZ_UNITS = ['u1', 'u2', 'u6', 'u8'];
 function tzPop(word, chars) {
   tzClose();
   const m = document.createElement('div'); m.id = 'tzm';
@@ -361,6 +363,7 @@ function vidTeach(U, stNo) {
 function tzClose() { const m = document.getElementById('tzm'); if (m) m.remove(); }
 document.addEventListener('keydown', e => { if (e.key === 'Escape') tzClose(); });
 document.addEventListener('click', e => {
+  const tz = e.target.closest('.tzon .tz'); if (tz) return tzPop('', tz.textContent.trim());
   const cb = e.target.closest('.tzon td > b'); if (cb && !cb.previousSibling && /^[㐀-鿿，]{2,12}$/.test(cb.textContent.trim())) return tzPop('', cb.textContent.trim());
   const hd = e.target.closest('.tzon .tbl .hd'); if (hd) return tzPop('', hd.textContent.trim());
   const em = e.target.closest('.tzon .tbl .wd em'); if (!em) return;
@@ -767,7 +770,7 @@ function renderStation(U) {
     return renderRounds(U, st);
   }
   let h = stationHead(U, st) + vidTeach(U, st.no);
-  if (st.learn) { $('#app').innerHTML = h + '<div class="card cc' + (TZ_UNITS.includes(U.id) ? ' tzon' : '') + '">' + (TZ_UNITS.includes(U.id) ? '<p class="muted" style="margin:0 0 6px">點一下表格裡的粗體成語，可以在四宮格裡練寫。</p>' : '') + st.learn + '</div>' + stationFoot(U, st); return; }
+  if (st.learn) { $('#app').innerHTML = h + '<div class="card cc' + (TZ_UNITS.includes(U.id) ? ' tzon' : '') + '">' + (TZ_UNITS.includes(U.id) ? '<p class="muted" style="margin:0 0 6px">' + (U.id === 'u8' ? '點一下紅色的稱謂、用語或題辭，可以在四宮格裡練寫。' : '點一下表格裡的粗體成語，可以在四宮格裡練寫。') + '</p>' : '') + st.learn + '</div>' + stationFoot(U, st); return; }
   h += '<div class="stickybar"><div class="row"><button class="chip' + (V.star ? ' on' : '') + '" onclick=\'V.star=' + (!V.star) + ';render()\'>✦ 只看會考重點</button><input class="search" style="flex:1;min-width:180px" placeholder="🔍 找一個字或詞" value="' + esc(V.kw || '') + '" oninput="V.kw=this.value;learnList()"></div></div>';
   h += '<div id="ll"></div>' + stationFoot(U, st);
   $('#app').innerHTML = h; learnList();
@@ -1128,6 +1131,25 @@ u7: `
 <h3>主語判斷要領</h3>
 <div class="box">1. 先分辨句子種類：在述語、有／無、是、表語<b>前面</b>的詞語就是主語。<br>2. 倒裝句的主語位置會變動：找出主要「動作」是誰發出的，或主要「形容」的對象是什麼。<br>例：「你住的小小的島我正思念」主要動詞是「思念」，主語是「我」；「靜極了，這朝來水溶溶的大道」主語是「這朝來水溶溶的大道」。</div>
 <p class="muted">✨ 新玩法：第 3 站的主語題，直接在句子裡點出主語。</p>
+`,
+u8: `
+<h2 style="margin-top:0">🧭 圖解語文密碼：探索應用文</h2>
+<p class="muted">命題排行榜第 11 名。學習小站：1. 書信、柬帖（命題率 100%）　2. 啟事、便條（60%）　3. 對聯、題辭（100%）</p>
+<h3>書信用語：先看「寫給誰」</h3>
+<table><tr><th>對象</th><th>提稱語</th><th>問候語</th><th>啟封詞</th></tr>
+<tr><td>親屬長輩</td><td>膝前、膝下（直系）</td><td>叩請　金安</td><td>安啟、福啟</td></tr>
+<tr><td>其他長輩</td><td>尊鑒、鈞鑒</td><td>敬請　鈞安</td><td>鈞啟</td></tr>
+<tr><td>師長</td><td>函丈、道鑒</td><td>敬請　教安、道安</td><td>鈞啟、道啟</td></tr>
+<tr><td>平輩</td><td>大鑒、臺鑒、惠鑒、足下</td><td>敬請　大安、臺安</td><td>大啟、臺啟、惠啟</td></tr>
+<tr><td>晚輩</td><td>知之、如晤</td><td>順問　近祺</td><td>啟</td></tr></table>
+<div class="box">⚠️ 啟封詞不可用「敬啟」或「恭啟」；明信片沒有啟封詞，只能用「收」，緘封詞只能用「寄」。<br>⚠️ 信封中間的「先生」是<b>郵差</b>對收信人的稱呼；右邊寫收信人地址，左邊寫寄信人地址。</div>
+<h3>稱謂：自稱用「家、舍、先、亡、愚、內、外、小、敝」；稱人用「令、尊、賢、貴」</h3>
+<div class="box">家：比自己大的家人（家父、家兄）　舍：比自己小的（舍弟、舍妹）　先：已過世的長輩（先父）　令：別人的家人（令尊、令堂、令郎、令嬡）</div>
+<h3>對聯判斷要領</h3>
+<table><tr><th>字數相同</th><td>上下聯字數一樣（不限字數）</td></tr><tr><th>詞性相同</th><td>先找動詞；人名對人名、物件對物件</td></tr>
+<tr><th>平仄相反</th><td>一三五不論，二四六分明；上下聯尾字「上仄下平」（上聯最後一字仄聲，下聯最後一字平聲）</td></tr></table>
+<p>行業對聯、題辭要找<b>關鍵字</b>：「魚還雁往、信達書傳」→ 郵局；「杏林」→ 醫界；「桃李、杏壇」→ 教育；「萱、瑤池、慈竹」→ 女性；「椿」→ 男性。</p>
+<p class="muted">✍️ 第 1、3 站：點紅色的稱謂、柬帖用語或題辭，可以在四宮格裡練寫。</p>
 `};
 
 window.addEventListener('scroll', () => { $('#topbtn').style.display = scrollY > 600 ? 'block' : 'none'; }, {passive: true});
