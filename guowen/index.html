@@ -315,6 +315,7 @@ main{width:100%;max-width:860px;margin:0 auto;padding:4px 16px calc(48px + env(s
 <script src="data/u9.js"></script>
 <script src="data/u10.js"></script>
 <script src="data/u11.js"></script>
+<script src="data/u12.js"></script>
 <script>
 'use strict';
 const UNITS = window.GW_DATA || [];
@@ -560,7 +561,7 @@ function statOf(ids) { let d = 0, c = 0; ids.forEach(i => { if (i in S.ans) { d+
 function statText(ids) { const s = statOf(ids); return '已練 ' + s.d + ' / ' + s.n + ' 個詞・答對 ' + s.c + ' 個（' + (s.d ? Math.round(s.c * 100 / s.d) : 0) + '%）'; }
 
 /* ---------- 題目畫面 ---------- */
-function hlT(t) { return esc(t).replace(/【(.+?)】/g, '<u class="tg">$1</u>'); }   // 單元肆：【X】＝要判別的字
+function hlT(t) { return esc(t).replace(/【(.+?)】/g, '<u class="tg">$1</u>').replace(/\n/g, '<br>'); }   // 單元肆：【X】＝要判別的字
 function clsHTML(q) { return (q.img ? '<img class="qimg" src="' + q.img + '" alt="">' : '') + (q.t ? '<span class="' + (q.t.replace(/[【】]/g, '').length <= 2 ? 'cc1' : 'cct') + '">' + hlT(q.t) + '</span>' : '') + (q.sub ? '<span class="csub">' + esc(q.sub) + '</span>' : ''); }
 function wordHTML(q, fill, cls) {
   if (q.kind === 'cls') return clsHTML(q);
@@ -1221,6 +1222,20 @@ u11: `
 <h3>俗諺與語氣</h3>
 <div class="box">俗諺：60 句，先懂意思，再看情境是否相合。<br>語氣：16 種（輕薄、自責、責備、警告、諷刺、叮嚀、讚頌、反詰、感嘆、假設、命令、推測、呼告祈求、輕視、期望、驚喜）。一句話可能有兩種語氣，選項會有明確區別。</div>
 <p class="muted">👆 第 1、4 站有「點句子裡的字詞」：點出表示句式或語氣的關鍵詞。第 2 站把雙句題的每個選項拆開，一個一個判斷對錯。</p>
+`,
+u12: `
+<h2 style="margin-top:0">🧭 圖解語文密碼：填空與重組</h2>
+<p class="muted">命題排行榜第 6 名。學習小站：1. 白話詩文填空（100%）　2. 文言詩文填空（80%）　3. 白話詩文重組（70%）　4. 文言詩文重組（70%）</p>
+<h3>填空：找「呼應」</h3>
+<table><tr><th>要領</th><th>做法</th></tr>
+<tr><td>前後文意呼應</td><td>空格前後一定有線索：「海面」→波紋、「情緒奔騰翻攪」→復甦</td></tr>
+<tr><td>典故</td><td>從關鍵字找典故主角：「十個太陽」「屠日士」→后羿</td></tr>
+<tr><td>韻腳（詩）</td><td>近體詩一韻到底、偶數句押韻，單數句只有第一句可押</td></tr>
+<tr><td>平仄（詩）</td><td>一、三、五不論，二、四、六分明；同一聯第二、四、六字平仄相反（平：一、二聲；仄：三、四聲）</td></tr>
+<tr><td>對仗（律詩）</td><td>頷聯、頸聯要對仗：詞性相同、平仄相反，最快是「抓動詞」</td></tr></table>
+<h3>重組：先定首尾，再找一組</h3>
+<div class="box">① 首尾定位：首句通常有主語；尾句要接得上結尾的提示句<br>② 句型定位：「不但……而且」「除了……還」「唯有……才」、排比、層遞、頂真，先把一定相連的兩句配對<br>③ 用選項刪去：配好一組就刪掉不符合的選項<br>④ 古詩再加一招：看押韻（偶數句尾字同韻）和對仗</div>
+<p class="muted">各站練習把會考題拆開：填空一格一格填、重組一句一句排，熟練後再到「會考題」做整題。</p>
 `};
 
 window.addEventListener('scroll', () => { $('#topbtn').style.display = scrollY > 600 ? 'block' : 'none'; }, {passive: true});
