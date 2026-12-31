@@ -313,6 +313,7 @@ main{width:100%;max-width:860px;margin:0 auto;padding:4px 16px calc(48px + env(s
 <script src="data/videos.js"></script>
 <script src="data/u8.js"></script>
 <script src="data/u9.js"></script>
+<script src="data/u10.js"></script>
 <script>
 'use strict';
 const UNITS = window.GW_DATA || [];
@@ -384,7 +385,7 @@ const SETS = {};       // 練習組 key → [id]
 function keyOf(it) { return it.w.substr(it.s, it.l); }
 function ansOf(U, it) { return U && U.ask === 'zy' ? it.zy : keyOf(it); }   // 字音單元（單元貳起）答案是注音
 function addQ(q) { Q[q.id] = q; return q.id; }
-function mkc(U, id, it, st, extra) { return addQ(Object.assign({id, unit: U.id, st, kind: 'cls', t: it.c, sub: it.d, img: it.img, tap: it.tap, a: it.a, o: it.o, note: it.e, star: it.star}, extra)); }   // 單元參：看字選造字法則／看特色選書體
+function mkc(U, id, it, st, extra) { return addQ(Object.assign({id, unit: U.id, st, kind: 'cls', t: it.c, sub: it.d, img: it.img, tap: it.tap, tapP: it.tapP, a: it.a, o: it.o, note: it.e, star: it.star}, extra)); }   // 單元參：看字選造字法則／看特色選書體
 const G = {};          // 整組題 id → {id, st, label, bids, grp}
 const PER = 20;        // 每回題數
 function buildUnit(U) {
@@ -624,8 +625,8 @@ function qBody(q) {
   if (q.kind === 'syn') return '<div class="qw" style="font-size:28px">' + hiWord(q.w, q.s, q.l) + '</div><div class="muted" style="text-align:center">「' + esc(q.w.substr(q.s, q.l)) + '」也可以寫成哪一個？</div>';
   return '<div class="qw">' + wordHTML(q) + '</div>';
 }
-const PUNC = /^[，。、！？；：「」『』（）…—]+$/;
-function tapOK(q, t) { return q.tapP || !PUNC.test(t); }
+const PUNC = /^[，。、！？；：「」『』（）…—～・]+$/;
+function tapOK(q, t) { return q.tapP ? PUNC.test(t) : !PUNC.test(t); }
 function optsHTML(q, mode) {
   if (q.tap) {   // 點句子裡的字詞：句子攤開，每個詞塊都是按鈕；q.o 另含「沒有錯」之類的額外選項
     const btn = t => '<button class="opt tp" data-q="' + q.id + '" data-v="' + esc(t) + '" data-m="' + mode + '">' + esc(t) + '</button>';
@@ -1173,6 +1174,31 @@ u9: `
 <li><b>看韻腳</b>：偶數句押韻；換韻 → 古體詩或詞；一韻到底 → 近體詩或曲。</li>
 <li><b>看對仗、平仄</b>：律詩頷聯、頸聯一定對仗；近體詩「一三五不論，二四六分明」。</li></ol>
 <div class="box">平聲＝國語第一、二聲；仄聲＝第三、四聲＋入聲（十、石、白、竹、國、一……國語讀一、二聲也算仄聲）。</div>
+`,
+u10: `
+<h2 style="margin-top:0">🧭 圖解語文密碼：品賞寫作技巧</h2>
+<p class="muted">命題排行榜第 8 名。學習小站：1. 善用修辭一（50%）　2. 善用修辭二（50%）　3. 標點符號（100%）　4. 冗言贅字（100%）　5. 語病判斷（100%）　6. 寫作技巧判斷（100%）</p>
+<h3>修辭一：讓語意更生動</h3>
+<table><tr><th>修辭</th><th>一句話記住</th><th>例</th></tr>
+<tr><td>譬喻</td><td>用相似的東西打比方（明喻、隱喻、略喻、借喻）</td><td>沒有災難的人生，是一艘未曾出航的船隻。</td></tr>
+<tr><td>誇飾</td><td>超過事實的誇張</td><td>朝如青絲暮成雪。</td></tr>
+<tr><td>轉化</td><td>把物當人（人性化）、把人當物（物性化）、化抽象為具體（形象化）</td><td>只有綠色的小河還醒著。</td></tr>
+<tr><td>借代</td><td>不用本名，用相關的名稱代替</td><td>絲竹＝音樂、杜康＝酒、桑梓＝故鄉</td></tr>
+<tr><td>摹寫</td><td>視、聽、嗅、味、觸覺的細膩描寫</td><td>花裡帶著甜味。</td></tr>
+<tr><td>雙關</td><td>一詞兼顧兩種意思（諧義不換字、諧音要換字）</td><td>有口皆杯（碑）</td></tr>
+<tr><td>倒反</td><td>正面的意思反過來說</td><td>我燒的菜相當成功，我先生決定要請女傭了。</td></tr>
+<tr><td>映襯</td><td>相反的觀念對列比較</td><td>敗草裡的鮮花。</td></tr>
+<tr><td>設問</td><td>疑問（不知道答案）、提問（答案在後面）、激問（答案在反面）</td><td>何夜無月？何處無竹柏？</td></tr></table>
+<div class="box">⚠️ 借喻 vs. 借代：借喻可還原為明喻，借代不行。　⚠️ 「好像」不一定是譬喻：沒有喻依就是假喻。</div>
+<h3>修辭二：讓語句更優美</h3>
+<div class="box">對偶：字數相等、詞性相同、平仄相對（重形式）　排比：三句以上結構相似　層遞：依大小輕重層層遞進　頂真：前句結尾＝後句開頭　回文：詞彙相同、語序相反（回文一定含頂真）</div>
+<h3>標點符號：最常考的三組</h3>
+<div class="box">逗號 vs. 頓號：較長的分句用「，」，單純並列的詞用「、」。<br>刪節號 vs. 破折號：狀聲詞連續重複用「……」，字音拖長、語意轉變、補充說明用「——」。<br>分號「；」：隔開句式相似、平列的複句。引號先用「」，裡面再用『』。</div>
+<h3>冗言贅字與語病</h3>
+<div class="box">冗言贅字：①兩個同義詞並列（偶爾有時、洋溢充滿）→刪一個 ②一個詞已涵蓋另一個詞（垂涎三尺的口水）→刪多餘的。<br>語病：①詞語誤用（汗牛充棟只形容藏書多）②人稱問題 ③不合邏輯（避免……不再、努力……終於不及格）。</div>
+<p class="muted">👆 第 3～5 站有新玩法：直接在句子裡點出用錯的標點、多餘的字詞或有語病的地方。</p>
+<h3>寫作技巧</h3>
+<div class="box">記敘：順敘、倒敘、插敘、補敘、人稱觀點、具體與抽象、空間移轉。論說：先敘後議、夾敘夾議、合分合、歸納法、演繹法、主觀與客觀、正面與反面。抒情：情盡乎辭、情溢乎辭、辭溢乎情、移情作用。</div>
 `};
 
 window.addEventListener('scroll', () => { $('#topbtn').style.display = scrollY > 600 ? 'block' : 'none'; }, {passive: true});
