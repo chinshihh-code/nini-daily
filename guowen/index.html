@@ -148,6 +148,15 @@ main{width:100%;max-width:860px;margin:0 auto;padding:4px 16px calc(48px + env(s
 @media print{.tzc{display:none}}
 .tzon .tbl em,.tzon .tbl .hd,.tzon td > b:first-child{cursor:pointer}
 #tzm .box.sm{max-width:min(700px,100%)}#tzm .box.sm .tzg canvas{width:140px;height:140px}
+#vdm{position:fixed;inset:0;z-index:210;background:rgba(20,16,12,.6);display:grid;place-items:center;padding:12px}
+#vdm .box{background:var(--card);border-radius:18px;padding:12px 14px;width:min(900px,100%);box-shadow:0 10px 40px rgba(0,0,0,.3)}
+#vdm .hd2{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:18px}
+#vdm .vw{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#000}
+#vdm iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0}
+.vbtn{border:1.5px solid #e3b7b7;background:#fff4f2;color:#a33;border-radius:999px;padding:6px 12px;font-size:15px;font-weight:700;cursor:pointer}
+.fb .vbtn{margin-top:6px}
+@media print{.vbar,.vbtn{display:none!important}}
 #tzm{position:fixed;inset:0;z-index:200;background:rgba(40,32,24,.45);display:grid;place-items:center;padding:16px}
 #tzm .box{background:var(--card);border-radius:20px;padding:16px 18px 14px;max-width:min(560px,100%);box-shadow:0 10px 40px rgba(0,0,0,.25)}
 #tzm .hd2{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:18px}
@@ -300,6 +309,7 @@ main{width:100%;max-width:860px;margin:0 auto;padding:4px 16px calc(48px + env(s
 <script src="data/u5.js"></script>
 <script src="data/u6.js"></script>
 <script src="data/u7.js"></script>
+<script src="data/videos.js"></script>
 <script>
 'use strict';
 const UNITS = window.GW_DATA || [];
@@ -334,6 +344,19 @@ function tzPop(word, chars) {
     [...chars].map(c => '<span class="tzg"><canvas aria-label="四宮格練寫「' + esc(c) + '」"></canvas><button type="button" class="tzc" onclick="tzClear(this)">清除</button></span>').join('') + '</div></div>';
   m.addEventListener('click', e => { if (e.target === m) tzClose(); });
   document.body.appendChild(m); tzInit(m);
+}
+const VID = window.GW_VIDEOS || {};
+function vidPlay(id, name) {
+  vidClose();
+  document.body.insertAdjacentHTML('beforeend', '<div id="vdm" onclick="if(event.target===this)vidClose()"><div class="box"><div class="hd2"><b>🎬 ' + esc(name) + '</b><span style="flex:1"></span><button class="btn sm" onclick="vidClose()">✕ 關閉</button></div>'
+    + '<div class="vw"><iframe src="https://www.youtube-nocookie.com/embed/' + id + '?rel=0&playsinline=1&autoplay=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>'
+    + '<div class="muted" style="font-size:13px;margin-top:6px">影片來源：翰林雲端學院（講義 QR code）。播不出來時請連上網路，或<a href="https://www.youtube.com/watch?v=' + id + '" target="_blank" rel="noopener">到 YouTube 觀看</a>。</div></div></div>');
+}
+function vidClose() { const m = document.getElementById('vdm'); if (m) m.remove(); }
+function vidBtn(id, name, label) { return '<button class="vbtn" onclick="event.stopPropagation();vidPlay(\'' + id + '\',\'' + esc(name).replace(/'/g, '') + '\')">🎬 ' + esc(label || name) + '</button>'; }
+function vidTeach(U, stNo) {
+  const vs = ((VID[U.id] || {}).teach || []).filter(v => stNo === undefined || v.st === stNo);
+  return vs.length ? '<div class="vbar"><span class="muted">教學影片：</span>' + vs.map(v => vidBtn(v.v, v.n + '（教學影片）', v.n)).join('') + '</div>' : '';
 }
 function tzClose() { const m = document.getElementById('tzm'); if (m) m.remove(); }
 document.addEventListener('keydown', e => { if (e.key === 'Escape') tzClose(); });
@@ -573,7 +596,7 @@ function explain(q, chosen) {
   if (q.kind === 'blank' || q.kind === 'drill') h += '　' + fullWord(q) + (q.zy ? '（' + esc(q.zy) + '）' : '');
   if (q.kind === 'syn') h += '　「' + esc(q.w) + '」也可以寫成「' + esc(q.w.slice(0, q.s) + q.a + q.w.slice(q.s + q.l)) + '」，兩種都對。';
   if (q.kind === 'tf') h += q.why ? '　讀音：' + esc(q.fix) : q.fix ? '　正確寫法：' + esc(q.fix) : '　這個寫法是正確的。';
-  if (q.kind === 'mcq') h += '\n' + esc(q.e);
+  if (q.kind === 'mcq') h += '\n' + esc(q.e) + (VID[q.unit] && VID[q.unit].exam[q.id] ? '\n' + vidBtn(VID[q.unit].exam[q.id], '解題影片', '看解題影片') : '');
   if (q.note) h += '\n📘 ' + esc(q.note);
   if (q.grp && !ok) {
     const lines = {};
@@ -673,7 +696,7 @@ function render() {
     h += step('2', '圖解語文密碼', U.conceptDesc || '學習重點：部首偏旁、從前後文推字義', '', {v: 'concept', u: U.id});
     U.stations.forEach(st => { const set = SETS[U.id + '-s' + st.no]; h += step('第' + st.no + '站', st.name, (st.kind === 'cls' ? '重點整理・練習題 ' + set.ids.length + ' 題（' + set.rounds.length + ' 回）' : '字表＋生難字詞' + (st.syn ? '＋迷思澄清' : '') + '・字表測驗 ' + set.gids.length + ' 題（' + set.rounds.length + ' 回）'), statText(set.ids), {v: 'station', u: U.id, st: st.no, tab: 'learn'}, true); });
     h += step('3', U.tests[1].name, '測驗 ' + U.tests[1].ids.length + ' 題・寫完交卷對答案', tinfo(U.tests[1].key), {v: 'test', u: U.id, k: U.tests[1].key});
-    h += '</div><div class="menu">' + mi('c5', '❌', '錯題本', wn ? '目前 ' + wn + ' 題待訂正' : '目前沒有錯題 👍', {v: 'wrong', u: U.id}) + mi('c6', '🖨️', '列印卷', 'A4 題目卷＋另一份解析', {v: 'print', u: U.id}) + '</div>';
+    h += '</div>' + vidTeach(U) + '<div class="menu">' + mi('c5', '❌', '錯題本', wn ? '目前 ' + wn + ' 題待訂正' : '目前沒有錯題 👍', {v: 'wrong', u: U.id}) + mi('c6', '🖨️', '列印卷', 'A4 題目卷＋另一份解析', {v: 'print', u: U.id}) + '</div>';
     app.innerHTML = h;
     return;
   }
@@ -743,7 +766,7 @@ function renderStation(U) {
     if (V.r) { V.k = U.id + '-s' + st.no + '-r' + V.r; return renderSet(U, stationHead(U, st) + roundNav(U, st), roundFoot(U, st)); }
     return renderRounds(U, st);
   }
-  let h = stationHead(U, st);
+  let h = stationHead(U, st) + vidTeach(U, st.no);
   if (st.learn) { $('#app').innerHTML = h + '<div class="card cc' + (TZ_UNITS.includes(U.id) ? ' tzon' : '') + '">' + (TZ_UNITS.includes(U.id) ? '<p class="muted" style="margin:0 0 6px">點一下表格裡的粗體成語，可以在四宮格裡練寫。</p>' : '') + st.learn + '</div>' + stationFoot(U, st); return; }
   h += '<div class="stickybar"><div class="row"><button class="chip' + (V.star ? ' on' : '') + '" onclick=\'V.star=' + (!V.star) + ';render()\'>✦ 只看會考重點</button><input class="search" style="flex:1;min-width:180px" placeholder="🔍 找一個字或詞" value="' + esc(V.kw || '') + '" oninput="V.kw=this.value;learnList()"></div></div>';
   h += '<div id="ll"></div>' + stationFoot(U, st);
