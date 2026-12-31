@@ -131,6 +131,8 @@ main{width:100%;max-width:860px;margin:0 auto;padding:4px 16px calc(48px + env(s
 .ppi.dis{opacity:.45}
 .qimg{display:block;max-width:100%;max-height:300px;margin:6px auto;border-radius:8px}
 .brow .qimg{margin:0;max-height:120px}
+.qimg.big{max-height:none;width:100%;max-width:820px;border:1px solid #ddd;margin:4px 0}
+.brow:has(.qimg.big){grid-template-columns:1fr}
 .cc1{font-size:44px}
 .cct{font-size:19px;font-weight:400;line-height:1.6}
 .csub{display:block;width:100%;font-size:15px;font-weight:400;color:var(--muted,#777)}
@@ -187,6 +189,7 @@ main{width:100%;max-width:860px;margin:0 auto;padding:4px 16px calc(48px + env(s
   #printArea .pops{padding-left:3em}
   #printArea .po{font-size:11pt}
   #printArea .pimg{max-height:28mm;max-width:120mm;vertical-align:middle;display:block;margin:1mm 0 1mm 2em}
+  #printArea .pimg.big{max-height:120mm;max-width:170mm}
   #printArea .pn{color:#c00;font-size:10.5pt;padding-left:2em;line-height:1.5}
 }
 /* 步驟 */
@@ -316,6 +319,8 @@ main{width:100%;max-width:860px;margin:0 auto;padding:4px 16px calc(48px + env(s
 <script src="data/u10.js"></script>
 <script src="data/u11.js"></script>
 <script src="data/u12.js"></script>
+<script src="data/u13i.js"></script>
+<script src="data/u13.js"></script>
 <script>
 'use strict';
 const UNITS = window.GW_DATA || [];
@@ -561,8 +566,10 @@ function statOf(ids) { let d = 0, c = 0; ids.forEach(i => { if (i in S.ans) { d+
 function statText(ids) { const s = statOf(ids); return '已練 ' + s.d + ' / ' + s.n + ' 個詞・答對 ' + s.c + ' 個（' + (s.d ? Math.round(s.c * 100 / s.d) : 0) + '%）'; }
 
 /* ---------- 題目畫面 ---------- */
+function gwI(x) { if (!x) return []; const f = s => s && s[0] === '@' ? ((window.GW_IMG || {})[s.slice(1)] || '') : s; return (Array.isArray(x) ? x : [x]).map(f).filter(Boolean); }
+function imgH(q, cls) { return gwI(q.img).map(s => '<img class="' + cls + (q.unit === 'u13' ? ' big' : '') + '" src="' + s + '" alt="">').join(''); }
 function hlT(t) { return esc(t).replace(/【(.+?)】/g, '<u class="tg">$1</u>').replace(/\n/g, '<br>'); }   // 單元肆：【X】＝要判別的字
-function clsHTML(q) { return (q.img ? '<img class="qimg" src="' + q.img + '" alt="">' : '') + (q.t ? '<span class="' + (q.t.replace(/[【】]/g, '').length <= 2 ? 'cc1' : 'cct') + '">' + hlT(q.t) + '</span>' : '') + (q.sub ? '<span class="csub">' + esc(q.sub) + '</span>' : ''); }
+function clsHTML(q) { return imgH(q, 'qimg') + (q.t ? '<span class="' + (q.t.replace(/[【】]/g, '').length <= 2 ? 'cc1' : 'cct') + '">' + hlT(q.t) + '</span>' : '') + (q.sub ? '<span class="csub">' + esc(q.sub) + '</span>' : ''); }
 function wordHTML(q, fill, cls) {
   if (q.kind === 'cls') return clsHTML(q);
   if (q.ask === 'zy') {   // 看字選注音：字放框裡，答完在上面顯示注音
@@ -622,7 +629,7 @@ function qHead(q, n) {
   return h + '</div>';
 }
 function qBody(q) {
-  if (q.kind === 'mcq') return '<div class="qt">' + esc(q.t) + '</div>' + (q.img ? '<img class="qimg" src="' + q.img + '" alt="">' : '');
+  if (q.kind === 'mcq') return '<div class="qt">' + esc(q.t) + '</div>' + imgH(q, 'qimg');
   if (q.kind === 'tf') return '<div class="qw">' + esc(q.t) + '</div>';
   if (q.kind === 'syn') return '<div class="qw" style="font-size:28px">' + hiWord(q.w, q.s, q.l) + '</div><div class="muted" style="text-align:center">「' + esc(q.w.substr(q.s, q.l)) + '」也可以寫成哪一個？</div>';
   return '<div class="qw">' + wordHTML(q) + '</div>';
@@ -974,8 +981,8 @@ function doPrint(show, multi) {
       if (q.kind === 'tf') h += '<div class="pq">' + pAns(q.a, show) + ' ' + no + '. ' + esc(q.t) + (show && q.fix ? '<div class="pn">' + (q.why ? '讀音：' : '正確寫法：') + esc(q.fix) + '</div>' : '') + '</div>';
       else if (q.kind === 'drill') h += '<div class="pq">' + no + '. ' + pWord(q) + pAns(show ? '(' + 'ABC'[q.o.indexOf(q.a)] + ')' + esc(q.a) : '', show) + '　<span class="po">' + q.o.map((o, j) => '(' + 'ABC'[j] + ')' + esc(o)).join('　') + '</span></div>';
       else if (q.kind === 'cls' && q.tap) h += '<div class="pq">' + pAns(show ? esc(q.a) : '', show) + ' ' + no + '. ' + esc(q.sub || '') + '<div class="pops">' + esc(q.tap.join('')) + (q.o.some(o => !q.tap.includes(o)) ? '　（' + q.o.filter(o => !q.tap.includes(o)).map(esc).join('／') + '）' : '') + '</div>' + (show && q.note ? '<div class="pn">' + esc(q.note) + '</div>' : '') + '</div>';
-      else if (q.kind === 'cls') h += '<div class="pq">' + pAns(show ? esc(q.a) : '', show) + ' ' + no + '. ' + (q.t ? hlT(q.t) : '這是哪一種書體？') + (q.sub ? '（' + esc(q.sub) + '）' : '') + (q.img ? '<img class="pimg" src="' + q.img + '">' : '') + '<div class="pops po">' + q.o.map(esc).join('／') + '</div>' + (show && q.note ? '<div class="pn">' + esc(q.note) + '</div>' : '') + '</div>';
-      else if (q.kind === 'mcq') h += '<div class="pq">' + pAns(show ? '(' + 'ABCD'[q.ai] + ')' : '', show) + ' ' + no + '. ' + esc(q.t).replace(/\n/g, '<br>') + (q.img ? '<img class="pimg" src="' + q.img + '">' : '') + '<div class="pops">' + q.o.map((o, j) => '<div>(' + 'ABCD'[j] + ')' + esc(o) + '</div>').join('') + '</div>' + (show ? '<div class="pn">解析：' + esc(q.e).replace(/\n/g, '<br>') + '</div>' : '') + '</div>';
+      else if (q.kind === 'cls') h += '<div class="pq">' + pAns(show ? esc(q.a) : '', show) + ' ' + no + '. ' + (q.t ? hlT(q.t) : '這是哪一種書體？') + (q.sub ? '（' + esc(q.sub) + '）' : '') + imgH(q, 'pimg') + '<div class="pops po">' + q.o.map(esc).join('／') + '</div>' + (show && q.note ? '<div class="pn">' + esc(q.note) + '</div>' : '') + '</div>';
+      else if (q.kind === 'mcq') h += '<div class="pq">' + pAns(show ? '(' + 'ABCD'[q.ai] + ')' : '', show) + ' ' + no + '. ' + esc(q.t).replace(/\n/g, '<br>') + imgH(q, 'pimg') + '<div class="pops">' + q.o.map((o, j) => '<div>(' + 'ABCD'[j] + ')' + esc(o) + '</div>').join('') + '</div>' + (show ? '<div class="pn">解析：' + esc(q.e).replace(/\n/g, '<br>') + '</div>' : '') + '</div>';
     });
   }));
   let pa = $('#printArea'); if (!pa) { document.body.insertAdjacentHTML('beforeend', '<div id="printArea"></div>'); pa = $('#printArea'); }
@@ -1236,6 +1243,25 @@ u12: `
 <h3>重組：先定首尾，再找一組</h3>
 <div class="box">① 首尾定位：首句通常有主語；尾句要接得上結尾的提示句<br>② 句型定位：「不但……而且」「除了……還」「唯有……才」、排比、層遞、頂真，先把一定相連的兩句配對<br>③ 用選項刪去：配好一組就刪掉不符合的選項<br>④ 古詩再加一招：看押韻（偶數句尾字同韻）和對仗</div>
 <p class="muted">各站練習把會考題拆開：填空一格一格填、重組一句一句排，熟練後再到「會考題」做整題。</p>
+`,
+u13: `
+<h2 style="margin-top:0">🧭 圖解語文密碼：閱讀圖文表</h2>
+<p class="muted">命題排行榜第 4 名。學習小站：1. 文宣廣告（90%）　2. 圖文表單題（100%）　3. 圖文表題組（100%）</p>
+<h3>先認圖表：八種常見圖表</h3>
+<table><tr><th>圖表</th><th>用途</th><th>一眼認出</th></tr>
+<tr><td>直方圖</td><td>資料分布</td><td>橫軸是連續數值（150、155、160…），長條黏在一起</td></tr>
+<tr><td>長條圖</td><td>資料比較</td><td>橫軸是類別（臺北、新竹…），長條分開</td></tr>
+<tr><td>圓形圖</td><td>構成比例</td><td>整個圓＝100%，看扇形大小</td></tr>
+<tr><td>XY 散布圖</td><td>注意關聯</td><td>正相關（同增同減）、負相關（一增一減）、零相關（沒影響）</td></tr>
+<tr><td>折線圖</td><td>趨勢變化</td><td>橫軸是時間，看線往上或往下</td></tr>
+<tr><td>樹狀圖</td><td>結構階層</td><td>一個主題往下一層層分支</td></tr>
+<tr><td>流程圖</td><td>步驟順序</td><td>跟著箭頭走</td></tr>
+<tr><td>雷達圖</td><td>呈現特質</td><td>中心是 0，越靠外數值越大</td></tr></table>
+<h3>再讀題目：判讀三步驟</h3>
+<div class="box">① 找主題：從原文首句、題目或圖表標題找出「在講什麼」<br>② 推出關鍵條件：數字、單位、備註、限制條件<br>③ 圖文照應：每個選項都回到圖表找根據，找不到根據的就是「無從得知」</div>
+<h3>最常掉的陷阱</h3>
+<div class="box">✦ 圖表沒有的資訊不能推論（只有出口量，就推不出進口量）<br>✦ 看清楚單位（萬人次、萬擔、公斤）與「備註」<br>✦ 題目問「不恰當／無法推論／最不可能」，要選錯的那一個<br>✦ 條件反向：原文寫「無法對焦」的條件，題目問「最容易對焦」<br>✦ 文宣廣告常用擬人、倒反、雙關、誘餌式標題，要讀出「真正的用意」</div>
+<p class="muted">各站練習把會考題拆開：每個選項單獨判斷○×；熟練後再到「會考題」做整題（67 題）。</p>
 `};
 
 window.addEventListener('scroll', () => { $('#topbtn').style.display = scrollY > 600 ? 'block' : 'none'; }, {passive: true});
